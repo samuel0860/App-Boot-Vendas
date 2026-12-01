@@ -77,7 +77,25 @@ class ApiClient {
   Future<T> post<T>(String path, T Function(Object? data) parse, {Object? body}) =>
       _wrap(() => dio.post<Object?>(path, data: body ?? const <String, dynamic>{}), parse);
 
+  Future<T> put<T>(String path, T Function(Object? data) parse, {Object? body}) =>
+      _wrap(() => dio.put<Object?>(path, data: body ?? const <String, dynamic>{}), parse);
+
+  Future<T> patch<T>(String path, T Function(Object? data) parse, {Object? body}) =>
+      _wrap(() => dio.patch<Object?>(path, data: body ?? const <String, dynamic>{}), parse);
+
   Future<void> delete(String path) => _wrap(() => dio.delete<Object?>(path), (_) {});
+
+  Future<T> deleteWith<T>(String path, T Function(Object? data) parse, {Object? body}) =>
+      _wrap(() => dio.delete<Object?>(path, data: body), parse);
+
+  /// Envio de arquivo (multipart), ex.: imagem de produto.
+  Future<T> upload<T>(String path, T Function(Object? data) parse,
+          {required String field, required List<int> bytes, required String filename, Map<String, dynamic> fields = const {}}) =>
+      _wrap(
+        () => dio.post<Object?>(path,
+            data: FormData.fromMap({...fields, field: MultipartFile.fromBytes(bytes, filename: filename)})),
+        parse,
+      );
 }
 
 Map<String, dynamic> asMap(Object? data) => Map<String, dynamic>.from(data as Map);

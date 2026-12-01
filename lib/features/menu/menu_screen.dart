@@ -36,7 +36,7 @@ class MenuScreen extends ConsumerWidget {
     final me = ref.watch(sessionProvider).me;
     final config = ref.watch(appConfigProvider).value;
     final version = ref.watch(packageInfoProvider).value;
-    final webMenu = config?.webMenu ?? const [];
+    final webMenu = (config?.webMenu ?? const []).where((m) => nativeRouteFor(m.path) == null).toList();
     return Scaffold(
       appBar: AppBar(title: const Text('Menu')),
       body: RefreshIndicator(
@@ -63,8 +63,12 @@ class MenuScreen extends ConsumerWidget {
                 _item(context, Icons.menu_book_outlined, 'Guia rápido',
                     () => openPanel(context, PanelPaths.help, title: 'Guia rápido')),
                 _item(context, Icons.person_outline_rounded, 'Minha conta', () => context.push('/account')),
+                _item(context, Icons.storefront_outlined, 'Lojas e APIs', () => context.push('/stores')),
+                _item(context, Icons.bar_chart_rounded, 'Estatísticas', () => context.push('/stats')),
+                _item(context, Icons.history_rounded, 'Histórico', () => context.push('/history')),
+                _item(context, Icons.shield_outlined, 'Segurança e dados', () => context.push('/security')),
                 _item(context, Icons.dashboard_customize_outlined, 'Painel completo',
-                    () => openPanel(context, PanelPaths.home, title: 'Painel completo'),
+                    () => openPanel(context, PanelPaths.home, title: 'Painel completo', preferNative: false),
                     subtitle: 'Tudo o que existe no site'),
               ]),
             ),

@@ -106,6 +106,14 @@ class AccountScreen extends ConsumerWidget {
             Card(
               child: Column(children: [
                 ListTile(
+                  leading: const Icon(Icons.shield_outlined),
+                  title: const Text('Segurança e dados'),
+                  subtitle: const Text('Senha, verificação em duas etapas, Google, Telegram, alertas'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/security'),
+                ),
+                const Divider(height: 1),
+                ListTile(
                   leading: const Icon(Icons.download_outlined),
                   title: const Text('Baixar meus dados'),
                   subtitle: const Text('Cópia de tudo da sua conta (LGPD)'),

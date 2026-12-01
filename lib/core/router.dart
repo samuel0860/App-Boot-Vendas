@@ -4,6 +4,11 @@ import 'package:go_router/go_router.dart';
 
 import '../features/account/account_screen.dart';
 import '../features/account/data_collected_screen.dart';
+import '../features/account/security_screen.dart';
+import '../features/admins/admins_screen.dart';
+import '../features/history/history_screen.dart';
+import '../features/stats/stats_screen.dart';
+import '../features/stores/stores_screen.dart';
 import '../features/auth/complete_signup_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/signup_screen.dart';
@@ -109,6 +114,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/offers/import', builder: (_, _) => const ImportOfferScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/plan', builder: (_, _) => native('plan', const PlanScreen(), 'Meu plano')),
       GoRoute(parentNavigatorKey: _rootKey, path: '/account', builder: (_, _) => native('account', const AccountScreen(), 'Minha conta')),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/stores', builder: (_, _) => const StoresScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/stats', builder: (_, _) => const StatsScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/history', builder: (_, _) => const HistoryScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/security', builder: (_, _) => const SecurityScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/admins', builder: (_, _) => const AdminsScreen()),
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: '/web',

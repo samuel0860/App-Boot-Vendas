@@ -3,7 +3,8 @@ import 'package:dio/dio.dart';
 /// Erro da API no formato `{"detail": {"message", "code"}}`.
 /// O app decide o que fazer pelo [code] e mostra o [message] ao usuário.
 class ApiException implements Exception {
-  const ApiException({required this.code, required this.message, this.status, this.errors = const [], this.missing = const []});
+  const ApiException(
+      {required this.code, required this.message, this.status, this.errors = const [], this.missing = const [], this.fieldErrors = const {}});
 
   final int? status;
   final String code;
@@ -14,6 +15,9 @@ class ApiException implements Exception {
 
   /// Campos que faltam no cadastro (`signup_required`).
   final List<String> missing;
+
+  /// Erro por campo (`errors: [{field, message}]`).
+  final Map<String, String> fieldErrors;
 
   static const offline = 'offline';
   static const timeout = 'timeout';
@@ -56,6 +60,7 @@ class ApiException implements Exception {
         message: (detail['message'] ?? _generic(status)).toString(),
         errors: _strings(detail['errors']),
         missing: _strings(detail['missing']),
+        fieldErrors: _fields(detail['errors']),
       );
     }
     if (detail is String) {
@@ -86,7 +91,15 @@ class ApiException implements Exception {
         _ => 'Algo deu errado. Tente de novo.',
       };
 
-  static List<String> _strings(Object? v) => v is List ? v.map((e) => e.toString()).toList() : const [];
+  static List<String> _strings(Object? v) =>
+      v is List ? v.map((e) => e is Map ? '${e['message'] ?? e}' : e.toString()).toList() : const [];
+
+  static Map<String, String> _fields(Object? v) => v is List
+      ? {
+          for (final e in v)
+            if (e is Map && e['field'] != null) '${e['field']}': '${e['message'] ?? ''}',
+        }
+      : const {};
 
   @override
   String toString() => 'ApiException($status, $code)';

@@ -26,7 +26,34 @@ class PanelPaths {
   };
 }
 
-/// Abre uma página do painel no "Painel completo".
-void openPanel(BuildContext context, String path, {String? title}) {
+/// Páginas do painel que já têm tela nativa: o app abre a tela nativa no lugar do WebView.
+/// Cada função nova do site entra aqui quando ganhar tela (veja PARIDADE.md).
+final nativeRoutes = <String, String>{
+  '/admin/offers/settings': '/stores',
+  '/admin/offers/stats': '/stats',
+  '/admin/logs': '/history',
+  '/admin/account': '/security',
+  '/admin/admins': '/admins',
+  '/admin/offers/bots': '/bots',
+  '/admin/offers': '/offers',
+  '/admin/finance': '/finance',
+};
+
+String? nativeRouteFor(String path) {
+  final clean = Uri.parse(path).path.replaceAll(RegExp(r'/+$'), '');
+  return nativeRoutes[clean];
+}
+
+/// Abre uma página do painel: tela nativa se existir, senão o "Painel completo".
+void openPanel(BuildContext context, String path, {String? title, bool preferNative = true}) {
+  final native = preferNative ? nativeRouteFor(path) : null;
+  if (native != null) {
+    if (const {'/bots', '/offers', '/finance'}.contains(native)) {
+      context.go(native);
+    } else {
+      context.push(native);
+    }
+    return;
+  }
   context.push(Uri(path: '/web', queryParameters: {'path': path, 'title': ?title}).toString());
 }
