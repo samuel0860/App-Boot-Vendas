@@ -1,0 +1,70 @@
+{
+    "min_version": "1.0.0",
+    "latest_version": "1.0.0",
+    "store_urls": {
+        "android": "https://play.google.com/store/apps/details?id=br.com.raizdev.achadinhopro",
+        "ios": null
+    },
+    "maintenance_message": null,
+    "features": {
+        "dashboard": true,
+        "bots": true,
+        "offers": true,
+        "offer_import": true,
+        "finance": true,
+        "plan": true,
+        "account": true,
+        "google_login": false,
+        "apple_login": false
+    },
+    "web_menu": [
+        {
+            "title": "Configurar bots",
+            "icon": "bot",
+            "path": "/admin/offers/bots"
+        },
+        {
+            "title": "Lojas e APIs",
+            "icon": "store",
+            "path": "/admin/offers/settings"
+        },
+        {
+            "title": "Estat\u00edsticas",
+            "icon": "chart",
+            "path": "/admin/offers/stats"
+        },
+        {
+            "title": "Bot de vendas",
+            "icon": "sales",
+            "path": "/admin/sales-bot"
+        },
+        {
+            "title": "Pedidos e vendas",
+            "icon": "orders",
+            "path": "/admin/orders"
+        },
+        {
+            "title": "Cupons",
+            "icon": "coupon",
+            "path": "/admin/coupons"
+        },
+        {
+            "title": "Hist\u00f3rico",
+            "icon": "history",
+            "path": "/admin/logs"
+        },
+        {
+            "title": "Minha conta no site",
+            "icon": "settings",
+            "path": "/admin/account"
+        },
+        {
+            "title": "Guia r\u00e1pido",
+            "icon": "help",
+            "path": "/admin/ajuda"
+        }
+    ],
+    "web_base_url": "http://localhost:8000",
+    "terms_url": "http://localhost:8000/termos",
+    "privacy_url": "http://localhost:8000/privacidade"
+}

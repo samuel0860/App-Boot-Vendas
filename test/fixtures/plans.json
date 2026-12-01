@@ -1,0 +1,68 @@
+{
+ "current": {
+  "key": "agencia",
+  "name": "Agência",
+  "price": 129,
+  "max_offer_bots": 10,
+  "whatsapp": true,
+  "daily_posts": null,
+  "posts_today": 0,
+  "posts_left": null,
+  "limit_reached": false,
+  "paid_until": null
+ },
+ "plans": [
+  {
+   "key": "gratis",
+   "name": "Grátis",
+   "price": 0,
+   "tagline": "Para conhecer: 1 bot no Telegram, 3 posts por dia",
+   "features": [
+    "1 bot de ofertas no Telegram",
+    "3 posts por dia",
+    "Shopee, Mercado Livre, Amazon e TikTok Shop",
+    "Postar pelo link",
+    "Painel no site e no app"
+   ],
+   "max_offer_bots": 1,
+   "whatsapp": false,
+   "daily_posts": 3,
+   "checkout_url": null
+  },
+  {
+   "key": "pro",
+   "name": "Pro",
+   "price": 49,
+   "tagline": "Posts sem limite, WhatsApp e 3 bots",
+   "features": [
+    "3 bots de ofertas",
+    "Posts sem limite",
+    "Grupos do WhatsApp",
+    "Financeiro com comissões",
+    "Bot de vendas com PIX",
+    "Tudo do plano Grátis"
+   ],
+   "max_offer_bots": 3,
+   "whatsapp": true,
+   "daily_posts": null,
+   "checkout_url": null
+  },
+  {
+   "key": "agencia",
+   "name": "Agência",
+   "price": 129,
+   "tagline": "Para quem cuida de vários grupos e clientes",
+   "features": [
+    "10 bots de ofertas",
+    "Posts sem limite",
+    "Vários números de WhatsApp",
+    "Suporte prioritário",
+    "Tudo do plano Pro"
+   ],
+   "max_offer_bots": 10,
+   "whatsapp": true,
+   "daily_posts": null,
+   "checkout_url": null
+  }
+ ]
+}

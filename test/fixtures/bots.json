@@ -1,0 +1,58 @@
+{
+ "offers_module_online": true,
+ "items": [
+  {
+   "id": 1,
+   "name": "Bot de ofertas 1",
+   "is_active": false,
+   "telegram_username": null,
+   "level": "setup",
+   "level_label": "Configuração incompleta",
+   "problems": [
+    "Falta a conta do Mercado Livre (Lojas e APIs)."
+   ],
+   "stores": [
+    "Mercado Livre"
+   ],
+   "telegram_targets": 1,
+   "whatsapp_targets": 0,
+   "posted_24h": 0,
+   "whatsapp_24h": 0,
+   "queued": 0,
+   "waiting": 0,
+   "last_post_at": null,
+   "next_search_at": null,
+   "setup": {
+    "done": 1,
+    "required": 4,
+    "steps": [
+     {
+      "label": "Token do Telegram cadastrado",
+      "done": false,
+      "optional": false
+     },
+     {
+      "label": "Canal ou grupo do Telegram",
+      "done": true,
+      "optional": false
+     },
+     {
+      "label": "Loja ligada com a conta configurada",
+      "done": false,
+      "optional": false
+     },
+     {
+      "label": "WhatsApp conectado com grupos",
+      "done": false,
+      "optional": true
+     },
+     {
+      "label": "Bot ligado",
+      "done": false,
+      "optional": false
+     }
+    ]
+   }
+  }
+ ]
+}

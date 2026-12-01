@@ -1,0 +1,12 @@
+{
+ "token": "ap_teste_123",
+ "token_type": "Bearer",
+ "expires_at": "2027-01-30T16:51:31.513146+00:00",
+ "user": {"id": 7, "username": "ana@email.com", "email": "ana@email.com", "is_superuser": true, "totp_enabled": false, "google_email": null},
+ "account": {"id": 3, "name": "Loja da Ana", "plan": "gratis", "phone": "(11) 9****-5678", "document": "***.982.***-25", "deletion_requested_at": null},
+ "signup": {"missing": ["terms"], "terms_version": "2026-12-01", "terms_accepted_at": null,
+            "terms_url": "https://bot.raizdev.com.br/termos", "privacy_url": "https://bot.raizdev.com.br/privacidade"},
+ "plan": {"key": "gratis", "name": "Grátis", "price": 0, "max_offer_bots": 1, "whatsapp": false, "daily_posts": 3,
+          "posts_today": 2, "posts_left": 1, "limit_reached": false, "paid_until": null},
+ "app_name": "Achadinho Pro"
+}

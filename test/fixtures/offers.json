@@ -1,0 +1,6 @@
+{"bot_id": 1, "status": "new", "page": 1, "pages": 2, "total": 21, "items": [
+ {"offer_id": 55, "bot_id": 1, "status": "new", "title": "Fone Bluetooth", "store": "shopee", "store_name": "Shopee",
+  "price": "49.90", "original_price": "99.90", "discount_pct": 50, "image_url": "https://cf.shopee.com.br/x.jpg",
+  "product_url": "https://shopee.com.br/x", "affiliate_url": "https://s.shopee.com.br/abc", "headline": null, "coupon": "FONE10",
+  "free_shipping": true, "rating": "4.80", "sold": 1200, "price_note": null, "queued_at": null, "posted_at": null,
+  "error": null, "whatsapp_status": "none"}]}
