@@ -102,6 +102,7 @@ def main() -> None:
     a = ap.parse_args()
     mimetypes.add_type("application/wasm", ".wasm")
     mimetypes.add_type("text/javascript", ".mjs")
+    mimetypes.add_type("application/vnd.android.package-archive", ".apk")
     server = ThreadingHTTPServer((a.host, a.port), make_handler(os.path.abspath(a.root), urllib.parse.urlsplit(a.backend)))
     print(f"Achadinho Pro (web): http://{a.host}:{a.port}  →  backend {a.backend}", flush=True)
     server.serve_forever()

@@ -159,7 +159,8 @@ final updateRequiredProvider = Provider<bool>((ref) {
 
 /// Endereço do site para links e WebView.
 final siteUriProvider = Provider<Uri>((ref) {
-  if (Env.sameOrigin) return Env.siteUri;
+  // navegador e sabor dev: o endereço que o app usa (o servidor de teste pode mandar localhost)
+  if (Env.sameOrigin || Env.isDev) return Env.siteUri;
   final fromServer = ref.watch(appConfigProvider).value?.webBaseUrl;
   final uri = fromServer != null && fromServer.isNotEmpty ? Uri.tryParse(fromServer) : null;
   if (uri != null && uri.hasScheme && (Env.isDev || uri.scheme == 'https')) return uri;
@@ -171,7 +172,7 @@ final legalUrlsProvider = Provider<({String terms, String privacy})>((ref) {
   final me = ref.watch(sessionProvider).me;
   final config = ref.watch(appConfigProvider).value;
   final site = ref.watch(siteUriProvider);
-  if (Env.sameOrigin) return (terms: '$site/termos', privacy: '$site/privacidade');
+  if (Env.sameOrigin || Env.isDev) return (terms: '$site/termos', privacy: '$site/privacidade');
   return (
     terms: me?.signup.termsUrl ?? config?.termsUrl ?? '$site/termos',
     privacy: me?.signup.privacyUrl ?? config?.privacyUrl ?? '$site/privacidade',

@@ -59,7 +59,9 @@ class _WebPanelScreenState extends ConsumerState<WebPanelScreen> {
     final path = isPanelPath(widget.path) ? widget.path : '/admin/';
     Uri url;
     try {
-      url = Uri.parse((await ref.read(apiProvider).webSession(path)).url);
+      final link = Uri.parse((await ref.read(apiProvider).webSession(path)).url);
+      // sempre no endereço que o app conhece (só o caminho e o código vêm do servidor)
+      url = site.replace(path: link.path, query: link.hasQuery ? link.query : null);
     } on ApiException catch (e) {
       if (e.status == 404 || e.status == 405) {
         // servidor ainda sem o web-session: abre a página e o painel pede login
