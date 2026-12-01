@@ -135,12 +135,21 @@ void main() {
         appName: 'Achadinho Pro', packageName: 'br.com.raizdev.achadinhopro', version: '1.0.0', buildNumber: '1', buildSignature: '');
   });
 
-  for (final width in [360.0, 430.0]) {
+  // (largura, altura, escala da fonte do sistema): celular pequeno, comum, grande, fonte enorme e iPad
+  for (final (width, height, scale) in [
+    (320.0, 568.0, 1.0),
+    (360.0, 860.0, 1.0),
+    (430.0, 860.0, 1.0),
+    (360.0, 860.0, 2.0),
+    (820.0, 1180.0, 1.0),
+  ]) {
     for (final dark in [false, true]) {
-      final tag = '${width.toInt()}-${dark ? 'escuro' : 'claro'}';
+      final tag = '${width.toInt()}${scale > 1 ? 'f${scale.toInt()}' : ''}-${dark ? 'escuro' : 'claro'}';
       testWidgets('telas $tag', (tester) async {
         tester.view.devicePixelRatio = 2;
-        tester.view.physicalSize = Size(width * 2, 860 * 2);
+        tester.view.physicalSize = Size(width * 2, height * 2);
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         tester.platformDispatcher.platformBrightnessTestValue = dark ? Brightness.dark : Brightness.light;
         addTearDown(tester.view.reset);
         addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);

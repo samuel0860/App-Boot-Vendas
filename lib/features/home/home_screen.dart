@@ -151,7 +151,7 @@ class _StatsGrid extends StatelessWidget {
             SizedBox(
               // o último ocupa a linha inteira quando sobra sozinho
               width: (i == tiles.length - 1 && tiles.length.isOdd) ? box.maxWidth : w,
-              height: 116,
+              height: 116 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.5),
               child: tiles[i],
             ),
         ],

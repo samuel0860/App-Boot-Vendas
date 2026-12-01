@@ -237,7 +237,7 @@ class _BotOverviewTabState extends ConsumerState<BotOverviewTab> {
                 child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                   Icon(Icons.touch_app_outlined, size: 14, color: c.muted),
                   const SizedBox(width: 6),
-                  Text('Toque em um bloco para configurar aquela etapa.', style: TextStyle(color: c.muted, fontSize: 12)),
+                  Flexible(child: Text('Toque em um bloco para configurar aquela etapa.', style: TextStyle(color: c.muted, fontSize: 12))),
                 ]),
               ),
             ]),
@@ -270,7 +270,7 @@ class _Num extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        width: 130,
+        width: 130 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.4),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(Fmt.integer(value), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
           Text(label, style: TextStyle(color: context.colors.muted, fontSize: 12)),

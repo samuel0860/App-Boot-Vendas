@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -18,6 +19,7 @@ Future<void> main() async {
   Intl.defaultLocale = 'pt_BR';
   await initializeDateFormatting('pt_BR');
   Fmt.init();
+  _lockPhonesToPortrait();
 
   // sem nova tentativa automática: a tela mostra o erro e o botão "Tentar de novo"
   final container = ProviderContainer(retry: (_, _) => null);
@@ -26,6 +28,18 @@ Future<void> main() async {
 
   runApp(UncontrolledProviderScope(container: container, child: const AchadinhoApp()));
 }
+
+/// Celular fica em retrato; tablet e iPad giram livremente.
+void _lockPhonesToPortrait() {
+  final view = WidgetsBinding.instance.platformDispatcher.views.first;
+  final shortest = view.physicalSize.shortestSide / view.devicePixelRatio;
+  if (shortest < 600) {
+    SystemChrome.setPreferredOrientations(const [DeviceOrientation.portraitUp]);
+  }
+}
+
+/// Largura máxima do conteúdo: em tablet/iPad o app não estica pela tela toda.
+const double kMaxContentWidth = 720;
 
 class AchadinhoApp extends ConsumerWidget {
   const AchadinhoApp({super.key});
@@ -39,6 +53,22 @@ class AchadinhoApp extends ConsumerWidget {
       darkTheme: AppTheme.dark(),
       themeMode: ThemeMode.system,
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) {
+        final mq = MediaQuery.of(context);
+        // fonte do sistema respeitada, mas com teto para o layout não quebrar
+        return MediaQuery(
+          data: mq.copyWith(textScaler: mq.textScaler.clamp(minScaleFactor: 0.85, maxScaleFactor: 1.5)),
+          child: ColoredBox(
+            color: Theme.of(context).scaffoldBackgroundColor,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: kMaxContentWidth),
+                child: child ?? const SizedBox.shrink(),
+              ),
+            ),
+          ),
+        );
+      },
       locale: const Locale('pt', 'BR'),
       supportedLocales: const [Locale('pt', 'BR')],
       localizationsDelegates: const [

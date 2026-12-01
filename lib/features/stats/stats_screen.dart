@@ -88,7 +88,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               StatTile(label: 'Desconto médio', value: '${s.avgDiscount}%', icon: Icons.percent_rounded, color: c.series[1]),
               StatTile(label: 'Preço suspeito', value: Fmt.integer(s.suspicious), icon: Icons.report_outlined, color: c.warn),
             ];
-            return Wrap(spacing: 12, runSpacing: 12, children: [for (final t in tiles) SizedBox(width: w, height: 104, child: t)]);
+            return Wrap(spacing: 12, runSpacing: 12, children: [for (final t in tiles) SizedBox(width: w, height: 104 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.5), child: t)]);
           }),
           const SizedBox(height: 16),
           SectionCard(title: 'Posts por dia', child: _DailyChart(daily: s.daily)),
