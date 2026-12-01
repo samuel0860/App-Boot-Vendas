@@ -245,6 +245,19 @@ class BotDetail {
   List<FlowBlock> get flowChain => _list(flow['chain']).map(FlowBlock.new).toList();
   List<FlowBlock> get flowOutputs => _list(flow['outputs']).map(FlowBlock.new).toList();
 
+  /// Lojas do bloco "Lojas" do fluxograma: key, name, short, label, on, ready.
+  List<Map<String, dynamic>> get flowStores => _list(flow['stores']);
+
+  /// Mesma regra do site: ligado e sem nenhum bloco pendente (o Telegram precisa estar ok).
+  bool get flowRunning {
+    final chain = flowChain;
+    final telegram = flowOutputs.where((b) => b.key == 'telegram');
+    return isActive &&
+        chain.skip(1).every((b) => b.status == 'ok' || b.status == 'off') &&
+        telegram.isNotEmpty &&
+        telegram.first.status == 'ok';
+  }
+
   /// Lojas neste bot: key, name, enabled, account_ready, missing_message.
   List<Map<String, dynamic>> get stores => _list(raw['stores']);
 

@@ -8,7 +8,7 @@ import '../../data/models/bots.dart';
 import '../../data/repos/bots_repo.dart';
 import '../../widgets/cards.dart';
 import '../../widgets/states.dart';
-import 'bot_models.dart';
+import 'bot_flow_chart.dart';
 import 'bot_screen.dart';
 import 'bots_screen.dart';
 
@@ -21,12 +21,12 @@ Color flowColor(BuildContext context, String status) => switch (status) {
 
 IconData flowIcon(String name) => switch (name) {
       'repeat' => Icons.repeat_rounded,
-      'store' || 'stores' => Icons.storefront_outlined,
-      'filter' || 'filters' => Icons.filter_alt_outlined,
+      'store' || 'stores' || 'cart' => Icons.storefront_outlined,
+      'filter' || 'filters' || 'sliders' => Icons.tune_rounded,
       'clock' || 'schedule' => Icons.schedule_rounded,
       'template' || 'edit' || 'message' => Icons.edit_note_rounded,
       'telegram' || 'send' => Icons.send_rounded,
-      'whatsapp' || 'chat' => Icons.chat_outlined,
+      'whatsapp' || 'chat' || 'phone' => Icons.chat_outlined,
       'lock' => Icons.lock_outline_rounded,
       _ => Icons.circle_outlined,
     };
@@ -225,13 +225,21 @@ class _BotOverviewTabState extends ConsumerState<BotOverviewTab> {
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(options.help('how_it_works')!, style: TextStyle(color: c.muted, fontSize: 13)),
                 ),
-              for (final b in bot.flowChain) _FlowTile(block: b, onTap: () => openBotSection(context, widget.tabs, b.section)),
-              if (bot.flowOutputs.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Text('Publica em', style: TextStyle(color: c.muted, fontSize: 12)),
-                ),
-              for (final b in bot.flowOutputs) _FlowTile(block: b, onTap: () => openBotSection(context, widget.tabs, b.section)),
+              BotFlowChart(
+                chain: bot.flowChain,
+                outputs: bot.flowOutputs,
+                stores: [for (final s in bot.flowStores) FlowStore(s)],
+                running: bot.flowRunning,
+                onOpen: (section) => openBotSection(context, widget.tabs, section),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Icon(Icons.touch_app_outlined, size: 14, color: c.muted),
+                  const SizedBox(width: 6),
+                  Text('Toque em um bloco para configurar aquela etapa.', style: TextStyle(color: c.muted, fontSize: 12)),
+                ]),
+              ),
             ]),
           ),
           const SizedBox(height: 12),
@@ -249,38 +257,6 @@ class _BotOverviewTabState extends ConsumerState<BotOverviewTab> {
             ]),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _FlowTile extends StatelessWidget {
-  const _FlowTile({required this.block, required this.onTap});
-
-  final FlowBlock block;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = flowColor(context, block.status);
-    return InkWell(
-      borderRadius: BorderRadius.circular(10),
-      onTap: block.section == null ? null : onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          CircleAvatar(radius: 16, backgroundColor: color.withValues(alpha: .14), child: Icon(flowIcon(block.icon), size: 18, color: color)),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text([block.title, if (block.subtitle != null && block.subtitle!.isNotEmpty) block.subtitle!].join(' · '),
-                  style: const TextStyle(fontWeight: FontWeight.w600)),
-              for (final l in block.lines) Text(l, style: TextStyle(color: context.colors.muted, fontSize: 13)),
-              if (block.hint != null) Text(block.hint!, style: TextStyle(color: color, fontSize: 12)),
-            ]),
-          ),
-          if (block.section != null) Icon(Icons.chevron_right_rounded, color: context.colors.muted),
-        ]),
       ),
     );
   }
