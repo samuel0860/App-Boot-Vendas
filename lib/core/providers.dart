@@ -12,11 +12,12 @@ import '../data/models/misc.dart';
 import 'api/api_client.dart';
 import 'api/api_exception.dart';
 import 'api/token_storage.dart';
+import 'api/token_storage_factory.dart';
 import 'env.dart';
 import 'format.dart';
 
 // --------------------------------------------------------------------------- API
-final tokenStorageProvider = Provider<TokenStorage>((ref) => SecureTokenStorage());
+final tokenStorageProvider = Provider<TokenStorage>((ref) => createTokenStorage());
 
 final apiClientProvider = Provider<ApiClient>((ref) {
   final client = ApiClient(baseUrl: Env.apiUrl, storage: ref.watch(tokenStorageProvider));
@@ -158,6 +159,7 @@ final updateRequiredProvider = Provider<bool>((ref) {
 
 /// Endereço do site para links e WebView.
 final siteUriProvider = Provider<Uri>((ref) {
+  if (Env.sameOrigin) return Env.siteUri;
   final fromServer = ref.watch(appConfigProvider).value?.webBaseUrl;
   final uri = fromServer != null && fromServer.isNotEmpty ? Uri.tryParse(fromServer) : null;
   if (uri != null && uri.hasScheme && (Env.isDev || uri.scheme == 'https')) return uri;
@@ -169,6 +171,7 @@ final legalUrlsProvider = Provider<({String terms, String privacy})>((ref) {
   final me = ref.watch(sessionProvider).me;
   final config = ref.watch(appConfigProvider).value;
   final site = ref.watch(siteUriProvider);
+  if (Env.sameOrigin) return (terms: '$site/termos', privacy: '$site/privacidade');
   return (
     terms: me?.signup.termsUrl ?? config?.termsUrl ?? '$site/termos',
     privacy: me?.signup.privacyUrl ?? config?.privacyUrl ?? '$site/privacidade',

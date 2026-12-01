@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 /// Ambiente do app, definido na hora do build:
 ///
 ///   flutter run --dart-define-from-file=config/dev.json
@@ -16,7 +18,13 @@ class Env {
 
   static bool get isDev => flavor == 'dev';
 
-  static Uri get siteUri => Uri.parse(apiBaseUrl.endsWith('/') ? apiBaseUrl.substring(0, apiBaseUrl.length - 1) : apiBaseUrl);
+  /// No navegador com `API_BASE_URL` vazio, usa o próprio endereço da página (o servidor web repassa a API).
+  static bool get sameOrigin => kIsWeb && apiBaseUrl.isEmpty;
+
+  static Uri get siteUri {
+    if (sameOrigin) return Uri.parse(Uri.base.origin);
+    return Uri.parse(apiBaseUrl.endsWith('/') ? apiBaseUrl.substring(0, apiBaseUrl.length - 1) : apiBaseUrl);
+  }
 
   static String get apiUrl => '$siteUri/api/v1';
 

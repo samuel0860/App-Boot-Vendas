@@ -25,6 +25,18 @@ flutter run --flavor prod --dart-define-from-file=config/prod.json
 | `config/prod.json` | `FLAVOR=prod`, `API_BASE_URL=https://bot.raizdev.com.br` |
 | `GOOGLE_SERVER_CLIENT_ID` | ID do cliente **Web** do Google (o mesmo `GOOGLE_CLIENT_ID` do servidor). Vazio = sem botão do Google |
 
+### No navegador (só para testes)
+
+```bash
+flutter build web --dart-define-from-file=config/web.json
+python3 tool/serve_web.py --port 8095 --backend http://10.10.0.111:8765
+# abrir http://10.10.0.111:8095
+```
+
+O `serve_web.py` entrega o app e repassa `/api`, `/admin`, `/static`, `/termos` e `/privacidade` para o backend no
+mesmo endereço (sem CORS). No navegador o token fica no `localStorage`, o Painel completo abre numa aba nova e não
+há login com Google/Apple. A versão das lojas continua sendo a do Android/iOS.
+
 No Android, o sabor `dev` instala como **"Achadinho Teste"** (`...achadinhopro.dev`), ao lado do app de produção.
 Em produção, o app recusa endereço `http://` (`Env.ensureSecure`) e o Android bloqueia texto aberto (`network_security_config`).
 

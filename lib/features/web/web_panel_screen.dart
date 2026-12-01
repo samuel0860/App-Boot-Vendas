@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -41,6 +42,7 @@ class _WebPanelScreenState extends ConsumerState<WebPanelScreen> {
   WebViewController? _controller;
   Object? _error;
   int _progress = 0;
+  Uri? _openedInTab;
 
   @override
   void initState() {
@@ -66,6 +68,13 @@ class _WebPanelScreenState extends ConsumerState<WebPanelScreen> {
         if (mounted) setState(() => _error = e);
         return;
       }
+    }
+    if (kIsWeb) {
+      // no navegador não existe WebView: abre o painel (mesmo endereço) numa aba nova
+      final target = site.replace(path: url.path, query: url.hasQuery ? url.query : null);
+      await launchUrl(target, webOnlyWindowName: '_blank');
+      if (mounted) setState(() => _openedInTab = target);
+      return;
     }
     if (!isSameSite(url, site)) {
       if (mounted) {
@@ -134,7 +143,23 @@ class _WebPanelScreenState extends ConsumerState<WebPanelScreen> {
                 )
               : null,
         ),
-        body: _error != null
+        body: _openedInTab != null
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    const Icon(Icons.open_in_new_rounded, size: 40),
+                    const SizedBox(height: 12),
+                    const Text('O painel abriu numa aba nova do navegador.', textAlign: TextAlign.center),
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      onPressed: () => launchUrl(_openedInTab!, webOnlyWindowName: '_blank'),
+                      child: const Text('Abrir de novo'),
+                    ),
+                  ]),
+                ),
+              )
+            : _error != null
             ? ListView(children: [ErrorState(error: _error!, onRetry: _open)])
             : controller == null
                 ? const Center(child: CircularProgressIndicator())
