@@ -3,14 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/api/api_exception.dart';
 import '../../core/format.dart';
 import '../../core/providers.dart';
 import '../../core/theme.dart';
 import '../../data/models/bots.dart';
 import '../../data/models/offers.dart';
+import '../../data/repos/bots_repo.dart';
 import '../../widgets/brand.dart';
 import '../../widgets/cards.dart';
 import '../../widgets/states.dart';
+import '../bots/bot_screen.dart';
 import '../bots/bots_screen.dart';
 
 /// Bot escolhido na tela de ofertas (null = o primeiro, como na API).
@@ -70,6 +73,13 @@ class OffersNotifier extends AsyncNotifier<OffersState> {
     }
   }
 
+  /// Troca uma oferta (depois de editar).
+  void replace(Offer offer) {
+    final current = state.value;
+    if (current == null) return;
+    state = AsyncData(current.copyWith(items: [for (final o in current.items) o.offerId == offer.offerId ? offer : o]));
+  }
+
   /// Tira da lista na hora (depois de publicar ou descartar).
   void remove(int offerId) {
     final current = state.value;
@@ -87,6 +97,7 @@ const _tabs = [
   (OfferStatus.queued, 'Na fila', 'A fila está vazia', 'Quando você publicar uma oferta, ela entra aqui até sair no canal.'),
   (OfferStatus.posted, 'Publicadas', 'Nada publicado ainda', 'As ofertas publicadas no Telegram e no WhatsApp aparecem aqui.'),
   (OfferStatus.failed, 'Falhas', 'Nenhuma falha', 'Ótimo! Se algum post der erro, ele aparece aqui para tentar de novo.'),
+  (OfferStatus.discarded, 'Descartadas', 'Nada descartado', 'As ofertas que você descartar aparecem aqui e podem voltar para Aguardando.'),
 ];
 
 class OffersScreen extends ConsumerWidget {
@@ -207,6 +218,30 @@ class _OfferCardState extends ConsumerState<OfferCard> {
   Future<void> _discard() => _act(
       () => ref.read(apiProvider).discardOffer(botId: widget.offer.botId, offerId: widget.offer.offerId), 'Oferta descartada.');
 
+  Future<void> _restore() async {
+    setState(() => _busy = true);
+    try {
+      final (msg, _) = await ref.read(apiProvider).restoreOffer(widget.offer.botId, widget.offer.offerId);
+      ref.read(offersProvider(widget.offersKey).notifier).remove(widget.offer.offerId);
+      ref.invalidate(offersProvider((botId: widget.offersKey.botId, status: OfferStatus.waiting)));
+      if (mounted) showMessage(context, msg);
+    } catch (e) {
+      if (mounted) showError(context, e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _edit() async {
+    final updated = await showModalBottomSheet<Offer>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => EditOfferSheet(offer: widget.offer),
+    );
+    if (updated != null) ref.read(offersProvider(widget.offersKey).notifier).replace(updated);
+  }
+
   Future<void> _act(Future<void> Function() call, String done) async {
     setState(() => _busy = true);
     try {
@@ -288,8 +323,26 @@ class _OfferCardState extends ConsumerState<OfferCard> {
               const SizedBox(height: 8),
               Text(o.error!, style: TextStyle(color: c.danger, fontSize: 13)),
             ],
+            if (status == OfferStatus.waiting || status == OfferStatus.failed || status == OfferStatus.discarded)
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  onPressed: _busy ? null : _edit,
+                  icon: const Icon(Icons.edit_outlined, size: 18),
+                  label: const Text('Editar chamada, cupom e link'),
+                ),
+              ),
+            if (status == OfferStatus.discarded)
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: _busy ? null : _restore,
+                  icon: const Icon(Icons.restore_rounded),
+                  label: const Text('Restaurar'),
+                ),
+              ),
             if (status == OfferStatus.waiting || status == OfferStatus.failed) ...[
-              const SizedBox(height: 10),
+              const SizedBox(height: 6),
               Row(children: [
                 Expanded(
                   child: OutlinedButton(
@@ -342,3 +395,98 @@ Future<PostTarget?> pickTarget(BuildContext context) => showModalBottomSheet<Pos
         ]),
       ),
     );
+
+
+/// Editar a oferta antes de publicar: chamada, cupom e link de afiliado.
+class EditOfferSheet extends ConsumerStatefulWidget {
+  const EditOfferSheet({super.key, required this.offer});
+
+  final Offer offer;
+
+  @override
+  ConsumerState<EditOfferSheet> createState() => _EditOfferSheetState();
+}
+
+class _EditOfferSheetState extends ConsumerState<EditOfferSheet> {
+  late final _headline = TextEditingController(text: widget.offer.headline ?? '');
+  late final _coupon = TextEditingController(text: widget.offer.coupon ?? '');
+  late final _link = TextEditingController(text: widget.offer.affiliateUrl ?? '');
+  bool _busy = false;
+  Map<String, String> _errors = const {};
+  bool? _needsAffiliate;
+
+  @override
+  void dispose() {
+    _headline.dispose();
+    _coupon.dispose();
+    _link.dispose();
+    super.dispose();
+  }
+
+  String? _diff(TextEditingController c, String? orig) => c.text.trim() == (orig ?? '').trim() ? null : c.text.trim();
+
+  Future<void> _save() async {
+    final o = widget.offer;
+    setState(() => _busy = true);
+    try {
+      final (msg, data) = await ref.read(apiProvider).editOffer(o.botId, o.offerId,
+          headline: _diff(_headline, o.headline), coupon: _diff(_coupon, o.coupon), affiliateUrl: _diff(_link, o.affiliateUrl));
+      if (!mounted) return;
+      _needsAffiliate = data['needs_affiliate_link'] == true;
+      showMessage(context, msg);
+      Navigator.pop(context, data.isEmpty ? null : Offer.fromJson(data));
+    } on ApiException catch (e) {
+      if (mounted) {
+        setState(() => _errors = e.fieldErrors);
+        showError(context, e);
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final o = widget.offer;
+    final fields = ref.watch(botOptionsProvider).value?.offerFields ?? const <String, dynamic>{};
+    int? max(String k) => (fields[k] as num?)?.toInt();
+    final needs = _needsAffiliate ?? (o.store == 'mercadolivre' && (o.affiliateUrl == null || o.affiliateUrl!.isEmpty));
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
+      child: SingleChildScrollView(
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text('Editar oferta', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 4),
+          Text(o.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: context.colors.muted)),
+          if (needs) ...[
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(color: context.colors.warnSoft, borderRadius: BorderRadius.circular(10)),
+              child: const Text('Esta oferta precisa do seu link de afiliado do Mercado Livre (meli.la) para pagar comissão.'),
+            ),
+          ],
+          const SizedBox(height: 16),
+          TextField(
+            controller: _headline,
+            maxLength: max('headline_max_length'),
+            decoration: InputDecoration(labelText: 'Chamada', helperText: 'Vazio = automática.', errorText: _errors['headline']),
+          ),
+          TextField(
+            controller: _coupon,
+            maxLength: max('coupon_max_length'),
+            decoration: InputDecoration(labelText: 'Cupom', errorText: _errors['coupon']),
+          ),
+          TextField(
+            controller: _link,
+            keyboardType: TextInputType.url,
+            maxLength: max('affiliate_url_max_length'),
+            decoration: InputDecoration(labelText: 'Link de afiliado', hintText: 'https://...', errorText: _errors['affiliate_url']),
+          ),
+          const SizedBox(height: 8),
+          FilledButton(onPressed: _busy ? null : _save, child: const Text('Salvar')),
+        ]),
+      ),
+    );
+  }
+}

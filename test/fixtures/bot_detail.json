@@ -1,0 +1,412 @@
+{
+ "id": 1,
+ "name": "Ofertas Tech",
+ "is_active": true,
+ "created_at": "2026-12-01T18:52:52.210495+00:00",
+ "can_edit": true,
+ "status": {
+  "level": "warn",
+  "level_label": "Precisa de atenção",
+  "problems": [
+   "O processo que publica as ofertas não está respondendo."
+  ],
+  "running": true,
+  "ready": true,
+  "label": "Rodando",
+  "hint": "busca a cada 45 min e publica sozinho",
+  "paused_by_all": false,
+  "offers_module_online": false,
+  "last_post_at": null,
+  "next_search_at": "2026-12-01T18:52:52.481964+00:00",
+  "last_search": null
+ },
+ "stats": {
+  "posted_24h": 0,
+  "whatsapp_24h": 0,
+  "queued": 0,
+  "waiting": 0,
+  "posted": 0,
+  "discarded": 0,
+  "failed": 0,
+  "whatsapp_pending": 0
+ },
+ "setup": {
+  "done": 4,
+  "required": 4,
+  "steps": [
+   {
+    "label": "Token do Telegram cadastrado",
+    "done": true,
+    "optional": false,
+    "section": "telegram"
+   },
+   {
+    "label": "Canal ou grupo do Telegram",
+    "done": true,
+    "optional": false,
+    "section": "telegram"
+   },
+   {
+    "label": "Loja ligada com a conta configurada",
+    "done": true,
+    "optional": false,
+    "section": "stores"
+   },
+   {
+    "label": "WhatsApp conectado com grupos",
+    "done": false,
+    "optional": true,
+    "section": "whatsapp"
+   },
+   {
+    "label": "Bot ligado",
+    "done": true,
+    "optional": false,
+    "section": "general"
+   }
+  ]
+ },
+ "checklist": [
+  {
+   "key": "store_account",
+   "label": "Loja configurada (Mercado Livre, Shopee, Amazon ou TikTok Shop)",
+   "done": true,
+   "optional": false,
+   "section": "store_accounts"
+  },
+  {
+   "key": "telegram_token",
+   "label": "Token do Telegram (bot próprio no @BotFather)",
+   "done": true,
+   "optional": false,
+   "section": "telegram"
+  },
+  {
+   "key": "telegram_target",
+   "label": "Canal/grupo do Telegram cadastrado",
+   "done": true,
+   "optional": false,
+   "section": "telegram"
+  },
+  {
+   "key": "whatsapp",
+   "label": "WhatsApp conectado com grupos (opcional)",
+   "done": false,
+   "optional": true,
+   "section": "whatsapp"
+  },
+  {
+   "key": "first_search",
+   "label": "Primeira busca realizada",
+   "done": false,
+   "optional": false,
+   "section": "general"
+  },
+  {
+   "key": "active",
+   "label": "Bot ligado",
+   "done": true,
+   "optional": false,
+   "section": "general"
+  }
+ ],
+ "flow": {
+  "chain": [
+   {
+    "key": "gatilho",
+    "title": "Busca automática",
+    "subtitle": "a cada 45 min",
+    "icon": "repeat",
+    "status": "ok",
+    "lines": [
+     "até 2 ofertas por busca",
+     "publica sozinho"
+    ],
+    "hint": "",
+    "section": "search",
+    "web_path": "/admin/offers/bots/1?tab=busca#publicacao"
+   },
+   {
+    "key": "lojas",
+    "title": "Lojas",
+    "subtitle": "Mercado Livre",
+    "icon": "cart",
+    "status": "ok",
+    "lines": [
+     "Mercado Livre: pronta"
+    ],
+    "hint": "",
+    "section": "stores",
+    "web_path": "/admin/offers/bots/1?tab=busca#lojas"
+   },
+   {
+    "key": "filtros",
+    "title": "Filtros",
+    "subtitle": "desconto ≥ 20%",
+    "icon": "sliders",
+    "status": "ok",
+    "lines": [
+     "qualquer preço",
+     "1 palavra(s) bloqueada(s)",
+     "detector de desconto falso"
+    ],
+    "hint": "",
+    "section": "filters",
+    "web_path": "/admin/offers/bots/1?tab=busca#filtros"
+   },
+   {
+    "key": "horario",
+    "title": "Horário",
+    "subtitle": "24 horas",
+    "icon": "clock",
+    "status": "ok",
+    "lines": [
+     "1 post a cada 15 s",
+     "não repete produto por 7 dias"
+    ],
+    "hint": "",
+    "section": "schedule",
+    "web_path": "/admin/offers/bots/1?tab=busca#publicacao"
+   },
+   {
+    "key": "post",
+    "title": "Modelo do post",
+    "subtitle": "modelo padrão",
+    "icon": "edit",
+    "status": "ok",
+    "lines": [
+     "foto, preço, desconto e link",
+     "rodapé: Link de afiliado: posso …"
+    ],
+    "hint": "",
+    "section": "template",
+    "web_path": "/admin/offers/bots/1?tab=post"
+   }
+  ],
+  "outputs": [
+   {
+    "key": "telegram",
+    "title": "Telegram",
+    "subtitle": "1 canal(is)",
+    "icon": "send",
+    "status": "ok",
+    "lines": [
+     "@OfertasTechBot",
+     "@canal1"
+    ],
+    "hint": "",
+    "section": "telegram",
+    "web_path": "/admin/offers/bots/1?tab=telegram"
+   },
+   {
+    "key": "whatsapp",
+    "title": "WhatsApp",
+    "subtitle": "1 grupo(s)",
+    "icon": "phone",
+    "status": "off",
+    "lines": [
+     "Ofertas VIP"
+    ],
+    "hint": "Opcional",
+    "section": "whatsapp",
+    "web_path": "/admin/offers/bots/1?tab=whatsapp"
+   }
+  ],
+  "stores": [
+   {
+    "key": "shopee",
+    "name": "Shopee",
+    "short": "S",
+    "label": "Shopee",
+    "on": false,
+    "ready": false
+   },
+   {
+    "key": "mercadolivre",
+    "name": "Mercado Livre",
+    "short": "ML",
+    "label": "M. Livre",
+    "on": true,
+    "ready": true
+   },
+   {
+    "key": "amazon",
+    "name": "Amazon",
+    "short": "a",
+    "label": "Amazon",
+    "on": false,
+    "ready": false
+   },
+   {
+    "key": "tiktok",
+    "name": "TikTok Shop",
+    "short": "T",
+    "label": "TikTok",
+    "on": false,
+    "ready": false
+   }
+  ],
+  "problems": []
+ },
+ "stores": [
+  {
+   "key": "shopee",
+   "name": "Shopee",
+   "enabled": false,
+   "account_ready": false,
+   "missing_message": "Configure o AppID e a Senha da Shopee em Ofertas → Lojas e APIs."
+  },
+  {
+   "key": "mercadolivre",
+   "name": "Mercado Livre",
+   "enabled": true,
+   "account_ready": true,
+   "missing_message": null
+  },
+  {
+   "key": "amazon",
+   "name": "Amazon",
+   "enabled": false,
+   "account_ready": false,
+   "missing_message": "Configure o Credential ID, o Secret e o Partner Tag da Amazon em Ofertas → Lojas e APIs."
+  },
+  {
+   "key": "tiktok",
+   "name": "TikTok Shop",
+   "enabled": false,
+   "account_ready": false,
+   "missing_message": "Cadastre o app do TikTok Shop e conecte a sua conta de criador em Ofertas → Lojas e APIs."
+  }
+ ],
+ "search": {
+  "stores": {
+   "mercadolivre": true,
+   "shopee": false,
+   "amazon": false,
+   "tiktok": false
+  },
+  "mode": "auto",
+  "interval_minutes": 45,
+  "max_posts_per_cycle": 2,
+  "spacing_seconds": 15,
+  "no_repeat_days": 7,
+  "active_hours": "",
+  "min_discount": 20,
+  "min_price": "0.00",
+  "max_price": "0.00",
+  "blocked_words": [
+   "capinha"
+  ],
+  "skip_fake": true,
+  "rank_by": "discount",
+  "track_links": false,
+  "ml_require_affiliate": false,
+  "categories": [
+   "MLB1000"
+  ],
+  "keywords": [
+   "air fryer"
+  ],
+  "shopee_keywords": [],
+  "shopee_categories": [],
+  "shopee_sort": "sales",
+  "amazon_keywords": [],
+  "amazon_nodes": [],
+  "amazon_sort": "featured",
+  "tiktok_keywords": [],
+  "tiktok_sort": "commission_rate",
+  "tiktok_min_commission": 0
+ },
+ "template": {
+  "template": "🆘 *{chamada}*\n\n{titulo}\n_{frase}_\n\n{precos} pix 👑\n⚠️ cupom: *{cupom}*\n\nLink: {link}",
+  "is_default": true,
+  "default_headline": "",
+  "footer": "Link de afiliado: posso receber comissão pelas compras, sem custo extra para você.",
+  "preview": {
+   "telegram_html": "🆘 <b>27% OFF EM SMART TV PHILCO 43&quot; ROKU</b>\n\nSmart TV Philco 43&quot; Roku Tv Hdr10\n<i>Cinema em casa por um precinho desses.</i>\n\nDe: R$1.499 | Por: R$1.095 pix 👑\n⚠️ cupom: <b>DIADATECH</b>\n\nLink: https://meli.la/33hYTSb",
+   "whatsapp_text": "🆘 *27% OFF EM SMART TV PHILCO 43\" ROKU*\n\nSmart TV Philco 43\" Roku Tv Hdr10\n_Cinema em casa por um precinho desses._\n\nDe: R$1.499 | Por: R$1.095 pix 👑\n⚠️ cupom: *DIADATECH*\n\nLink: https://meli.la/33hYTSb"
+  }
+ },
+ "telegram": {
+  "connected": true,
+  "username": "OfertasTechBot",
+  "link": "https://t.me/OfertasTechBot",
+  "token_masked": "••••••••xxxx",
+  "targets": [
+   {
+    "id": 1,
+    "channel": "telegram",
+    "target_id": "@canal1",
+    "name": "@canal1",
+    "is_active": true,
+    "created_at": "2026-12-01T18:52:52.210495+00:00"
+   }
+  ],
+  "seen_chats": []
+ },
+ "whatsapp": {
+  "available_in_plan": true,
+  "instance": "ofertas1",
+  "enabled": false,
+  "ready": false,
+  "started_at": null,
+  "groups": [
+   {
+    "id": 2,
+    "channel": "whatsapp",
+    "target_id": "120363000000000001@g.us",
+    "name": "Ofertas VIP",
+    "is_active": true,
+    "created_at": "2026-12-01T18:52:52.210495+00:00"
+   }
+  ],
+  "settings": {
+   "warmup_days": 7,
+   "warmup_per_day": 5,
+   "max_per_window": 5,
+   "window_hours": 4,
+   "max_per_day": 20,
+   "group_delay_seconds": 10,
+   "max_age_hours": 6
+  },
+  "limits": {
+   "phase": "aquecimento",
+   "warmup_day": 1,
+   "daily_cap": 5,
+   "window_hours": null,
+   "window_cap": null,
+   "interval_minutes": 288,
+   "sent_today": 0,
+   "sent_in_window": null,
+   "pending": 0,
+   "last_sent_at": null,
+   "next_allowed_at": null
+  },
+  "connection": {
+   "state": "open",
+   "state_label": "Conectado",
+   "connected": true,
+   "number": "+5500000000000",
+   "available_groups": [
+    {
+     "id": "120363000000000001@g.us",
+     "name": "Ofertas VIP",
+     "size": 120,
+     "selected": true
+    },
+    {
+     "id": "120363000000000002@g.us",
+     "name": "Promo Casa",
+     "size": 40,
+     "selected": false
+    }
+   ],
+   "qr_image": null,
+   "waiting_qr": false,
+   "error": null,
+   "poll_seconds": 3,
+   "qr_refresh_seconds": 20
+  }
+ },
+ "copy_sources": []
+}

@@ -8,6 +8,9 @@ import 'package:achadinhopro/core/api/api_exception.dart';
 import 'package:achadinhopro/core/api/token_storage.dart';
 import 'package:achadinhopro/data/api_repository.dart';
 import 'package:achadinhopro/data/models/offers.dart';
+import 'package:achadinhopro/data/repos/bots_repo.dart';
+import 'package:achadinhopro/data/repos/sales_repo.dart';
+import 'package:achadinhopro/data/repos/stores_repo.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -53,6 +56,30 @@ Future<int> _run() async {
   }
   await check('devices', () async => (await api.devices()).length);
   await check('account/export', () async => (await api.accountExport()).keys.length);
+  await check('stores', () async => (await api.stores()).items.map((e) => '${e.key}:${e.status}').join(','));
+  await check('stats', () async => 'dias=${(await api.stats()).days}');
+  await check('history', () async => (await api.history()).total);
+  await check('account', () async => '2fa=${(await api.accountSettings()).twoFactor.enabled}');
+  await check('admins', () async => (await api.admins()).items.length);
+  await check('bots/options', () async => (await api.botOptions()).runtimeType);
+  final firstBot = (await api.bots()).items.firstOrNull?.id;
+  if (firstBot != null) {
+    await check('bots/{id}', () async => (await api.bot(firstBot, whatsapp: true)).runtimeType);
+    await check('bots/{id}/whatsapp', () async => (await api.whatsapp(firstBot)).runtimeType);
+  }
+  await check('sales-bot', () async => (await api.salesBot()).runtimeType);
+  await check('products', () async => (await api.products()).items.length);
+  await check('sales-plans', () async => (await api.salesPlans()).items.length);
+  await check('categories', () async => (await api.categories()).items.length);
+  await check('coupons', () async => (await api.coupons()).items.length);
+  await check('orders', () async => (await api.orders()).runtimeType);
+  await check('payments', () async => (await api.payments()).runtimeType);
+  await check('subscriptions', () async => (await api.subscriptions()).runtimeType);
+  await check('customers', () async => (await api.customers()).runtimeType);
+  await check('sales-funnel', () async => (await api.salesFunnel('30')).runtimeType);
+  await check('product form', () async => (await api.productForm()).runtimeType);
+  await check('coupon form', () async => (await api.couponForm()).runtimeType);
+  await check('sales plan form', () async => (await api.salesPlanForm()).runtimeType);
   await check('web-session', () async => (await api.webSession('/admin/ajuda')).url.split('?').first);
   await check('web-session recusa caminho externo', () async {
     try {

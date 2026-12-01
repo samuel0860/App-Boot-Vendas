@@ -37,12 +37,33 @@ final nativeRoutes = <String, String>{
   '/admin/offers/bots': '/bots',
   '/admin/offers': '/offers',
   '/admin/finance': '/finance',
+  // bot de vendas e catálogo
+  '/admin/sales-bot': '/sales/bot',
+  '/admin/products': '/sales/products',
+  '/admin/plans': '/sales/plans',
+  '/admin/categories': '/sales/categories',
+  '/admin/coupons': '/sales/coupons',
+  '/admin/orders': '/sales/orders',
+  '/admin/payments': '/sales/payments',
+  '/admin/subscriptions': '/sales/subscriptions',
+  '/admin/users': '/sales/customers',
+  '/admin/funnel': '/sales/funnel',
 };
 
 String? nativeRouteFor(String path) {
-  final clean = Uri.parse(path).path.replaceAll(RegExp(r'/+$'), '');
+  final uri = Uri.parse(path);
+  final clean = uri.path.replaceAll(RegExp(r'/+$'), '');
+  // página de um bot: /admin/offers/bots/{id}
+  final bot = RegExp(r'^/admin/offers/bots/(\d+)$').firstMatch(clean);
+  if (bot != null) {
+    final tab = uri.queryParameters['tab'];
+    return '/bots/${bot.group(1)}${tab == null ? '' : '?section=${_botSection[tab] ?? tab}'}';
+  }
   return nativeRoutes[clean];
 }
+
+/// Nome da aba no site (?tab=) → `section` do app.
+const _botSection = {'busca': 'search', 'post': 'template', 'modelo': 'template', 'fluxo': 'overview'};
 
 /// Abre uma página do painel: tela nativa se existir, senão o "Painel completo".
 void openPanel(BuildContext context, String path, {String? title, bool preferNative = true}) {

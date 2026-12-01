@@ -3,7 +3,7 @@
 Cada tela ou função do painel e como ela existe no app.
 **Nativa** = tela do app · **WebView** = "Painel completo" (já logado) · **Não existe** = ainda não tem no app.
 
-Atualizado em 01/12/2026 (app 1.0.0).
+Atualizado em 01/12/2026 (app 1.0.0): tudo o que o cliente usa no site tem tela nativa.
 
 ## Processo quando o site ganhar algo novo
 
@@ -16,40 +16,41 @@ Atualizado em 01/12/2026 (app 1.0.0).
 
 ## Tabela
 
-| Site (painel) | Caminho | App | Como |
+| Site (painel) | Caminho | App | Tela |
 |---|---|---|---|
-| Entrar (e-mail e senha, 2FA) | `/admin/login` | **Nativa** | Entrar · código de 6 dígitos |
-| Entrar com Google | `/admin/login/google` | **Nativa** | precisa do `GOOGLE_SERVER_CLIENT_ID` |
-| Entrar com Apple | — (só app) | **Nativa** (iOS) | `POST /auth/apple` |
-| Esqueci minha senha | `/admin/forgot` | **Nativa** (pedido) | a troca da senha é feita no site, pelo link do e-mail |
-| Criar conta | `/admin/signup` | **Nativa** | e-mail/senha, Google ou Apple |
-| Complete seu cadastro / novos termos | `/admin/welcome` | **Nativa** | pede só o que falta |
-| Início (dashboard) | `/admin/` | **Nativa** | blocos, gráfico, aviso do plano |
-| Central de bots | `/admin/offers/bots` | **Nativa** | situação, problemas, ligar/desligar |
-| Configurar bot (fluxo, filtros, modelo do post, destinos) | `/admin/offers/bots/{id}` | WebView | botão "Configurar" no cartão |
-| Ofertas (aguardando, fila, publicadas, falhas) | `/admin/offers` | **Nativa** | publicar e descartar |
-| Ofertas descartadas | `/admin/offers` | WebView | API já aceita `status=discarded`; sem aba no app |
-| Postar pelo link | `/admin/offers` | **Nativa** | prévia + publicar |
-| Lojas e APIs (Shopee, ML, Amazon, TikTok) | `/admin/offers/settings` | WebView | Menu → No painel |
-| Estatísticas | `/admin/offers/stats` | WebView | Menu → No painel |
-| Financeiro | `/admin/finance` | **Nativa** | 5 períodos, totais, gráfico, produtos, lojas |
-| Bot de vendas (PIX) | `/admin/sales-bot` | WebView | Menu → No painel |
-| Pedidos e vendas | `/admin/orders` | WebView | Menu → No painel |
-| Cupons | `/admin/coupons` | WebView | Menu → No painel |
-| Produtos / planos do bot de vendas | `/admin/products`, `/admin/plans` | WebView | pelo Painel completo |
-| Clientes do bot de vendas | `/admin/users` | WebView | pelo Painel completo |
-| Histórico / logs | `/admin/logs` | WebView | Menu → No painel |
-| Meu plano | `/admin/billing` | **Nativa** (só consulta) | sem venda no app (README → Pagamento) |
+| Entrar (e-mail e senha, 2FA), Google, Apple | `/admin/login` | **Nativa** | Entrar |
+| Esqueci minha senha | `/admin/forgot` | **Nativa** (pedido) | a troca é feita pelo link do e-mail |
+| Criar conta / completar cadastro / novos termos | `/admin/signup`, `/admin/welcome` | **Nativa** | Criar conta, Complete seu cadastro |
+| Início (dashboard) | `/admin/` | **Nativa** | Início |
+| Central de bots, criar bot, pausar/retomar todos | `/admin/offers/bots` | **Nativa** | Bots |
+| Bot: visão geral, fluxo, testar lojas, buscar agora | `/admin/offers/bots/{id}` | **Nativa** | Bot → Visão geral |
+| Bot: busca, lojas, filtros, horários | `/admin/offers/bots/{id}?tab=busca` | **Nativa** | Bot → Busca |
+| Bot: modelo do post (com prévia) | `/admin/offers/bots/{id}` | **Nativa** | Bot → Post |
+| Bot: token do Telegram e canais | `/admin/offers/bots/{id}` | **Nativa** | Bot → Telegram |
+| Bot: WhatsApp (QR Code, grupos, ritmo, teste, aquecimento) | `/admin/offers/bots/{id}` | **Nativa** | Bot → WhatsApp |
+| Bot: renomear, copiar, excluir | `/admin/offers/bots/{id}` | **Nativa** | Bot → Geral |
+| Ofertas (aguardando, fila, publicadas, falhas, descartadas), publicar, descartar, restaurar, editar | `/admin/offers` | **Nativa** | Ofertas |
+| Postar pelo link | `/admin/offers` | **Nativa** | Ofertas → Postar pelo link |
+| Lojas e APIs (Shopee, ML, Amazon, TikTok), testar, conectar | `/admin/offers/settings` | **Nativa** | Menu → Lojas e APIs |
+| Estatísticas + relatório da Shopee | `/admin/offers/stats` | **Nativa** | Menu → Estatísticas |
+| Financeiro | `/admin/finance` | **Nativa** | Ganhos |
+| Bot de vendas (token, Mercado Pago, suporte) | `/admin/sales-bot` | **Nativa** | Menu → Vendas |
+| Conteúdos, planos do bot, categorias, cupons | `/admin/products`, `/admin/plans`, `/admin/categories`, `/admin/coupons` | **Nativa** | Vendas |
+| Pedidos, transações, assinaturas (encerrar acesso) | `/admin/orders`, `/admin/payments`, `/admin/subscriptions` | **Nativa** | Vendas |
+| Clientes do bot (buscar, bloquear, anonimizar) | `/admin/users` | **Nativa** | Vendas → Clientes |
+| Funil por origem | `/admin/funnel` | **Nativa** | Vendas → Funil |
+| Histórico | `/admin/logs` | **Nativa** | Menu → Histórico |
+| Minha conta: dados, senha, 2FA, Google, Telegram, alertas | `/admin/account` | **Nativa** | Minha conta, Segurança e dados |
+| Aparelhos, baixar dados, excluir conta | `/admin/account` | **Nativa** | Minha conta |
+| Acessos da conta | `/admin/admins` | **Nativa** | Segurança e dados → Acessos |
+| Meu plano | `/admin/billing` | **Nativa** (consulta) | sem venda no app (README → Pagamento) |
 | Mudar de plano / pagar | `/admin/billing` → Kiwify | **Não existe** | de propósito: regra das lojas |
-| Minha conta: dados | `/admin/account` | **Nativa** | CPF/CNPJ e celular mascarados |
-| Minha conta: trocar senha, e-mail, 2FA, ligar Google | `/admin/account` | WebView | Menu → No painel → Minha conta no site |
-| Aparelhos conectados | `/admin/account` | **Nativa** | desconectar |
-| Baixar meus dados | `/admin/account/export` | **Nativa** | compartilha o JSON |
-| Excluir conta / cancelar pedido | `/admin/account/delete-request` | **Nativa** | exigido pelas lojas |
-| Termos e Privacidade | `/termos`, `/privacidade` | **Nativa** (link) | abre no navegador |
 | Guia rápido | `/admin/ajuda` | WebView | Menu → Guia rápido |
-| Funil, webhooks, assinaturas, plataforma (equipe) | `/admin/funnel`, `/admin/webhooks`, `/admin/subscriptions`, `/admin/platform` | WebView | pelo Painel completo |
+| Webhooks, assinaturas e clientes da plataforma (equipe) | `/admin/webhooks`, `/admin/platform`... | WebView | só para a equipe da plataforma |
 | Notificações push | — | **Não existe** | fase 3 (precisa de Firebase/APNs) |
+
+Rótulos que ainda estão fixos no app (a API não manda): "Modo", "Ordem das ofertas" e "Ordenar por" na aba Busca do bot,
+e os contadores do resultado de "Buscar agora". Próximo passo: o backend mandar esses rótulos em `/bots/options`.
 
 ## Limitações conhecidas do WebView
 

@@ -1,0 +1,714 @@
+{
+ "can_edit": true,
+ "plan": {
+  "key": "agencia",
+  "name": "Agência",
+  "max_offer_bots": 10,
+  "whatsapp": true,
+  "daily_posts": null
+ },
+ "bots": {
+  "count": 1,
+  "max": 10,
+  "can_create": true,
+  "limit_message": null,
+  "name_max_length": 80
+ },
+ "stores": [
+  {
+   "key": "shopee",
+   "name": "Shopee",
+   "short": "S",
+   "label": "Shopee",
+   "account_ready": false,
+   "missing_message": "Configure o AppID e a Senha da Shopee em Ofertas → Lojas e APIs.",
+   "settings_web_path": "/admin/offers/settings"
+  },
+  {
+   "key": "mercadolivre",
+   "name": "Mercado Livre",
+   "short": "ML",
+   "label": "M. Livre",
+   "account_ready": true,
+   "missing_message": null,
+   "settings_web_path": "/admin/offers/settings"
+  },
+  {
+   "key": "amazon",
+   "name": "Amazon",
+   "short": "a",
+   "label": "Amazon",
+   "account_ready": false,
+   "missing_message": "Configure o Credential ID, o Secret e o Partner Tag da Amazon em Ofertas → Lojas e APIs.",
+   "settings_web_path": "/admin/offers/settings"
+  },
+  {
+   "key": "tiktok",
+   "name": "TikTok Shop",
+   "short": "T",
+   "label": "TikTok",
+   "account_ready": false,
+   "missing_message": "Cadastre o app do TikTok Shop e conecte a sua conta de criador em Ofertas → Lojas e APIs.",
+   "settings_web_path": "/admin/offers/settings"
+  }
+ ],
+ "ml_categories": [
+  {
+   "id": "MLB1051",
+   "name": "Celulares e Telefones"
+  },
+  {
+   "id": "MLB1648",
+   "name": "Informática"
+  },
+  {
+   "id": "MLB1000",
+   "name": "Eletrônicos, Áudio e Vídeo"
+  },
+  {
+   "id": "MLB5726",
+   "name": "Eletrodomésticos"
+  },
+  {
+   "id": "MLB1144",
+   "name": "Games"
+  },
+  {
+   "id": "MLB1574",
+   "name": "Casa, Móveis e Decoração"
+  },
+  {
+   "id": "MLB263532",
+   "name": "Ferramentas"
+  },
+  {
+   "id": "MLB1276",
+   "name": "Esportes e Fitness"
+  },
+  {
+   "id": "MLB1430",
+   "name": "Calçados, Roupas e Bolsas"
+  },
+  {
+   "id": "MLB1246",
+   "name": "Beleza e Cuidado Pessoal"
+  },
+  {
+   "id": "MLB264586",
+   "name": "Saúde"
+  },
+  {
+   "id": "MLB1132",
+   "name": "Brinquedos e Hobbies"
+  },
+  {
+   "id": "MLB1384",
+   "name": "Bebês"
+  },
+  {
+   "id": "MLB1071",
+   "name": "Animais"
+  },
+  {
+   "id": "MLB1403",
+   "name": "Alimentos e Bebidas"
+  },
+  {
+   "id": "MLB5672",
+   "name": "Acessórios para Veículos"
+  },
+  {
+   "id": "MLB1039",
+   "name": "Câmeras e Acessórios"
+  },
+  {
+   "id": "MLB3937",
+   "name": "Joias e Relógios"
+  },
+  {
+   "id": "MLB1182",
+   "name": "Instrumentos Musicais"
+  },
+  {
+   "id": "MLB1196",
+   "name": "Livros, Revistas e Comics"
+  }
+ ],
+ "modes": [
+  {
+   "value": "auto",
+   "label": "Automático — publica as melhores",
+   "help": "O bot escolhe as melhores ofertas e publica sozinho."
+  },
+  {
+   "value": "manual",
+   "label": "Manual — você aprova cada uma",
+   "help": "As ofertas ficam em “Aguardando” até você tocar em Publicar."
+  }
+ ],
+ "rank_by": [
+  {
+   "value": "discount",
+   "label": "Maior desconto primeiro",
+   "help": "Sai primeiro o maior % de desconto."
+  },
+  {
+   "value": "score",
+   "label": "Pontuação: desconto + comissão + nota + vendas",
+   "help": "Soma desconto, comissão, nota e vendas — tende a dar mais comissão por post. Teste em 1 bot e compare."
+  }
+ ],
+ "sorts": {
+  "shopee": [
+   {
+    "value": "sales",
+    "label": "Mais vendidos"
+   },
+   {
+    "value": "commission",
+    "label": "Maior comissão"
+   },
+   {
+    "value": "relevance",
+    "label": "Relevância"
+   },
+   {
+    "value": "price_asc",
+    "label": "Menor preço"
+   }
+  ],
+  "amazon": [
+   {
+    "value": "featured",
+    "label": "Destaques"
+   },
+   {
+    "value": "relevance",
+    "label": "Relevância"
+   },
+   {
+    "value": "price_asc",
+    "label": "Menor preço"
+   },
+   {
+    "value": "reviews",
+    "label": "Melhor avaliados"
+   },
+   {
+    "value": "newest",
+    "label": "Novidades"
+   }
+  ],
+  "tiktok": [
+   {
+    "value": "commission_rate",
+    "label": "Maior % de comissão"
+   },
+   {
+    "value": "commission",
+    "label": "Maior comissão em R$"
+   },
+   {
+    "value": "units_sold",
+    "label": "Mais vendidos"
+   },
+   {
+    "value": "product_sales_price",
+    "label": "Menor preço"
+   }
+  ]
+ },
+ "fields": {
+  "search": {
+   "int": {
+    "interval_minutes": {
+     "label": "Buscar a cada",
+     "unit": "minutos",
+     "min": 10,
+     "max": 1440,
+     "help": "De quanto em quanto tempo o bot procura ofertas novas nas lojas.",
+     "default": 45
+    },
+    "max_posts_per_cycle": {
+     "label": "Posts por busca",
+     "unit": "máximo",
+     "min": 1,
+     "max": 20,
+     "help": "Quantas ofertas, no máximo, vão para a fila a cada busca (as de maior desconto primeiro).",
+     "default": 3
+    },
+    "spacing_seconds": {
+     "label": "Intervalo entre posts",
+     "unit": "segundos",
+     "min": 15,
+     "max": 3600,
+     "help": "Tempo mínimo entre um post e outro no Telegram, para o grupo não ficar lotado de uma vez.",
+     "default": 120
+    },
+    "no_repeat_days": {
+     "label": "Não repetir produto",
+     "unit": "dias",
+     "min": 0,
+     "max": 365,
+     "help": "Depois de publicar um produto, espera esses dias antes de poder publicá-lo de novo.",
+     "default": 7
+    },
+    "min_discount": {
+     "label": "Desconto mínimo",
+     "unit": "%",
+     "min": 0,
+     "max": 95,
+     "help": "Só entram ofertas com pelo menos esse desconto.",
+     "default": 20
+    },
+    "tiktok_min_commission": {
+     "label": "Comissão mínima (TikTok Shop)",
+     "unit": "%",
+     "min": 0,
+     "max": 80,
+     "help": "Só entram produtos do TikTok Shop com pelo menos essa comissão.",
+     "default": 0
+    }
+   },
+   "price": {
+    "min_price": {
+     "label": "Preço mínimo",
+     "unit": "R$",
+     "help": "0 = sem limite.",
+     "min": "0.00",
+     "default": "0.00"
+    },
+    "max_price": {
+     "label": "Preço máximo",
+     "unit": "R$",
+     "help": "0 = sem limite.",
+     "min": "0.00",
+     "default": "0.00"
+    }
+   },
+   "bool": {
+    "skip_fake": {
+     "label": "Detector de desconto falso",
+     "help": "Não publica sozinho quando o preço “com desconto” é o mesmo que a loja já cobrava nos últimos dias (o “De” foi inflado). A oferta continua na lista com o aviso, e você pode publicar manualmente.",
+     "default": true
+    },
+    "track_links": {
+     "label": "Medir por grupo e horário (Shopee)",
+     "help": "O link de afiliado sai com marcações (sub_id) do bot, do canal (tg/wa) e da hora (ex.: h20). No relatório de conversões da Shopee você vê o que cada grupo e horário vendeu. A comissão não muda; se a Shopee falhar, sai o link normal.",
+     "default": false
+    },
+    "ml_require_affiliate": {
+     "label": "Mercado Livre só com o meu link de afiliado",
+     "help": "Oferta do Mercado Livre sem o seu meli.la fica em “Aguardando” em vez de sair sozinha (sem ele a venda não paga comissão).",
+     "default": true
+    }
+   },
+   "list": {
+    "blocked_words": {
+     "label": "Palavras bloqueadas",
+     "max_items": null,
+     "max_chars": 2000,
+     "placeholder": "capinha, película, usado",
+     "help": "Produtos com essas palavras no nome são ignorados (ex.: capinha, usado, recondicionado)."
+    },
+    "categories": {
+     "label": "Categorias do Mercado Livre",
+     "max_items": null,
+     "max_chars": 500,
+     "pattern": "^MLB\\d+$",
+     "placeholder": "MLB1234",
+     "help": "Mais vendidos das categorias. Use as da lista ou outros IDs MLB. Sem seleção, usa categorias populares."
+    },
+    "keywords": {
+     "label": "Palavras-chave (Mercado Livre)",
+     "max_items": 10,
+     "max_chars": 1000,
+     "placeholder": "air fryer, fone bluetooth",
+     "help": "Até 10."
+    },
+    "shopee_keywords": {
+     "label": "Palavras-chave (Shopee)",
+     "max_items": 10,
+     "max_chars": 1000,
+     "placeholder": "fone bluetooth, air fryer",
+     "help": "Até 10. Sem palavras nem categorias, pega as ofertas mais vendidas."
+    },
+    "shopee_categories": {
+     "label": "Categorias da Shopee",
+     "max_items": 10,
+     "max_chars": 300,
+     "pattern": "^\\d+$",
+     "placeholder": "100636, 100013",
+     "help": "IDs numéricos das categorias da Shopee (opcional)."
+    },
+    "amazon_keywords": {
+     "label": "Palavras-chave (Amazon)",
+     "max_items": 10,
+     "max_chars": 1000,
+     "placeholder": "echo dot, kindle, air fryer",
+     "help": "Até 10. Sem nada preenchido, procura “oferta”."
+    },
+    "amazon_nodes": {
+     "label": "Categorias da Amazon",
+     "max_items": 10,
+     "max_chars": 300,
+     "pattern": "^\\d+$",
+     "placeholder": "16209062011, 16243890011",
+     "help": "Números do browse node da Amazon (opcional)."
+    },
+    "tiktok_keywords": {
+     "label": "Palavras-chave (TikTok Shop)",
+     "max_items": 10,
+     "max_chars": 1000,
+     "placeholder": "fone bluetooth, skincare",
+     "help": "Até 10. Vazio = maior comissão."
+    }
+   },
+   "choice": {
+    "mode": {
+     "values": [
+      "auto",
+      "manual"
+     ],
+     "default": "auto"
+    },
+    "rank_by": {
+     "values": [
+      "discount",
+      "score"
+     ],
+     "default": "discount"
+    },
+    "shopee_sort": {
+     "values": [
+      "sales",
+      "commission",
+      "relevance",
+      "price_asc"
+     ],
+     "default": "sales"
+    },
+    "amazon_sort": {
+     "values": [
+      "featured",
+      "relevance",
+      "price_asc",
+      "reviews",
+      "newest"
+     ],
+     "default": "featured"
+    },
+    "tiktok_sort": {
+     "values": [
+      "commission_rate",
+      "commission",
+      "units_sold",
+      "product_sales_price"
+     ],
+     "default": "commission_rate"
+    }
+   },
+   "active_hours": {
+    "label": "Horário ativo",
+    "placeholder": "08:00-23:00",
+    "help": "Fora desse horário o bot não busca nem publica (ex.: não manda nada de madrugada). Vazio = 24 horas. Formato 08:00-23:00.",
+    "default": "08:00-23:00"
+   }
+  },
+  "whatsapp": {
+   "warmup_days": {
+    "label": "Dias de aquecimento",
+    "unit": "dias",
+    "min": 0,
+    "max": 30,
+    "help": "0 = direto no ritmo normal.",
+    "default": 7
+   },
+   "warmup_per_day": {
+    "label": "Ofertas por dia no aquecimento",
+    "unit": "ofertas",
+    "min": 1,
+    "max": 10,
+    "help": "Máximo 10.",
+    "default": 5
+   },
+   "max_per_window": {
+    "label": "Depois: quantas ofertas…",
+    "unit": "ofertas",
+    "min": 1,
+    "max": 10,
+    "help": "Máximo 10.",
+    "default": 5
+   },
+   "window_hours": {
+    "label": "…a cada quantas horas",
+    "unit": "horas",
+    "min": 1,
+    "max": 12,
+    "help": "",
+    "default": 4
+   },
+   "max_per_day": {
+    "label": "Limite por dia",
+    "unit": "ofertas",
+    "min": 1,
+    "max": 60,
+    "help": "Máximo 60.",
+    "default": 20
+   },
+   "group_delay_seconds": {
+    "label": "Espera entre grupos",
+    "unit": "segundos",
+    "min": 5,
+    "max": 120,
+    "help": "Mínimo 5.",
+    "default": 10
+   },
+   "max_age_hours": {
+    "label": "Descartar oferta parada há mais de",
+    "unit": "horas",
+    "min": 1,
+    "max": 48,
+    "help": "Oferta que espera mais que isso na fila do WhatsApp não é enviada (o preço pode ter mudado).",
+    "default": 6
+   }
+  },
+  "template": {
+   "template": {
+    "label": "Modelo",
+    "max_length": 1500,
+    "help": "*negrito* · _itálico_ · ~riscado~ · linhas com marcador vazio somem. Vale para o Telegram e o WhatsApp deste bot."
+   },
+   "default_headline": {
+    "label": "Chamada fixa",
+    "max_length": 120,
+    "placeholder": "Automática",
+    "help": "Vazio = automática: o bot monta com o nome do produto e o desconto (ex.: “ECHO DOT COM 40% OFF”)."
+   },
+   "footer": {
+    "label": "Rodapé",
+    "max_length": 500,
+    "help": "Marcador {rodape} · aviso de link de afiliado."
+   }
+  }
+ },
+ "template": {
+  "default_template": "🆘 *{chamada}*\n\n{titulo}\n_{frase}_\n\n{precos} pix 👑\n⚠️ cupom: *{cupom}*\n\nLink: {link}",
+  "placeholders": [
+   {
+    "name": "chamada",
+    "token": "{chamada}",
+    "description": "Frase de impacto: automática (produto + desconto), a fixa do bot ou a definida na oferta"
+   },
+   {
+    "name": "titulo",
+    "token": "{titulo}",
+    "description": "Nome do produto"
+   },
+   {
+    "name": "frase",
+    "token": "{frase}",
+    "description": "Frase curta automática conforme o tipo de produto (ex.: “Esse salva a sua vida quando você mais precisa.”)"
+   },
+   {
+    "name": "precos",
+    "token": "{precos}",
+    "description": "“De: R$229 | Por: R$101” quando há preço antigo; senão “Por: R$101”"
+   },
+   {
+    "name": "preco",
+    "token": "{preco}",
+    "description": "Preço atual (ex.: R$1.095)"
+   },
+   {
+    "name": "de",
+    "token": "{de}",
+    "description": "Preço antigo, se houver (ex.: R$1.499)"
+   },
+   {
+    "name": "desconto",
+    "token": "{desconto}",
+    "description": "Percentual de desconto, se houver (ex.: 27)"
+   },
+   {
+    "name": "cupom",
+    "token": "{cupom}",
+    "description": "Cupom da oferta, se houver"
+   },
+   {
+    "name": "link",
+    "token": "{link}",
+    "description": "Link de afiliado (ou do produto)"
+   },
+   {
+    "name": "frete",
+    "token": "{frete}",
+    "description": "“Frete grátis” quando houver"
+   },
+   {
+    "name": "rodape",
+    "token": "{rodape}",
+    "description": "Rodapé configurado no painel"
+   },
+   {
+    "name": "loja",
+    "token": "{loja}",
+    "description": "Loja da oferta (Mercado Livre, Shopee, Amazon ou TikTok Shop)"
+   },
+   {
+    "name": "prova",
+    "token": "{prova}",
+    "description": "Prova social, quando a loja informa: “⭐ 4,8 · +1,5 mil vendidos”"
+   },
+   {
+    "name": "nota",
+    "token": "{nota}",
+    "description": "Nota do produto, se houver (ex.: 4,8)"
+   },
+   {
+    "name": "vendidos",
+    "token": "{vendidos}",
+    "description": "Quantidade vendida, se houver (ex.: +1,5 mil vendidos)"
+   },
+   {
+    "name": "hora",
+    "token": "{hora}",
+    "description": "Hora em que o preço foi lido na loja (ex.: 14h30) — use em “preço das {hora}, pode mudar”"
+   }
+  ],
+  "formatting": [
+   {
+    "syntax": "*texto*",
+    "label": "negrito"
+   },
+   {
+    "syntax": "_texto_",
+    "label": "itálico"
+   },
+   {
+    "syntax": "~texto~",
+    "label": "riscado"
+   }
+  ],
+  "rules": [
+   "O modelo precisa ter o marcador {link}.",
+   "Uma linha com marcador vazio some (ex.: sem cupom, some a linha do cupom).",
+   "Vale para o Telegram e o WhatsApp deste bot."
+  ],
+  "fields": {
+   "template": {
+    "label": "Modelo",
+    "max_length": 1500,
+    "help": "*negrito* · _itálico_ · ~riscado~ · linhas com marcador vazio somem. Vale para o Telegram e o WhatsApp deste bot."
+   },
+   "default_headline": {
+    "label": "Chamada fixa",
+    "max_length": 120,
+    "placeholder": "Automática",
+    "help": "Vazio = automática: o bot monta com o nome do produto e o desconto (ex.: “ECHO DOT COM 40% OFF”)."
+   },
+   "footer": {
+    "label": "Rodapé",
+    "max_length": 500,
+    "help": "Marcador {rodape} · aviso de link de afiliado."
+   }
+  }
+ },
+ "copy_groups": [
+  {
+   "key": "busca",
+   "label": "Busca e filtros",
+   "default": true
+  },
+  {
+   "key": "post",
+   "label": "Modelo do post",
+   "default": true
+  },
+  {
+   "key": "whatsapp",
+   "label": "Ritmo do WhatsApp",
+   "default": false
+  }
+ ],
+ "telegram": {
+  "token_steps": [
+   "No Telegram, abra o @BotFather e envie /newbot.",
+   "Escolha o nome e o usuário (terminando em bot).",
+   "Copie o token que ele envia e cole aqui."
+  ],
+  "token_example": "123456789:ABC...",
+  "token_max_length": 100,
+  "target_example": "@meucanal",
+  "target_max_length": 64,
+  "target_name_max_length": 120,
+  "target_help": "Adicione o bot como administrador do canal/grupo (com permissão de publicar). Use @nomedocanal ou o ID (-100...). Canal privado: encaminhe um post do canal para o bot (no privado) e ele responde com o ID.",
+  "botfather_url": "https://t.me/BotFather"
+ },
+ "whatsapp": {
+  "connect_steps": [
+   "Pegue o celular com o chip deste bot e abra o WhatsApp.",
+   "⋮ (ou Configurações) → Aparelhos conectados → Conectar um aparelho.",
+   "Aponte a câmera para este QR Code."
+  ],
+  "states": {
+   "open": "Conectado",
+   "connecting": "Aguardando a leitura do QR Code",
+   "close": "Desconectado",
+   "missing": "Número ainda não conectado",
+   "unknown": "Serviço do WhatsApp indisponível"
+  },
+  "poll_seconds": 3,
+  "qr_refresh_seconds": 20,
+  "max_groups": 20,
+  "help": "Use um chip só para este bot — se um número for bloqueado, os outros bots continuam."
+ },
+ "offer_statuses": [
+  {
+   "value": "new",
+   "label": "Aguardando"
+  },
+  {
+   "value": "queued",
+   "label": "Na fila"
+  },
+  {
+   "value": "posted",
+   "label": "Publicadas"
+  },
+  {
+   "value": "discarded",
+   "label": "Descartadas"
+  },
+  {
+   "value": "failed",
+   "label": "Com falha"
+  }
+ ],
+ "offer_targets": [
+  {
+   "value": "both",
+   "label": "Telegram e WhatsApp"
+  },
+  {
+   "value": "telegram",
+   "label": "Telegram"
+  },
+  {
+   "value": "whatsapp",
+   "label": "WhatsApp"
+  }
+ ],
+ "offer_fields": {
+  "headline_max_length": 120,
+  "coupon_max_length": 40,
+  "affiliate_url_max_length": 500
+ },
+ "help": {
+  "pause_all": "“Pausar todos” desliga todos os bots de uma vez (ex.: manutenção, feriado). “Retomar” religa só os que estavam ligados antes.",
+  "copy": "Útil para criar um bot novo igual a um que já funciona. Token, canais, grupos e o número do WhatsApp não são copiados.",
+  "delete": "Excluir o bot apaga todo o histórico de postagens dele. Não dá para desfazer. Digite o nome do bot para confirmar.",
+  "run": "Buscar ofertas agora pode levar até 1 minuto.",
+  "how_it_works": "De tempos em tempos o bot busca ofertas nas lojas com os filtros deste bot e publica, no modelo deste bot, nos destinos deste bot."
+ }
+}

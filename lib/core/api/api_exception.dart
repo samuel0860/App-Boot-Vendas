@@ -91,15 +91,23 @@ class ApiException implements Exception {
         _ => 'Algo deu errado. Tente de novo.',
       };
 
-  static List<String> _strings(Object? v) =>
-      v is List ? v.map((e) => e is Map ? '${e['message'] ?? e}' : e.toString()).toList() : const [];
+  static List<String> _strings(Object? v) => v is List
+      ? v.map((e) => e is Map ? '${e['message'] ?? e}' : e.toString()).toList()
+      : v is Map
+          ? v.values.map((e) => '$e').toList()
+          : const [];
 
-  static Map<String, String> _fields(Object? v) => v is List
-      ? {
-          for (final e in v)
-            if (e is Map && e['field'] != null) '${e['field']}': '${e['message'] ?? ''}',
-        }
-      : const {};
+  /// `errors` como lista `[{field, message}]` ou como objeto `{campo: texto}`.
+  static Map<String, String> _fields(Object? v) {
+    if (v is Map) return v.map((k, e) => MapEntry('$k', '$e'));
+    if (v is List) {
+      return {
+        for (final e in v)
+          if (e is Map && e['field'] != null) '${e['field']}': '${e['message'] ?? ''}',
+      };
+    }
+    return const {};
+  }
 
   @override
   String toString() => 'ApiException($status, $code)';

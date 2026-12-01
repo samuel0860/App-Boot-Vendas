@@ -67,6 +67,8 @@ class MenuScreen extends ConsumerWidget {
                 _item(context, Icons.bar_chart_rounded, 'Estatísticas', () => context.push('/stats')),
                 _item(context, Icons.history_rounded, 'Histórico', () => context.push('/history')),
                 _item(context, Icons.shield_outlined, 'Segurança e dados', () => context.push('/security')),
+                _item(context, Icons.point_of_sale_outlined, 'Vendas', () => context.push('/sales'),
+                    subtitle: 'Bot de vendas, catálogo, pedidos e clientes'),
                 _item(context, Icons.dashboard_customize_outlined, 'Painel completo',
                     () => openPanel(context, PanelPaths.home, title: 'Painel completo', preferNative: false),
                     subtitle: 'Tudo o que existe no site'),

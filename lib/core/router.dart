@@ -13,6 +13,7 @@ import '../features/auth/complete_signup_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/signup_screen.dart';
 import '../features/auth/social_auth.dart';
+import '../features/bots/bot_screen.dart';
 import '../features/bots/bots_screen.dart';
 import '../features/finance/finance_screen.dart';
 import '../features/home/home_screen.dart';
@@ -20,6 +21,7 @@ import '../features/menu/menu_screen.dart';
 import '../features/offers/import_screen.dart';
 import '../features/offers/offers_screen.dart';
 import '../features/plan/plan_screen.dart';
+import '../features/sales/sales_routes.dart';
 import '../features/system/system_screens.dart';
 import '../features/web/web_link.dart';
 import '../features/web/web_panel_screen.dart';
@@ -119,6 +121,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/history', builder: (_, _) => const HistoryScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/security', builder: (_, _) => const SecurityScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/admins', builder: (_, _) => const AdminsScreen()),
+      ...salesRoutes(_rootKey),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: '/bots/:id',
+        builder: (_, s) => BotScreen(
+          botId: int.tryParse(s.pathParameters['id'] ?? '') ?? 0,
+          initialSection: s.uri.queryParameters['section'],
+        ),
+      ),
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: '/web',

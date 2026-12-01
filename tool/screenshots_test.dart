@@ -154,6 +154,10 @@ void main() {
           'GET /offers': (c) => (200, _offers(c.query['status'] as String)),
           'GET /finance': (_) => (200, _finance()),
           'GET /devices': (_) => (200, fixture('devices')),
+          'GET /bots/options': (_) => (200, fixture('bot_options')),
+          'GET /bots/1': (_) => (200, fixture('bot_detail')),
+          'GET /bots/1/whatsapp': (_) => (200, fixture('whatsapp_connect')),
+          'POST /bots/1/template/preview': (_) => (200, {'errors': <String>[], 'telegram_html': '<b>Prévia</b>', 'whatsapp_text': '*Prévia*'}),
         });
         final container = ProviderContainer(
           retry: (_, _) => null,
@@ -184,6 +188,12 @@ void main() {
           ('/plan', 'plano'),
           ('/account', 'conta'),
           ('/offers/import', 'postar-link'),
+          ('/bots/1', 'bot-geral'),
+          ('/bots/1?section=search', 'bot-busca'),
+          ('/bots/1?section=template', 'bot-modelo'),
+          ('/bots/1?section=telegram', 'bot-telegram'),
+          ('/bots/1?section=whatsapp', 'bot-whatsapp'),
+          ('/bots/1?section=general', 'bot-config'),
         ]) {
           router.go(path);
           await _shot(tester, key, '$name-$tag');

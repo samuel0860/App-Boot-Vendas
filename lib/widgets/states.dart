@@ -14,6 +14,7 @@ class AsyncBody<T> extends StatelessWidget {
     this.isEmpty,
     this.empty,
     this.skeleton,
+    this.errorBuilder,
   });
 
   final AsyncValue<T> value;
@@ -25,6 +26,9 @@ class AsyncBody<T> extends StatelessWidget {
   final Widget? empty;
   final Widget? skeleton;
 
+  /// Erro com tela própria (ex.: plano sem a função). Devolva null para o padrão.
+  final Widget? Function(Object error)? errorBuilder;
+
   @override
   Widget build(BuildContext context) {
     final List<Widget> children;
@@ -32,7 +36,7 @@ class AsyncBody<T> extends StatelessWidget {
     if (value.hasValue && data is T) {
       children = (isEmpty?.call(data) ?? false) && empty != null ? [empty!] : builder(data);
     } else if (value.hasError) {
-      children = [ErrorState(error: value.error!, onRetry: onRefresh)];
+      children = [errorBuilder?.call(value.error!) ?? ErrorState(error: value.error!, onRetry: onRefresh)];
     } else {
       children = [skeleton ?? const SkeletonList()];
     }
