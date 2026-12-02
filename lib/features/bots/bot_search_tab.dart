@@ -16,7 +16,7 @@ import 'bots_screen.dart';
 /// Como os campos aparecem na tela (só a arrumação; rótulos, limites e ajuda vêm da API).
 /// Campo que a API mandar e não estiver aqui vai para "Outros ajustes".
 const _sections = <(String, String?, List<String>)>[
-  ('Como publica', null, ['mode', 'interval_minutes', 'max_posts_per_cycle', 'spacing_seconds', 'no_repeat_days', 'rank_by', 'active_hours']),
+  ('Como publica', null, ['mode', 'interval_minutes', 'max_posts_per_cycle', 'spacing_seconds', 'no_repeat_days', 'repost_min_drop', 'diverse', 'diverse_hours', 'rank_by', 'active_hours']),
   ('Filtros', null, ['min_discount', 'min_price', 'max_price', 'blocked_words', 'skip_fake']),
   ('Mercado Livre', 'mercadolivre', ['categories', 'keywords', 'ml_require_affiliate']),
   ('Shopee', 'shopee', ['shopee_keywords', 'shopee_categories', 'shopee_sort', 'track_links']),
