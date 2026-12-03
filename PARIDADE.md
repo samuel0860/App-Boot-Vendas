@@ -83,3 +83,11 @@ e os contadores do resultado de "Buscar agora". Próximo passo: o backend mandar
 
 ## Início separado em Promoções e Bot de vendas (03/12/2026)
 - Painel e app: o Início tem duas áreas, "Promoções e afiliados" (comissão, posts, bots) e "Bot de vendas (X1 no Telegram)" (vendas em 30 dias e clientes, só aparece se houver vendas ou clientes). "Comissão em 30 dias" não soma mais as vendas do bot.
+
+## Onboarding guiado (Início)
+
+- Cartão "Faltam X de N" no Início (`lib/features/home/onboarding.dart`): usa só o checklist `setup` do bot mais adiantado
+  (`GET /bots`, passos obrigatórios). Sem bot, mostra "Criar seu primeiro bot" + os passos fixos. Some quando algum bot está pronto.
+- O destino de cada passo é deduzido do **texto** do passo (token/canal → aba Telegram, loja → Lojas e APIs, resto → bot).
+  Falta no backend: mandar uma chave estável por passo (ex.: `key: "telegram_token"`/`"store"`) em `bots[].setup.steps`
+  para o app não depender do texto. Enquanto isso, mudar o texto no servidor pode mudar o destino.

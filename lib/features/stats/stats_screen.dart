@@ -226,11 +226,12 @@ class _DailyChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (daily.isEmpty)
+    if (daily.isEmpty) {
       return Text(
         'Sem posts no período.',
         style: TextStyle(color: context.colors.muted),
       );
+    }
     final maxY = daily
         .map((d) => d.total)
         .fold<int>(0, (a, b) => a > b ? a : b);

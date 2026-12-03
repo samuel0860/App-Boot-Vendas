@@ -142,8 +142,9 @@ class SecurityScreen extends ConsumerWidget {
                                 message: 'Depois, entre com e-mail e senha.',
                                 confirmLabel: 'Desconectar',
                               )) {
-                                if (context.mounted)
+                                if (context.mounted) {
                                   await _run(context, ref, api.unlinkGoogle);
+                                }
                               }
                             },
                             child: const Text('Desconectar'),

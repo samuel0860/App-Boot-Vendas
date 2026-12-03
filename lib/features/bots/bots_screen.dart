@@ -229,8 +229,9 @@ class _BotCardState extends ConsumerState<BotCard> {
     setState(() => _busy = true);
     try {
       final active = await ref.read(apiProvider).toggleBot(widget.bot.id);
-      if (mounted)
+      if (mounted) {
         showMessage(context, active ? 'Bot ligado.' : 'Bot desligado.');
+      }
       await widget.onChanged();
     } catch (e) {
       if (mounted) showError(context, e);

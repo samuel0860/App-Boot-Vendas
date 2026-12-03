@@ -39,6 +39,7 @@ Future<void> showDeleteAccountFlow(BuildContext context, WidgetRef ref) async {
                 decoration: InputDecoration(
                   labelText: 'Senha',
                   suffixIcon: IconButton(
+                    tooltip: hide ? 'Mostrar senha' : 'Esconder senha',
                     icon: Icon(hide ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                     onPressed: () => setState(() => hide = !hide),
                   ),

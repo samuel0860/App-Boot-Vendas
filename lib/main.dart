@@ -57,14 +57,19 @@ class AchadinhoApp extends ConsumerWidget {
       builder: (context, child) {
         final mq = MediaQuery.of(context);
         // fonte do sistema respeitada, mas com teto para o layout não quebrar
+        final theme = Theme.of(context);
         return MediaQuery(
           data: mq.copyWith(textScaler: mq.textScaler.clamp(minScaleFactor: 0.85, maxScaleFactor: 1.5)),
-          child: ColoredBox(
-            color: Theme.of(context).scaffoldBackgroundColor,
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: kMaxContentWidth),
-                child: child ?? const SizedBox.shrink(),
+          // "Reduzir movimento" do sistema: troca de tela sem animação
+          child: Theme(
+            data: mq.disableAnimations ? theme.copyWith(pageTransitionsTheme: const _NoMotionTransitions()) : theme,
+            child: ColoredBox(
+              color: theme.scaffoldBackgroundColor,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: kMaxContentWidth),
+                  child: child ?? const SizedBox.shrink(),
+                ),
               ),
             ),
           ),
@@ -79,4 +84,24 @@ class AchadinhoApp extends ConsumerWidget {
       ],
     );
   }
+}
+
+class _NoMotionBuilder extends PageTransitionsBuilder {
+  const _NoMotionBuilder();
+
+  @override
+  Widget buildTransitions<T>(PageRoute<T> route, BuildContext context, Animation<double> animation,
+          Animation<double> secondaryAnimation, Widget child) =>
+      child;
+}
+
+class _NoMotionTransitions extends PageTransitionsTheme {
+  const _NoMotionTransitions()
+      : super(builders: const {
+          TargetPlatform.android: _NoMotionBuilder(),
+          TargetPlatform.iOS: _NoMotionBuilder(),
+          TargetPlatform.linux: _NoMotionBuilder(),
+          TargetPlatform.macOS: _NoMotionBuilder(),
+          TargetPlatform.windows: _NoMotionBuilder(),
+        });
 }

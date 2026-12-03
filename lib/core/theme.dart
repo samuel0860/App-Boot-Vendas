@@ -396,8 +396,11 @@ class AppTheme {
         trackColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.selected) ? limao : null,
         ),
+        // no claro, limão sobre branco quase não aparece: contorno azul-noite no ligado
         trackOutlineColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? limao : null,
+          (s) => s.contains(WidgetState.selected)
+              ? (brightness == Brightness.light ? azulNoite : limao)
+              : null,
         ),
       ),
     );

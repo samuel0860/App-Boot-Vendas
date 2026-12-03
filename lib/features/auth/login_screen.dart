@@ -90,8 +90,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         ],
       ),
     );
-    if (create == true && mounted)
+    if (create == true && mounted) {
       unawaited(context.push('/signup', extra: social));
+    }
   }
 
   void _submitPassword() {
@@ -222,10 +223,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               ?.copyWith(color: Colors.white),
                         ),
                         const SizedBox(height: 4),
-                        Text(
+                        const Text(
                           'Entre com a mesma conta do site.',
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Color(0xFFEAEEFF),
                             fontSize: 15,
                           ),

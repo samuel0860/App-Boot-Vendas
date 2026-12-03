@@ -47,6 +47,8 @@ class AsyncBody<T> extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
         children: [
           if (value.isLoading && value.hasValue) const LinearProgressIndicator(minHeight: 2),
+          // a atualização falhou, mas o último dado carregado continua na tela
+          if (value.hasError && value.hasValue && !value.isLoading) _StaleBanner(error: value.error!, onRetry: onRefresh),
           ...children,
         ],
       ),
@@ -216,4 +218,41 @@ void showMessage(BuildContext context, String message) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(message)));
+}
+
+/// "Mostrando o último dado": aparece quando a atualização falha (ex.: sem internet) e já havia dado na tela.
+class _StaleBanner extends StatelessWidget {
+  const _StaleBanner({required this.error, required this.onRetry});
+
+  final Object error;
+  final Future<void> Function() onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final offline = error is ApiException && (error as ApiException).isOffline;
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
+        decoration: BoxDecoration(
+          color: c.warn.withValues(alpha: .14),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: c.warn.withValues(alpha: .5)),
+        ),
+        child: Row(children: [
+          Icon(offline ? Icons.wifi_off_rounded : Icons.history_rounded, size: 18, color: c.warn),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              offline ? 'Sem conexão. Mostrando o último dado carregado.' : 'Não deu para atualizar. Mostrando o último dado carregado.',
+              style: const TextStyle(fontSize: 13),
+            ),
+          ),
+          TextButton(onPressed: onRetry, child: const Text('Tentar de novo')),
+        ]),
+      ),
+    );
+  }
 }

@@ -14,6 +14,8 @@ import '../../widgets/cards.dart';
 import '../../widgets/earnings_chart.dart';
 import '../../widgets/states.dart';
 import '../../core/theme_mode.dart';
+import '../bots/bots_screen.dart';
+import 'onboarding.dart';
 
 final dashboardProvider = FutureProvider.autoDispose<Dashboard>(
   (ref) => ref.read(apiProvider).dashboard(),
@@ -28,6 +30,7 @@ class HomeScreen extends ConsumerWidget {
   Future<void> _refresh(WidgetRef ref) async {
     ref.invalidate(dashboardProvider);
     ref.invalidate(plansProvider);
+    ref.invalidate(botsProvider);
     await Future.wait([
       ref.read(dashboardProvider.future).then((_) {}, onError: (_) {}),
       ref.read(plansProvider.future).then((_) {}, onError: (_) {}),
@@ -66,6 +69,7 @@ class HomeScreen extends ConsumerWidget {
           const SizedBox(height: 14),
           const _QuickActions(),
           const SizedBox(height: 16),
+          const _OnboardingCard(),
           if (plan != null && plan.limited) ...[
             PlanUsageCard(plan: plan),
             const SizedBox(height: 12),
@@ -532,6 +536,76 @@ class _QuickAction extends StatelessWidget {
               Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w700)),
             ]),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Falta X de N": passo a passo para o usuário novo. Some quando algum bot está pronto.
+class _OnboardingCard extends ConsumerWidget {
+  const _OnboardingCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bots = ref.watch(botsProvider).value;
+    final plan = bots == null ? null : buildOnboarding(bots);
+    if (plan == null) return const SizedBox.shrink();
+    final c = context.colors;
+    final next = plan.next;
+    final title = plan.missing == 1 ? 'Falta 1 de ${plan.total}' : 'Faltam ${plan.missing} de ${plan.total}';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Semantics(
+              header: true,
+              child: Text('$title para seu bot começar a postar',
+                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+            ),
+            const SizedBox(height: 10),
+            Semantics(
+              label: '${plan.done} de ${plan.total} passos concluídos',
+              excludeSemantics: true,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: LinearProgressIndicator(value: plan.done / plan.total, minHeight: 8),
+              ),
+            ),
+            const SizedBox(height: 6),
+            for (final s in plan.steps)
+              InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: s.done ? null : () => context.push(s.route),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Row(children: [
+                    Icon(s.done ? Icons.check_circle_rounded : Icons.radio_button_unchecked,
+                        size: 22, color: s.done ? c.ok : c.muted),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(s.label,
+                          style: TextStyle(
+                              decoration: s.done ? TextDecoration.lineThrough : null,
+                              color: s.done ? c.muted : null)),
+                    ),
+                    if (!s.done) Icon(Icons.chevron_right_rounded, color: c.muted),
+                  ]),
+                ),
+              ),
+            if (next != null) ...[
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () => context.push(next.route),
+                  child: Text('Continuar: ${next.label}', maxLines: 1, overflow: TextOverflow.ellipsis),
+                ),
+              ),
+            ],
+          ]),
         ),
       ),
     );

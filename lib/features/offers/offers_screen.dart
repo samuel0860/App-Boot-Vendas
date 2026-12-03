@@ -370,8 +370,9 @@ class _OfferCardState extends ConsumerState<OfferCard> {
       showDragHandle: true,
       builder: (_) => EditOfferSheet(offer: widget.offer),
     );
-    if (updated != null)
+    if (updated != null) {
       ref.read(offersProvider(widget.offersKey).notifier).replace(updated);
+    }
   }
 
   Future<void> _act(Future<void> Function() call, String done) async {

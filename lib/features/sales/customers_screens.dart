@@ -50,6 +50,7 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
                   hintText: 'Nome, @usuário ou ID do Telegram',
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: IconButton(
+                    tooltip: 'Limpar busca',
                     icon: const Icon(Icons.clear),
                     onPressed: () {
                       _search.clear();
@@ -314,7 +315,7 @@ class _FunnelScreenState extends ConsumerState<FunnelScreen> {
                       contentPadding: EdgeInsets.zero,
                       title: Text(l.label),
                       subtitle: Text(l.link, style: const TextStyle(fontSize: 12)),
-                      trailing: IconButton(icon: const Icon(Icons.copy_rounded), onPressed: () => copyText(context, l.link, 'Link copiado.')),
+                      trailing: IconButton(tooltip: 'Copiar link', icon: const Icon(Icons.copy_rounded), onPressed: () => copyText(context, l.link, 'Link copiado.')),
                     ),
                 ]),
               ),

@@ -214,8 +214,8 @@ class _PlanCard extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: current
-                  ? OutlinedButton(onPressed: null, child: const Text('Seu plano atual'))
-                  : FilledButton(onPressed: null, child: const Text('Assinatura em breve')),
+                  ? const OutlinedButton(onPressed: null, child: Text('Seu plano atual'))
+                  : const FilledButton(onPressed: null, child: Text('Assinatura em breve')),
             ),
           ]),
         ),

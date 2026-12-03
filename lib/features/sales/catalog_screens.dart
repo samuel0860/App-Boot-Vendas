@@ -733,7 +733,7 @@ class _CouponSheetState extends ConsumerState<_CouponSheet> {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.event_outlined),
                   title: Text(_until == null ? 'Sem prazo' : 'Vale até ${Fmt.day(_until!)}/${_until!.year}'),
-                  trailing: _until == null ? null : IconButton(icon: const Icon(Icons.clear), onPressed: () => setState(() => _until = null)),
+                  trailing: _until == null ? null : IconButton(tooltip: 'Remover a data', icon: const Icon(Icons.clear), onPressed: () => setState(() => _until = null)),
                   onTap: () async {
                     final now = DateTime.now();
                     final d = await showDatePicker(context: context, firstDate: now, lastDate: DateTime(now.year + 3), initialDate: _until ?? now);
