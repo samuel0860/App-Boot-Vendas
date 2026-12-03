@@ -11,6 +11,7 @@ class FlowStore {
   final Map<String, dynamic> raw;
   String get name => '${raw['name'] ?? ''}';
   String get short => '${raw['short'] ?? ''}';
+  String get key => '${raw['key'] ?? ''}';
   bool get on => raw['on'] == true;
   bool get ready => raw['ready'] == true;
 }
@@ -322,37 +323,43 @@ class _IconBox extends StatelessWidget {
   }
 }
 
+/// Logo de verdade de cada loja (Shopee, Mercado Livre, Amazon, TikTok) numa bolinha com a cor da marca.
 class _StoreChip extends StatelessWidget {
   const _StoreChip({required this.store});
 
   final FlowStore store;
 
+  static const _bg = {
+    'shopee': Color(0xFFEE4D2D),
+    'mercadolivre': Color(0xFFFFE600),
+    'amazon': Color(0xFF232F3E),
+    'tiktok': Color(0xFF000000),
+  };
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final missing = store.on && !store.ready;
-    final color = !store.on ? c.muted : (missing ? c.warn : c.ok);
+    final bg = _bg[store.key];
     return Tooltip(
-      message: !store.on
-          ? '${store.name} (desligada)'
-          : (missing ? '${store.name}: falta conectar a conta' : store.name),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: store.on ? .13 : .08),
-          borderRadius: BorderRadius.circular(99),
-          border: missing
-              ? Border.all(color: color.withValues(alpha: .6))
-              : null,
-        ),
-        child: Text(
-          store.short,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            color: color,
-            decoration: store.on ? null : TextDecoration.lineThrough,
+      message: !store.on ? '${store.name} (desligada)' : (missing ? '${store.name}: falta conectar a conta' : store.name),
+      child: Opacity(
+        opacity: store.on ? 1 : .45,
+        child: Container(
+          width: 38,
+          height: 38,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: bg ?? c.surface2,
+            shape: BoxShape.circle,
+            border: Border.all(color: missing ? c.warn : const Color(0xFF262A35), width: missing ? 2 : 1),
           ),
+          child: bg == null
+              ? Text(store.short, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Colors.white))
+              : Padding(
+                  padding: EdgeInsets.all(store.key == 'mercadolivre' ? 3 : 8),
+                  child: SvgPicture.asset('assets/brands/${store.key}.svg', semanticsLabel: store.name),
+                ),
         ),
       ),
     );

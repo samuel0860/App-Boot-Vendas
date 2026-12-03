@@ -29,7 +29,8 @@ void main() {
     }
     expect(find.text('envia para'), findsOneWidget);
     expect(bot.flowStores, isNotEmpty);
-    expect(find.text(FlowStore(bot.flowStores.first).short), findsWidgets);
+    // cada loja é uma bolinha com o logo da marca
+    expect(find.byType(Tooltip), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 

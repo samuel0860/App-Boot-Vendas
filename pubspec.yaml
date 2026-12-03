@@ -90,6 +90,10 @@ flutter:
     - assets/icon/icon.png
     - assets/brands/telegram.svg
     - assets/brands/whatsapp.svg
+    - assets/brands/shopee.svg
+    - assets/brands/mercadolivre.svg
+    - assets/brands/amazon.svg
+    - assets/brands/tiktok.svg
 
   fonts:
     - family: Sora
