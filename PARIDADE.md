@@ -57,3 +57,14 @@ e os contadores do resultado de "Buscar agora". Próximo passo: o backend mandar
 - Envio de arquivo (upload de imagem) dentro do Painel completo no Android pode não abrir o seletor de arquivos.
   Se o painel precisar, use o site no navegador ou peça a tela nativa.
 - Se a sessão do painel expirar dentro do WebView, toque em **Recarregar** (gera um novo login automático).
+
+## Visual (igual ao site de vendas e ao painel)
+
+- Paleta: azul `#0131cd`, azul-escuro `#00165e`, azul-noite `#000b33`, limão `#b9fc01`. As cores ficam em `lib/core/theme.dart`
+  (`AppTheme.azul`, `azulEscuro`, `azulNoite`, `limao`). Mudou a cor no painel (`static/css/admin.css`)? Mude aqui também.
+- Modo escuro = azul vivo com cartões em azul mais claro e destaque limão; modo claro = fundo branco-azulado, barra azul.
+- Botão principal: pílula limão com texto azul-noite. Fontes: Sora (títulos) e Inter (texto), em `assets/fonts/` (a mesma do painel).
+- Logos de verdade do Telegram e do WhatsApp: `BrandIcon` (`lib/widgets/brand.dart`, SVGs em `assets/brands/`).
+- Fluxo do bot com fundo preto (como no site): `BotFlowChart` usa um tema escuro próprio.
+- Ícone do app: quadrado azul com a etiqueta limão (`assets/icon/icon.svg`, igual ao favicon do painel).
+  Para gerar de novo: `flutter test tool/render_icons_test.dart`, `dart run flutter_launcher_icons`, `dart run flutter_native_splash:create`.

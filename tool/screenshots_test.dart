@@ -32,6 +32,16 @@ Future<void> _loadFonts() async {
     fallback.addFont(read(f));
   }
   await fallback.load();
+  Future<void> own(String family, List<String> files) async {
+    final l = FontLoader(family);
+    for (final f in files) {
+      l.addFont(Future.value(ByteData.view(File('assets/fonts/$f').readAsBytesSync().buffer)));
+    }
+    await l.load();
+  }
+
+  await own('Sora', ['Sora-700.ttf', 'Sora-800.ttf']);
+  await own('Inter', ['Inter-400.ttf', 'Inter-500.ttf', 'Inter-600.ttf', 'Inter-700.ttf']);
   await (FontLoader('MaterialIcons')..addFont(read('MaterialIcons-Regular.otf'))).load();
 }
 

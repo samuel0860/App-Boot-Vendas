@@ -9,13 +9,16 @@ import '../../core/providers.dart';
 import '../../core/theme.dart';
 import '../../data/models/bots.dart';
 import '../../data/repos/bots_repo.dart';
+import '../../widgets/brand.dart';
 import '../../widgets/cards.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/states.dart';
 import '../web/web_link.dart';
 import 'bot_screen.dart';
 
-final botsProvider = FutureProvider.autoDispose<BotsResponse>((ref) => ref.read(apiProvider).bots());
+final botsProvider = FutureProvider.autoDispose<BotsResponse>(
+  (ref) => ref.read(apiProvider).bots(),
+);
 
 Color levelColor(BuildContext context, BotLevel level) {
   final c = context.colors;
@@ -55,7 +58,10 @@ class BotsScreen extends ConsumerWidget {
             title: const Text('Limite de bots do plano'),
             content: Text(o.limitMessage ?? 'Seu plano não permite mais bots.'),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Fechar')),
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Fechar'),
+              ),
               FilledButton(
                 onPressed: () {
                   Navigator.pop(ctx);
@@ -73,10 +79,17 @@ class BotsScreen extends ConsumerWidget {
         title: 'Novo bot',
         label: 'Nome do bot',
         confirmLabel: 'Criar',
-        helper: 'Ex.: Ofertas Tech. Depois você configura lojas, canais e o modelo do post.',
+        helper:
+            'Ex.: Ofertas Tech. Depois você configura lojas, canais e o modelo do post.',
       );
       if (name == null || name.trim().isEmpty || !context.mounted) return;
-      final r = await ref.read(apiProvider).createBot(name.length > o.nameMaxLength ? name.substring(0, o.nameMaxLength) : name);
+      final r = await ref
+          .read(apiProvider)
+          .createBot(
+            name.length > o.nameMaxLength
+                ? name.substring(0, o.nameMaxLength)
+                : name,
+          );
       ref.invalidate(botsProvider);
       ref.invalidate(botOptionsProvider);
       if (!context.mounted) return;
@@ -92,7 +105,11 @@ class BotsScreen extends ConsumerWidget {
     if (!await confirm(
       context,
       title: pause ? 'Pausar todos os bots?' : 'Retomar os bots?',
-      message: help ?? (pause ? 'Todos os bots param de publicar.' : 'Os bots que estavam ligados voltam a publicar.'),
+      message:
+          help ??
+          (pause
+              ? 'Todos os bots param de publicar.'
+              : 'Os bots que estavam ligados voltam a publicar.'),
       confirmLabel: pause ? 'Pausar todos' : 'Retomar',
     )) {
       return;
@@ -122,8 +139,16 @@ class BotsScreen extends ConsumerWidget {
               _ => openPanel(context, PanelPaths.help, title: 'Guia rápido'),
             },
             itemBuilder: (_) => [
-              if (superuser) const PopupMenuItem(value: 'pause', child: Text('Pausar todos')),
-              if (superuser) const PopupMenuItem(value: 'resume', child: Text('Retomar todos')),
+              if (superuser)
+                const PopupMenuItem(
+                  value: 'pause',
+                  child: Text('Pausar todos'),
+                ),
+              if (superuser)
+                const PopupMenuItem(
+                  value: 'resume',
+                  child: Text('Retomar todos'),
+                ),
               const PopupMenuItem(value: 'help', child: Text('Guia rápido')),
             ],
           ),
@@ -144,11 +169,16 @@ class BotsScreen extends ConsumerWidget {
         empty: EmptyState(
           icon: Icons.smart_toy_outlined,
           title: 'Você ainda não tem bots',
-          message: 'Toque em "Novo bot" para criar o primeiro. O Guia rápido mostra o passo a passo.',
+          message:
+              'Toque em "Novo bot" para criar o primeiro. O Guia rápido mostra o passo a passo.',
           action: superuser
-              ? FilledButton(onPressed: () => _create(context, ref), child: const Text('Criar meu primeiro bot'))
+              ? FilledButton(
+                  onPressed: () => _create(context, ref),
+                  child: const Text('Criar meu primeiro bot'),
+                )
               : FilledButton(
-                  onPressed: () => openPanel(context, PanelPaths.help, title: 'Guia rápido'),
+                  onPressed: () =>
+                      openPanel(context, PanelPaths.help, title: 'Guia rápido'),
                   child: const Text('Abrir o Guia rápido'),
                 ),
         ),
@@ -156,10 +186,18 @@ class BotsScreen extends ConsumerWidget {
           if (!r.offersModuleOnline)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: Pill(label: 'Robô de ofertas fora do ar', color: context.colors.danger, icon: Icons.cloud_off_rounded),
+              child: Pill(
+                label: 'Robô de ofertas fora do ar',
+                color: context.colors.danger,
+                icon: Icons.cloud_off_rounded,
+              ),
             ),
           for (final b in r.items) ...[
-            BotCard(bot: b, canToggle: superuser, onChanged: () => _refresh(ref)),
+            BotCard(
+              bot: b,
+              canToggle: superuser,
+              onChanged: () => _refresh(ref),
+            ),
             const SizedBox(height: 12),
           ],
         ],
@@ -169,7 +207,12 @@ class BotsScreen extends ConsumerWidget {
 }
 
 class BotCard extends ConsumerStatefulWidget {
-  const BotCard({super.key, required this.bot, required this.canToggle, required this.onChanged});
+  const BotCard({
+    super.key,
+    required this.bot,
+    required this.canToggle,
+    required this.onChanged,
+  });
 
   final Bot bot;
   final bool canToggle;
@@ -186,7 +229,8 @@ class _BotCardState extends ConsumerState<BotCard> {
     setState(() => _busy = true);
     try {
       final active = await ref.read(apiProvider).toggleBot(widget.bot.id);
-      if (mounted) showMessage(context, active ? 'Bot ligado.' : 'Bot desligado.');
+      if (mounted)
+        showMessage(context, active ? 'Bot ligado.' : 'Bot desligado.');
       await widget.onChanged();
     } catch (e) {
       if (mounted) showError(context, e);
@@ -216,9 +260,18 @@ class _BotCardState extends ConsumerState<BotCard> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(b.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                        Text(
+                          b.name,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 16,
+                          ),
+                        ),
                         if (b.telegramUsername != null)
-                          Text('@${b.telegramUsername}', style: TextStyle(color: muted, fontSize: 13)),
+                          Text(
+                            '@${b.telegramUsername}',
+                            style: TextStyle(color: muted, fontSize: 13),
+                          ),
                       ],
                     ),
                   ),
@@ -229,15 +282,26 @@ class _BotCardState extends ConsumerState<BotCard> {
                     child: _busy
                         ? const Padding(
                             padding: EdgeInsets.all(14),
-                            child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+                            child: SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
                           )
-                        : Switch(value: b.isActive, onChanged: widget.canToggle ? (_) => _toggle() : null),
+                        : Switch(
+                            value: b.isActive,
+                            onChanged: widget.canToggle
+                                ? (_) => _toggle()
+                                : null,
+                          ),
                   ),
                 ],
               ),
               const SizedBox(height: 8),
               Pill(
-                label: b.levelLabel.isEmpty ? (b.isActive ? 'Ligado' : 'Desligado') : b.levelLabel,
+                label: b.levelLabel.isEmpty
+                    ? (b.isActive ? 'Ligado' : 'Desligado')
+                    : b.levelLabel,
                 color: color,
                 icon: levelIcon(level),
               ),
@@ -251,14 +315,19 @@ class _BotCardState extends ConsumerState<BotCard> {
                       children: [
                         Icon(Icons.error_outline, size: 16, color: color),
                         const SizedBox(width: 6),
-                        Expanded(child: Text(p, style: const TextStyle(fontSize: 13))),
+                        Expanded(
+                          child: Text(p, style: const TextStyle(fontSize: 13)),
+                        ),
                       ],
                     ),
                   ),
               ],
               if (b.setup.required > 0 && b.setup.done < b.setup.required) ...[
                 const SizedBox(height: 10),
-                Text('Configuração: ${b.setup.done} de ${b.setup.required} passos', style: TextStyle(color: muted, fontSize: 13)),
+                Text(
+                  'Configuração: ${b.setup.done} de ${b.setup.required} passos',
+                  style: TextStyle(color: muted, fontSize: 13),
+                ),
                 const SizedBox(height: 6),
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
@@ -270,10 +339,25 @@ class _BotCardState extends ConsumerState<BotCard> {
                 spacing: 16,
                 runSpacing: 6,
                 children: [
-                  _Stat(icon: Icons.send_rounded, label: '${b.posted24h} em 24h'),
-                  if (b.whatsappTargets > 0) _Stat(icon: Icons.chat_outlined, label: '${b.whatsapp24h} no WhatsApp'),
-                  _Stat(icon: Icons.schedule_rounded, label: '${b.queued} na fila'),
-                  _Stat(icon: Icons.inbox_outlined, label: '${b.waiting} aguardando'),
+                  _Stat(
+                    icon: Icons.send_rounded,
+                    brand: Brand.telegram,
+                    label: '${b.posted24h} em 24h',
+                  ),
+                  if (b.whatsappTargets > 0)
+                    _Stat(
+                      icon: Icons.chat_outlined,
+                      brand: Brand.whatsapp,
+                      label: '${b.whatsapp24h} no WhatsApp',
+                    ),
+                  _Stat(
+                    icon: Icons.schedule_rounded,
+                    label: '${b.queued} na fila',
+                  ),
+                  _Stat(
+                    icon: Icons.inbox_outlined,
+                    label: '${b.waiting} aguardando',
+                  ),
                 ],
               ),
               const SizedBox(height: 6),
@@ -281,12 +365,16 @@ class _BotCardState extends ConsumerState<BotCard> {
                 [
                   if (b.stores.isNotEmpty) b.stores.join(', '),
                   '${b.telegramTargets} canal(is) no Telegram',
-                  if (b.whatsappTargets > 0) '${b.whatsappTargets} grupo(s) no WhatsApp',
+                  if (b.whatsappTargets > 0)
+                    '${b.whatsappTargets} grupo(s) no WhatsApp',
                 ].join(' · '),
                 style: TextStyle(color: muted, fontSize: 12),
               ),
               if (b.lastPostAt != null)
-                Text('Último post: ${Fmt.ago(b.lastPostAt)}', style: TextStyle(color: muted, fontSize: 12)),
+                Text(
+                  'Último post: ${Fmt.ago(b.lastPostAt)}',
+                  style: TextStyle(color: muted, fontSize: 12),
+                ),
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton.icon(
@@ -304,18 +392,24 @@ class _BotCardState extends ConsumerState<BotCard> {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({required this.icon, required this.label});
+  const _Stat({required this.icon, required this.label, this.brand});
 
   final IconData icon;
+  final Brand? brand;
   final String label;
 
   @override
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Icon(icon, size: 16, color: context.colors.muted),
+      brand != null
+          ? BrandIcon(brand!, size: 16)
+          : Icon(icon, size: 16, color: context.colors.muted),
       const SizedBox(width: 4),
-      Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+      Text(
+        label,
+        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+      ),
     ],
   );
 }

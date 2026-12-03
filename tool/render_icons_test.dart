@@ -25,7 +25,7 @@ Future<void> _render(WidgetTester tester, String svg, String out, double size, {
     var image = await boundary.toImage();
     if (opaque) {
       final rec = ui.PictureRecorder();
-      final canvas = Canvas(rec)..drawColor(const Color(0xFF5B47F5), BlendMode.src);
+      final canvas = Canvas(rec)..drawColor(const Color(0xFF0131CD), BlendMode.src);
       canvas.drawImage(image, Offset.zero, Paint());
       image = await rec.endRecording().toImage(image.width, image.height);
     }
