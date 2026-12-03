@@ -1,3 +1,4 @@
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -90,6 +91,11 @@ class HomeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
           ],
+          const _SectionTitle(
+            icon: Icons.campaign_outlined,
+            title: 'Promoções e afiliados',
+            subtitle: 'O que os bots postam e a comissão dos seus links.',
+          ),
           _StatsGrid(d: d),
           if (!d.shopeeConnected) ...[
             const SizedBox(height: 12),
@@ -126,8 +132,97 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
           ],
+          if (d.sales30d != null && (d.sales30d! > Decimal.zero || d.clients > 0)) ...[
+            const SizedBox(height: 22),
+            const _SectionTitle(
+              icon: Icons.shopping_cart_outlined,
+              title: 'Bot de vendas (X1 no Telegram)',
+              subtitle: 'Quem compra seus planos e conteúdos direto pelo bot.',
+            ),
+            _SalesGrid(d: d),
+          ],
         ],
       ),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle({required this.icon, required this.title, required this.subtitle});
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: AppTheme.limao,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, size: 20, color: AppTheme.azulNoite),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                Text(subtitle, style: TextStyle(color: c.muted, fontSize: 12)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SalesGrid extends StatelessWidget {
+  const _SalesGrid({required this.d});
+
+  final Dashboard d;
+
+  @override
+  Widget build(BuildContext context) {
+    final tiles = [
+      PaletteTile(
+        label: 'Vendas em 30 dias',
+        value: Fmt.money(d.sales30d),
+        icon: Icons.shopping_cart_outlined,
+        tone: TileTone.navy,
+        hint: 'pagas pelo bot',
+        onTap: () => context.push('/sales/orders'),
+      ),
+      PaletteTile(
+        label: 'Clientes',
+        value: Fmt.integer(d.clients),
+        icon: Icons.people_outline_rounded,
+        tone: TileTone.white,
+        hint: 'no bot de vendas',
+        onTap: () => context.push('/sales/customers'),
+      ),
+    ];
+    return Row(
+      children: [
+        for (var i = 0; i < tiles.length; i++) ...[
+          if (i > 0) const SizedBox(width: 12),
+          Expanded(
+            child: SizedBox(
+              height: 124 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.5),
+              child: tiles[i],
+            ),
+          ),
+        ],
+      ],
     );
   }
 }
@@ -157,11 +252,11 @@ class _StatsGrid extends StatelessWidget {
         onTap: () => context.go('/finance'),
       ),
       PaletteTile(
-        label: 'Ganho em 30 dias',
-        value: Fmt.money(d.earned30d),
+        label: 'Comissão em 30 dias',
+        value: Fmt.money(d.earned30d - (d.sales30d ?? Decimal.zero)),
         icon: Icons.trending_up_rounded,
         tone: TileTone.white,
-        hint: 'comissões + vendas',
+        hint: 'pelos seus links',
         onTap: () => context.go('/finance'),
       ),
       PaletteTile(

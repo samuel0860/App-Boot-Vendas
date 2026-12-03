@@ -80,3 +80,6 @@ e os contadores do resultado de "Buscar agora". Próximo passo: o backend mandar
 - **Guia rápido** é tela do app (`/help`); "Painel completo" e a lista "No painel" saíram do Menu. O WebView só abre como
   reserva quando uma tela nativa é desligada pela configuração remota.
 - Se mudar o texto do guia no site (`templates/admin/help.html`), mude também `lib/features/help/help_screen.dart`.
+
+## Início separado em Promoções e Bot de vendas (03/12/2026)
+- Painel e app: o Início tem duas áreas, "Promoções e afiliados" (comissão, posts, bots) e "Bot de vendas (X1 no Telegram)" (vendas em 30 dias e clientes, só aparece se houver vendas ou clientes). "Comissão em 30 dias" não soma mais as vendas do bot.
