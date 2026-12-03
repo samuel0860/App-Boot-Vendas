@@ -159,27 +159,23 @@ class AppTheme {
     extra: AppColors.dark,
   );
 
+  /// Mesmas fontes do site: Sora nos títulos (traço firme, letras um pouco coladas) e Inter no texto.
   static TextTheme _text(Color text, Color text2) {
     const sora = 'Sora';
-    TextStyle t(double size, FontWeight w, {String? family, Color? color}) =>
-        TextStyle(
-          fontFamily: family ?? 'Inter',
-          fontSize: size,
-          fontWeight: w,
-          color: color ?? text,
-        );
+    TextStyle t(double size, FontWeight w, {String? family, Color? color, double spacing = 0}) =>
+        TextStyle(fontFamily: family ?? 'Inter', fontSize: size, fontWeight: w, color: color ?? text, letterSpacing: spacing);
     return TextTheme(
-      displaySmall: t(32, FontWeight.w800, family: sora),
-      headlineLarge: t(28, FontWeight.w800, family: sora),
-      headlineMedium: t(24, FontWeight.w800, family: sora),
-      headlineSmall: t(20, FontWeight.w700, family: sora),
-      titleLarge: t(20, FontWeight.w700, family: sora),
-      titleMedium: t(16, FontWeight.w600),
-      titleSmall: t(14, FontWeight.w600),
-      bodyLarge: t(16, FontWeight.w400),
-      bodyMedium: t(14, FontWeight.w400),
-      bodySmall: t(12, FontWeight.w400, color: text2),
-      labelLarge: t(14, FontWeight.w600),
+      displaySmall: t(32, FontWeight.w800, family: sora, spacing: -.8),
+      headlineLarge: t(28, FontWeight.w800, family: sora, spacing: -.7),
+      headlineMedium: t(24, FontWeight.w800, family: sora, spacing: -.6),
+      headlineSmall: t(20, FontWeight.w800, family: sora, spacing: -.4),
+      titleLarge: t(20, FontWeight.w800, family: sora, spacing: -.4),
+      titleMedium: t(16, FontWeight.w700, family: sora, spacing: -.2),
+      titleSmall: t(14, FontWeight.w700, family: sora, spacing: -.1),
+      bodyLarge: t(16, FontWeight.w400, spacing: -.1),
+      bodyMedium: t(14, FontWeight.w400, spacing: -.1),
+      bodySmall: t(12, FontWeight.w400, color: text2, spacing: -.05),
+      labelLarge: t(14, FontWeight.w600, spacing: -.1),
       labelMedium: t(12, FontWeight.w500),
       labelSmall: t(11, FontWeight.w500),
     );

@@ -12,7 +12,7 @@ import '../../widgets/brand.dart';
 import '../../widgets/cards.dart';
 import '../../widgets/earnings_chart.dart';
 import '../../widgets/states.dart';
-import '../web/web_link.dart';
+import '../../core/theme_mode.dart';
 
 final dashboardProvider = FutureProvider.autoDispose<Dashboard>(
   (ref) => ref.read(apiProvider).dashboard(),
@@ -44,6 +44,7 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Início'),
         actions: [
+          const ThemeToggleButton(),
           if (plan != null)
             Padding(
               padding: const EdgeInsets.only(right: 12),
@@ -60,14 +61,10 @@ class HomeScreen extends ConsumerWidget {
         onRefresh: () => _refresh(ref),
         skeleton: const SkeletonList(grid: true, count: 2, itemHeight: 180),
         builder: (d) => [
-          if (name != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(
-                'Olá, $name',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ),
+          _Hero(name: firstName(name), summary: d),
+          const SizedBox(height: 14),
+          const _QuickActions(),
+          const SizedBox(height: 16),
           if (plan != null && plan.limited) ...[
             PlanUsageCard(plan: plan),
             const SizedBox(height: 12),
@@ -88,8 +85,8 @@ class HomeScreen extends ConsumerWidget {
               text: d.attention == 1
                   ? '1 item precisa da sua atenção.'
                   : '${d.attention} itens precisam da sua atenção.',
-              action: 'Ver no painel',
-              onTap: () => openPanel(context, PanelPaths.home, title: 'Painel'),
+              action: 'Ver bots',
+              onTap: () => context.go('/bots'),
             ),
             const SizedBox(height: 12),
           ],
@@ -101,11 +98,7 @@ class HomeScreen extends ConsumerWidget {
               color: context.colors.info,
               text: 'Conecte a Shopee para ver suas comissões aqui.',
               action: 'Conectar',
-              onTap: () => openPanel(
-                context,
-                PanelPaths.storesSettings,
-                title: 'Lojas e APIs',
-              ),
+              onTap: () => context.push('/stores'),
             ),
           ],
           const SizedBox(height: 16),
@@ -146,40 +139,47 @@ class _StatsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
     final tiles = [
-      StatTile(
+      PaletteTile(
         label: 'Comissão hoje',
         value: Fmt.money(d.commissionToday),
         icon: Icons.payments_outlined,
-        color: c.ok,
-        hint: d.shopeeConnected ? null : 'Shopee não conectada',
+        tone: TileTone.navy,
+        hint: d.shopeeConnected ? 'Shopee' : 'Shopee não conectada',
+        onTap: () => context.go('/finance'),
       ),
-      StatTile(
+      PaletteTile(
         label: 'Pedidos hoje',
         value: Fmt.integer(d.ordersToday),
         icon: Icons.shopping_bag_outlined,
-        color: c.series[0],
+        tone: TileTone.lime,
+        hint: 'pelos seus links',
+        onTap: () => context.go('/finance'),
       ),
-      StatTile(
-        label: 'Ganho 30 dias',
+      PaletteTile(
+        label: 'Ganho em 30 dias',
         value: Fmt.money(d.earned30d),
         icon: Icons.trending_up_rounded,
-        color: Theme.of(context).colorScheme.primary,
+        tone: TileTone.white,
+        hint: 'comissões + vendas',
+        onTap: () => context.go('/finance'),
       ),
-      StatTile(
+      PaletteTile(
         label: 'Posts em 24h',
         value: Fmt.integer(d.posts24h),
         icon: Icons.send_rounded,
         brand: Brand.telegram,
-        color: c.series[1],
-        hint: d.whatsapp24h > 0 ? '${d.whatsapp24h} no WhatsApp' : null,
+        tone: TileTone.blue,
+        hint: d.whatsapp24h > 0 ? '${d.whatsapp24h} no WhatsApp' : 'no Telegram',
+        onTap: () => context.go('/offers'),
       ),
-      StatTile(
+      PaletteTile(
         label: 'Bots ligados',
         value: '${d.botsActive} de ${d.botsTotal}',
         icon: Icons.smart_toy_outlined,
-        color: d.botsActive > 0 ? c.ok : c.warn,
+        tone: TileTone.navy,
+        hint: d.offersModuleOnline ? 'módulo online' : 'módulo fora do ar',
+        onTap: () => context.go('/bots'),
       ),
     ];
     return LayoutBuilder(
@@ -196,7 +196,7 @@ class _StatsGrid extends StatelessWidget {
                     ? box.maxWidth
                     : w,
                 height:
-                    116 *
+                    124 *
                     MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.5),
                 child: tiles[i],
               ),
@@ -215,48 +215,60 @@ class PlanUsageCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
     final limit = plan.dailyPosts ?? 0;
-    return Card(
-      color: plan.limitReached ? c.dangerSoft : c.primarySoft,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'Plano ${plan.name}: ${plan.postsToday} de $limit posts hoje',
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                ),
-              ],
+    final reached = plan.limitReached;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppTheme.azulEscuro,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white.withValues(alpha: .2)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(color: AppTheme.limao, borderRadius: BorderRadius.circular(11)),
+              child: const Icon(Icons.bolt_rounded, color: AppTheme.azulNoite, size: 20),
             ),
-            const SizedBox(height: 10),
-            UsageBar(value: plan.usage, danger: plan.limitReached),
-            const SizedBox(height: 10),
-            Text(
-              plan.limitReached
-                  ? 'Limite de hoje atingido. As ofertas ficam na fila até amanhã.'
-                  : 'Quando chegar no limite, as ofertas ficam na fila até amanhã.',
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                fontSize: 13,
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                'Plano ${plan.name} · ${plan.postsToday} de $limit posts hoje',
+                style: const TextStyle(fontFamily: 'Sora', fontWeight: FontWeight.w700, color: Colors.white, fontSize: 15),
               ),
             ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: () => context.push('/plan'),
-                icon: const Icon(Icons.workspace_premium_outlined),
-                label: const Text('Ver planos'),
-              ),
+          ]),
+          const SizedBox(height: 12),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: LinearProgressIndicator(
+              value: plan.usage,
+              minHeight: 10,
+              backgroundColor: Colors.white.withValues(alpha: .2),
+              color: reached ? const Color(0xFFFFC4C9) : AppTheme.limao,
             ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            reached
+                ? 'Limite de hoje atingido. As ofertas ficam na fila até amanhã.'
+                : 'Quando chegar no limite, as ofertas ficam na fila até amanhã.',
+            style: const TextStyle(color: Color(0xFFEAEEFF), fontSize: 13, height: 1.35),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: () => context.push('/plan'),
+              icon: const Icon(Icons.workspace_premium_outlined),
+              label: const Text('Ver planos'),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -294,4 +306,139 @@ class _Notice extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// Primeiro nome do jeito certo: "samuel@gmail.com" → "Samuel", "loja da ana" → "Loja".
+String firstName(String? raw) {
+  var n = (raw ?? '').trim();
+  if (n.isEmpty) return '';
+  if (n.contains('@')) n = n.split('@').first;
+  n = n.split(RegExp(r'[\s._-]+')).first;
+  return n.isEmpty ? '' : n[0].toUpperCase() + n.substring(1);
+}
+
+/// Boas-vindas: cartão azul com a grade do site, o nome e um resumo do dia.
+class _Hero extends StatelessWidget {
+  const _Hero({required this.name, required this.summary});
+
+  final String name;
+  final Dashboard summary;
+
+  String get _greeting {
+    final h = DateTime.now().hour;
+    return h < 12 ? 'Bom dia' : (h < 18 ? 'Boa tarde' : 'Boa noite');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: dark ? const [AppTheme.azulEscuro, AppTheme.azulNoite] : const [AppTheme.azul, AppTheme.azulEscuro],
+        ),
+        border: Border.all(color: Colors.white.withValues(alpha: .2)),
+      ),
+      child: Stack(children: [
+        const Positioned.fill(child: CustomPaint(painter: GridPainter())),
+        Positioned(
+          right: -40,
+          top: -40,
+          child: Container(width: 150, height: 150, decoration: BoxDecoration(shape: BoxShape.circle, color: AppTheme.limao.withValues(alpha: .16))),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(18),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(_greeting, style: const TextStyle(color: Color(0xFFEAEEFF), fontSize: 14, fontWeight: FontWeight.w500)),
+            const SizedBox(height: 2),
+            Row(children: [
+              Flexible(
+                child: Text(
+                  name.isEmpty ? 'Olá!' : 'Olá, $name',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontFamily: 'Sora', fontWeight: FontWeight.w800, fontSize: 28, letterSpacing: -.8, color: Colors.white),
+                ),
+              ),
+              if (name.isNotEmpty) ...[
+                const SizedBox(width: 8),
+                const Icon(Icons.waving_hand_rounded, color: AppTheme.limao, size: 26),
+              ],
+            ]),
+            const SizedBox(height: 6),
+            Text(
+              summary.botsActive > 0
+                  ? '${summary.botsActive} ${summary.botsActive == 1 ? 'bot trabalhando' : 'bots trabalhando'} agora · ${summary.posts24h} posts em 24h'
+                  : 'Seus bots estão desligados. Ligue um para as ofertas voltarem a sair.',
+              style: const TextStyle(color: Color(0xFFEAEEFF), height: 1.35),
+            ),
+          ]),
+        ),
+      ]),
+    );
+  }
+}
+
+class _QuickActions extends StatelessWidget {
+  const _QuickActions();
+
+  @override
+  Widget build(BuildContext context) {
+    final items = <(IconData, String, VoidCallback)>[
+      (Icons.add_rounded, 'Novo bot', () => context.go('/bots')),
+      (Icons.local_offer_outlined, 'Ofertas', () => context.go('/offers')),
+      (Icons.link_rounded, 'Postar link', () => context.push('/offers/import')),
+      (Icons.menu_book_outlined, 'Guia', () => context.push('/help')),
+    ];
+    return Row(children: [
+      for (var i = 0; i < items.length; i++) ...[
+        if (i > 0) const SizedBox(width: 10),
+        Expanded(child: _QuickAction(icon: items[i].$1, label: items[i].$2, onTap: items[i].$3, primary: i == 0)),
+      ],
+    ]);
+  }
+}
+
+class _QuickAction extends StatelessWidget {
+  const _QuickAction({required this.icon, required this.label, required this.onTap, this.primary = false});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool primary;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final bg = primary ? AppTheme.limao : (dark ? AppTheme.azulEscuro : Colors.white);
+    final fg = primary ? AppTheme.azulNoite : (dark ? Colors.white : AppTheme.azul);
+    return Semantics(
+      button: true,
+      label: label,
+      child: Material(
+        color: bg,
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: primary ? AppTheme.limao : context.colors.border),
+            ),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Icon(icon, color: fg, size: 24),
+              const SizedBox(height: 6),
+              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w700)),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
 }

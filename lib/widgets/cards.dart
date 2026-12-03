@@ -239,3 +239,91 @@ class UsageBar extends StatelessWidget {
     );
   }
 }
+
+enum TileTone { navy, lime, white, blue }
+
+/// Cartão de número no estilo do site: fundo só da paleta (azul-escuro, limão, branco ou azul), número grande em Sora.
+class PaletteTile extends StatelessWidget {
+  const PaletteTile({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.icon,
+    required this.tone,
+    this.hint,
+    this.brand,
+    this.onTap,
+  });
+
+  final String label;
+  final String value;
+  final IconData icon;
+  final TileTone tone;
+  final String? hint;
+  final Brand? brand;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final (bg, fg, soft, chip, border) = switch (tone) {
+      TileTone.navy => (AppTheme.azulEscuro, Colors.white, const Color(0xFFCDD6FF), const Color(0x29FFFFFF), const Color(0x38FFFFFF)),
+      TileTone.lime => (AppTheme.limao, AppTheme.azulNoite, const Color(0xCC000B33), const Color(0x1F000B33), AppTheme.limao),
+      TileTone.white => (Colors.white, AppTheme.azul, const Color(0xFF3D4A7A), const Color(0xFFE8EDFF), const Color(0xFFDDE3F7)),
+      TileTone.blue => (AppTheme.azul, Colors.white, const Color(0xFFEAEEFF), const Color(0x29FFFFFF), const Color(0x66FFFFFF)),
+    };
+    final iconColor = tone == TileTone.navy ? AppTheme.limao : fg;
+    return Material(
+      color: bg,
+      borderRadius: BorderRadius.circular(18),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Ink(
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: border)),
+          child: Stack(children: [
+            Positioned(
+              right: -26,
+              top: -26,
+              child: Container(
+                width: 92,
+                height: 92,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: fg.withValues(alpha: .08)),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(children: [
+                    Container(
+                      width: 34,
+                      height: 34,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: brand != null ? Colors.white : chip,
+                        borderRadius: BorderRadius.circular(11),
+                      ),
+                      child: brand != null ? BrandIcon(brand!, size: 20) : Icon(icon, size: 19, color: iconColor),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: soft, height: 1.2)),
+                    ),
+                  ]),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(value, style: TextStyle(fontFamily: 'Sora', fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -.6, color: fg)),
+                  ),
+                  Text(hint ?? ' ', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: soft)),
+                ],
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}

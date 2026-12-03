@@ -6,7 +6,7 @@ import '../../core/env.dart';
 import '../../core/providers.dart';
 import '../../widgets/brand.dart';
 import '../account/account_screen.dart';
-import '../web/web_link.dart';
+import '../../core/theme_mode.dart';
 
 /// Ícones dos itens que o servidor manda no `web_menu`.
 IconData webMenuIcon(String name) => switch (name) {
@@ -34,9 +34,7 @@ class MenuScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(sessionProvider).me;
-    final config = ref.watch(appConfigProvider).value;
     final version = ref.watch(packageInfoProvider).value;
-    final webMenu = (config?.webMenu ?? const []).where((m) => nativeRouteFor(m.path) == null).toList();
     return Scaffold(
       appBar: AppBar(title: const Text('Menu')),
       body: RefreshIndicator(
@@ -61,7 +59,7 @@ class MenuScreen extends ConsumerWidget {
               child: Column(children: [
                 _item(context, Icons.workspace_premium_outlined, 'Meu plano', () => context.push('/plan')),
                 _item(context, Icons.menu_book_outlined, 'Guia rápido',
-                    () => openPanel(context, PanelPaths.help, title: 'Guia rápido')),
+                    () => context.push('/help')),
                 _item(context, Icons.person_outline_rounded, 'Minha conta', () => context.push('/account')),
                 _item(context, Icons.storefront_outlined, 'Lojas e APIs', () => context.push('/stores')),
                 _item(context, Icons.bar_chart_rounded, 'Estatísticas', () => context.push('/stats')),
@@ -69,24 +67,10 @@ class MenuScreen extends ConsumerWidget {
                 _item(context, Icons.shield_outlined, 'Segurança e dados', () => context.push('/security')),
                 _item(context, Icons.point_of_sale_outlined, 'Vendas', () => context.push('/sales'),
                     subtitle: 'Bot de vendas, catálogo, pedidos e clientes'),
-                _item(context, Icons.dashboard_customize_outlined, 'Painel completo',
-                    () => openPanel(context, PanelPaths.home, title: 'Painel completo', preferNative: false),
-                    subtitle: 'Tudo o que existe no site'),
               ]),
             ),
-            if (webMenu.isNotEmpty) ...[
-              const SizedBox(height: 20),
-              Padding(
-                padding: const EdgeInsets.only(left: 4, bottom: 8),
-                child: Text('No painel', style: Theme.of(context).textTheme.labelLarge),
-              ),
-              Card(
-                child: Column(children: [
-                  for (final item in webMenu)
-                    _item(context, webMenuIcon(item.icon), item.title, () => openPanel(context, item.path, title: item.title)),
-                ]),
-              ),
-            ],
+            const SizedBox(height: 20),
+            const _AppearanceCard(),
             const SizedBox(height: 20),
             Card(
               child: Column(children: [
@@ -119,4 +103,36 @@ class MenuScreen extends ConsumerWidget {
         trailing: chevron ? const Icon(Icons.chevron_right_rounded) : null,
         onTap: onTap,
       );
+}
+
+/// Aparência: claro, escuro ou o do aparelho (igual ao site, que tem o botão da lua).
+class _AppearanceCard extends ConsumerWidget {
+  const _AppearanceCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final mode = ref.watch(themeModeProvider);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Aparência', style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<ThemeMode>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(value: ThemeMode.light, icon: Icon(Icons.light_mode_outlined, size: 18), label: Text('Claro')),
+                ButtonSegment(value: ThemeMode.dark, icon: Icon(Icons.dark_mode_outlined, size: 18), label: Text('Escuro')),
+                ButtonSegment(value: ThemeMode.system, icon: Icon(Icons.brightness_auto_outlined, size: 18), label: Text('Auto')),
+              ],
+              selected: {mode},
+              onSelectionChanged: (v) => ref.read(themeModeProvider.notifier).set(v.first),
+            ),
+          ),
+        ]),
+      ),
+    );
+  }
 }

@@ -8,6 +8,7 @@ import 'dart:ui' as ui;
 import 'package:achadinhopro/core/format.dart';
 import 'package:achadinhopro/core/providers.dart';
 import 'package:achadinhopro/core/router.dart';
+import 'package:achadinhopro/core/theme_mode.dart';
 import 'package:achadinhopro/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -181,6 +182,8 @@ void main() {
         final container = ProviderContainer(
           retry: (_, _) => null,
           overrides: [
+            // o app começa no claro; o teste escolhe o tema da captura
+            themeModeProvider.overrideWith(() => _FixedTheme(dark ? ThemeMode.dark : ThemeMode.light)),
             tokenStorageProvider.overrideWithValue(t.storage),
             apiProvider.overrideWithValue(t.api),
             onlineProvider.overrideWith((ref) => Stream.value(true)),
@@ -226,4 +229,12 @@ void main() {
       }, timeout: const Timeout(Duration(minutes: 3)));
     }
   }
+}
+
+class _FixedTheme extends ThemeModeController {
+  _FixedTheme(this._mode);
+  final ThemeMode _mode;
+
+  @override
+  ThemeMode build() => _mode;
 }

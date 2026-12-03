@@ -29,6 +29,7 @@ class PanelPaths {
 /// Páginas do painel que já têm tela nativa: o app abre a tela nativa no lugar do WebView.
 /// Cada função nova do site entra aqui quando ganhar tela (veja PARIDADE.md).
 final nativeRoutes = <String, String>{
+  '/admin/ajuda': '/help',
   '/admin/offers/settings': '/stores',
   '/admin/offers/stats': '/stats',
   '/admin/logs': '/history',

@@ -23,6 +23,7 @@ import '../features/offers/offers_screen.dart';
 import '../features/plan/plan_screen.dart';
 import '../features/sales/sales_routes.dart';
 import '../features/system/system_screens.dart';
+import '../features/help/help_screen.dart';
 import '../features/web/web_link.dart';
 import '../features/web/web_panel_screen.dart';
 import '../widgets/states.dart';
@@ -116,6 +117,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/offers/import', builder: (_, _) => const ImportOfferScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/plan', builder: (_, _) => native('plan', const PlanScreen(), 'Meu plano')),
       GoRoute(parentNavigatorKey: _rootKey, path: '/account', builder: (_, _) => native('account', const AccountScreen(), 'Minha conta')),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/help', builder: (_, _) => const HelpScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/stores', builder: (_, _) => const StoresScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/stats', builder: (_, _) => const StatsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/history', builder: (_, _) => const HistoryScreen()),

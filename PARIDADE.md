@@ -68,3 +68,15 @@ e os contadores do resultado de "Buscar agora". Próximo passo: o backend mandar
 - Fluxo do bot com fundo preto (como no site): `BotFlowChart` usa um tema escuro próprio.
 - Ícone do app: quadrado azul com a etiqueta limão (`assets/icon/icon.svg`, igual ao favicon do painel).
   Para gerar de novo: `flutter test tool/render_icons_test.dart`, `dart run flutter_launcher_icons`, `dart run flutter_native_splash:create`.
+
+## Início, plano, tema e guia (igual ao site, sem mandar para o site)
+
+- **Início**: cartão de boas-vindas com o nome ("Olá, Samuel"), atalhos (Novo bot, Ofertas, Postar link, Guia) e cartões de número
+  só nas cores da paleta (`PaletteTile` em `lib/widgets/cards.dart`). O nome vem de `me.account.name` (`firstName()` em `home_screen.dart`).
+- **Meu plano**: cartão do plano atual com uso do dia e comparação dos planos (Pro = "Mais escolhido"). Sem botão de assinar e sem link
+  para o site (regra das lojas). Mostra "Assinatura em breve", como o site.
+- **Tema claro/escuro**: botão lua/sol no Início e "Aparência" no Menu (Claro, Escuro, Auto). Padrão claro, como o site.
+  Fica guardado no aparelho (`lib/core/theme_mode.dart`).
+- **Guia rápido** é tela do app (`/help`); "Painel completo" e a lista "No painel" saíram do Menu. O WebView só abre como
+  reserva quando uma tela nativa é desligada pela configuração remota.
+- Se mudar o texto do guia no site (`templates/admin/help.html`), mude também `lib/features/help/help_screen.dart`.

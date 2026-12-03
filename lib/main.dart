@@ -8,6 +8,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 
 import 'core/env.dart';
+import 'core/theme_mode.dart';
 import 'core/format.dart';
 import 'core/providers.dart';
 import 'core/router.dart';
@@ -51,7 +52,7 @@ class AchadinhoApp extends ConsumerWidget {
       debugShowCheckedModeBanner: Env.isDev,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      themeMode: ThemeMode.system,
+      themeMode: ref.watch(themeModeProvider),
       routerConfig: ref.watch(routerProvider),
       builder: (context, child) {
         final mq = MediaQuery.of(context);

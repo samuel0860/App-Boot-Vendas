@@ -37,6 +37,10 @@ class Fmt {
   /// Preço de plano: "Grátis" quando zero, senão "R$ 49,00".
   static String planPrice(Decimal price) => price == Decimal.zero ? 'Grátis' : money(price);
 
+  /// Só o número do preço do plano: "49" (ou "49,90" quando tem centavos).
+  static String planPriceNumber(Decimal price) =>
+      price.isInteger ? price.toBigInt().toString() : money(price).replaceFirst(RegExp(r'^R\$\s*'), '');
+
   static String planPricePerMonth(Decimal price) => price == Decimal.zero ? 'Grátis' : '${money(price)} por mês';
 
   static String integer(int? value, {String empty = '—'}) {

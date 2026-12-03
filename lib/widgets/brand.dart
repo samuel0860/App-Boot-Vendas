@@ -123,13 +123,16 @@ class AuthBackdrop extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Stack(
     children: [
-      Positioned.fill(child: CustomPaint(painter: _GridPainter())),
+      Positioned.fill(child: CustomPaint(painter: GridPainter())),
       child,
     ],
   );
 }
 
-class _GridPainter extends CustomPainter {
+class GridPainter extends CustomPainter {
+  const GridPainter();
+
+
   @override
   void paint(Canvas canvas, Size size) {
     final line = Paint()
