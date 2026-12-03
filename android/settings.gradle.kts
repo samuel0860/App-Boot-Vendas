@@ -21,6 +21,8 @@ plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
     id("com.android.application") version "9.0.1" apply false
     id("org.jetbrains.kotlin.android") version "2.3.20" apply false
+    // Notificações (FCM): só é aplicado no app se existir android/app/google-services.json (veja app/build.gradle.kts)
+    id("com.google.gms.google-services") version "4.4.4" apply false
 }
 
 include(":app")

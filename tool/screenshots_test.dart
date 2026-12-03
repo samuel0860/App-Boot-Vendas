@@ -7,6 +7,8 @@ import 'dart:ui' as ui;
 
 import 'package:achadinhopro/core/format.dart';
 import 'package:achadinhopro/core/providers.dart';
+import 'package:achadinhopro/core/push/push_gateway.dart';
+import 'package:achadinhopro/core/push/push_service.dart';
 import 'package:achadinhopro/core/router.dart';
 import 'package:achadinhopro/core/theme_mode.dart';
 import 'package:achadinhopro/main.dart';
@@ -187,6 +189,7 @@ void main() {
             tokenStorageProvider.overrideWithValue(t.storage),
             apiProvider.overrideWithValue(t.api),
             onlineProvider.overrideWith((ref) => Stream.value(true)),
+            pushGatewayProvider.overrideWithValue(const NoopPushGateway()),
           ],
         );
         addTearDown(container.dispose);

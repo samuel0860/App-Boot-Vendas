@@ -101,6 +101,11 @@ Este servidor não compila iOS. Caminhos para gerar o `.ipa` (detalhes em `PUBLI
   com o certificado e o perfil em *secrets*.
 - Ou um Mac com Xcode.
 
+## Notificações push
+
+Código pronto e dormente (`lib/core/push/`). Sem os arquivos do Firebase o app funciona igual, sem aviso. Para ligar: **BUILDS.md → seção 7**.
+Servidor: `POST /push/register`, `DELETE /push/register`, `POST /push/test` (contrato em `BUILDS.md`).
+
 ## Nunca no Git
 
 `.env`, `*.jks`/`*.keystore`, `android/key.properties`, `google-services.json`, `GoogleService-Info.plist`

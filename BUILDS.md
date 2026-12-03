@@ -134,3 +134,38 @@ python3 tool/serve_web.py --port 8095 --backend http://10.10.0.111:8765
 
 `.env`, `*.jks`, `*.keystore`, `android/key.properties`, `google-services.json`, `GoogleService-Info.plist`
 (já estão no `.gitignore`).
+
+## 7. Notificações push (FCM) — como ativar
+
+O código do app já está pronto e **dormente**: sem os arquivos do Firebase o app compila, abre e funciona igual, só não recebe aviso
+(e a opção "Notificações" nem aparece em Minha conta). O Firebase Cloud Messaging é **gratuito**.
+
+Contrato com o servidor (backend): `POST /api/v1/push/register {"token","platform"}`, `DELETE /api/v1/push/register {"token"}`,
+`POST /api/v1/push/test → {"enabled","sent"}`. O push traz `notification{title,body}` e `data{"type","route"}`; `route` é uma tela
+do app (ex.: `/bots/1`), validada no aparelho (só telas internas conhecidas; o resto é ignorado).
+
+### Android (só precisa de uma conta Google comum)
+1. Em https://console.firebase.google.com crie um projeto (plano Spark, grátis).
+2. Adicione um app **Android** com o pacote `br.com.raizdev.achadinhopro` e outro com `br.com.raizdev.achadinhopro.dev` (sabor de teste).
+3. Baixe o `google-services.json` (com os dois apps) e salve em `android/app/google-services.json`. Já está no `.gitignore`: **não vai para o Git**.
+   Qualquer pessoa que gerar o APK precisa ter esse arquivo; sem ele o APK sai sem push.
+4. Gere o APK normalmente (`flutter clean` na primeira vez). O plugin do Google só entra quando o arquivo existe.
+5. Para o **servidor** enviar: Firebase → Configurações do projeto → Contas de serviço → *Gerar nova chave privada* (JSON).
+   Essa chave vai só para o servidor (`.env`/arquivo fora do Git), nunca para o app.
+6. Abra o app, entre, aceite "Receber avisos?" e use Minha conta → Notificações → *Enviar notificação de teste*.
+
+### iOS (exige conta Apple Developer paga, US$ 99/ano)
+Hoje o `Runner.entitlements` **não** tem `aps-environment` e o projeto não tem a capability Push, de propósito: isso quebraria a
+assinatura gratuita (Personal Team) usada para testar no Mac. Quando houver a conta paga:
+1. No portal da Apple, em Keys, crie uma chave **APNs** (arquivo `.p8`) e anote o Key ID e o Team ID.
+2. No Firebase → Configurações do projeto → Cloud Messaging → app iOS (`br.com.raizdev.achadinhopro`): envie a chave `.p8`.
+3. Baixe o `GoogleService-Info.plist` e coloque em `ios/Runner/` (no `.gitignore`); adicione o arquivo ao alvo Runner no Xcode.
+4. No Xcode: Runner → Signing & Capabilities → **+ Capability → Push Notifications** (e *Background Modes → Remote notifications*).
+   Isso grava `aps-environment` no `Runner.entitlements`.
+5. Rode `cd ios && pod install` (ou deixe o Flutter resolver) e teste em um iPhone de verdade: o simulador não recebe push de verdade.
+
+### Observações
+- A permissão do sistema só é pedida **depois do login**, depois de uma explicação curta (nunca na abertura fria). Quem recusa pode ligar em Minha conta.
+- Sair do app remove o aparelho no servidor; desligar em Minha conta também.
+- Foi usado o token clássico do FCM (`getToken`). O pacote `firebase_messaging` 17 marca essa chamada como obsoleta em favor de
+  `register()` (ID de instalação, outro modelo de envio direto). Enquanto o servidor usar a API HTTP v1 com `token`, o clássico é o certo.

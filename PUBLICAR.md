@@ -106,6 +106,13 @@ WhatsApp, já com o seu link de afiliado. No app você acompanha tudo de onde es
 Use a mesma conta do site: o que você muda no app aparece no site, e vice-versa.
 Para criar ou mudar de plano, acesse sua conta pelo site.
 
+## 5b. Notificações push
+
+Opcional na v1. O app já tem o código (dormente). Para ligar, siga **BUILDS.md → seção 7** (Firebase grátis para Android;
+no iOS precisa da conta Apple paga, chave APNs, `GoogleService-Info.plist` e a capability Push). Antes de enviar às lojas com push,
+atualize "Dados coletados" (token de notificação do aparelho, ligado à conta, só para avisos) e, no Google Play, a declaração de
+permissão `POST_NOTIFICATIONS` (nenhum formulário extra, só a Segurança dos dados).
+
 ## 6. Antes de cada envio
 
 - [ ] `flutter analyze` e `flutter test` sem erros.

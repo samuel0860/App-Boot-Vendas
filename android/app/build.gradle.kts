@@ -78,6 +78,12 @@ kotlin {
     }
 }
 
+// Notificações (FCM): o plugin do Google só entra quando o arquivo de configuração existe.
+// Sem android/app/google-services.json (fora do Git) o app compila e roda igual, só sem push.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 flutter {
     source = "../.."
 }

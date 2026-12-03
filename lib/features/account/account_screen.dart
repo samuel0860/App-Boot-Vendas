@@ -11,6 +11,7 @@ import '../../core/theme.dart';
 import '../../data/models/misc.dart';
 import '../../widgets/brand.dart';
 import '../../widgets/cards.dart';
+import '../../widgets/push_widgets.dart';
 import '../../widgets/states.dart';
 import 'delete_account.dart';
 
@@ -105,6 +106,7 @@ class AccountScreen extends ConsumerWidget {
             const SizedBox(height: 16),
             Card(
               child: Column(children: [
+                const NotificationsTile(),
                 ListTile(
                   leading: const Icon(Icons.shield_outlined),
                   title: const Text('Segurança e dados'),

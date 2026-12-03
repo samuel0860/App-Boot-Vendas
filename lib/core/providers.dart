@@ -15,6 +15,7 @@ import 'api/token_storage.dart';
 import 'api/token_storage_factory.dart';
 import 'env.dart';
 import 'format.dart';
+import 'push/push_service.dart';
 
 // --------------------------------------------------------------------------- API
 final tokenStorageProvider = Provider<TokenStorage>((ref) => createTokenStorage());
@@ -116,6 +117,8 @@ class SessionController extends Notifier<SessionState> {
   }
 
   Future<void> logout() async {
+    // tira este aparelho dos avisos enquanto ainda há login
+    await ref.read(pushProvider.notifier).unregister();
     try {
       await _api.logout();
     } on ApiException {

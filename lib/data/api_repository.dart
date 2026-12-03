@@ -70,6 +70,19 @@ class ApiRepository {
 
   Future<void> logout() => client.post('/auth/logout', (_) {});
 
+  // ---------------------------------------------------------------- notificações (push)
+  /// `platform`: `android` ou `ios`.
+  Future<void> registerPush(String token, String platform) =>
+      client.post('/push/register', (_) {}, body: {'token': token, 'platform': platform});
+
+  Future<void> unregisterPush(String token) => client.deleteWith('/push/register', (_) {}, body: {'token': token});
+
+  /// `enabled`: o servidor tem o push ligado. `sent`: quantos aparelhos receberam o teste.
+  Future<({bool enabled, int sent})> pushTest() => client.post('/push/test', (d) {
+        final m = d is Map ? d : const {};
+        return (enabled: m['enabled'] == true, sent: (m['sent'] as num?)?.toInt() ?? 0);
+      });
+
   // ---------------------------------------------------------------- conta
   Future<Me> me() => client.get('/me', _me);
 

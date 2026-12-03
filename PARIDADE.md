@@ -47,7 +47,7 @@ Atualizado em 01/12/2026 (app 1.0.0): tudo o que o cliente usa no site tem tela 
 | Mudar de plano / pagar | `/admin/billing` → Kiwify | **Não existe** | de propósito: regra das lojas |
 | Guia rápido | `/admin/ajuda` | WebView | Menu → Guia rápido |
 | Webhooks, assinaturas e clientes da plataforma (equipe) | `/admin/webhooks`, `/admin/platform`... | WebView | só para a equipe da plataforma |
-| Notificações push | — | **Não existe** | fase 3 (precisa de Firebase/APNs) |
+| Notificações push | — | **Nativa (dormente)** | código pronto: liga com `google-services.json` + o servidor enviando (BUILDS.md §7). Minha conta → Notificações |
 
 Rótulos que ainda estão fixos no app (a API não manda): "Modo", "Ordem das ofertas" e "Ordenar por" na aba Busca do bot,
 e os contadores do resultado de "Buscar agora". Próximo passo: o backend mandar esses rótulos em `/bots/options`.

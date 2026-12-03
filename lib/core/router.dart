@@ -26,7 +26,9 @@ import '../features/system/system_screens.dart';
 import '../features/help/help_screen.dart';
 import '../features/web/web_link.dart';
 import '../features/web/web_panel_screen.dart';
+import '../widgets/push_widgets.dart';
 import '../widgets/states.dart';
+import 'push/push_service.dart';
 import 'providers.dart';
 
 final _rootKey = GlobalKey<NavigatorState>();
@@ -154,14 +156,17 @@ class AppShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final online = ref.watch(onlineProvider).value ?? true;
     final maintenance = ref.watch(appConfigProvider).value?.maintenanceMessage;
-    return Scaffold(
+    final banner = ref.watch(pushProvider.select((s) => s.banner));
+    return PushPromptHost(
+      child: Scaffold(
       body: Column(children: [
         if (!online) const OfflineBanner(),
         if (maintenance != null && maintenance.isNotEmpty) MaintenanceBanner(message: maintenance),
+        if (banner != null) PushBanner(message: banner),
         Expanded(
           child: MediaQuery.removePadding(
             context: context,
-            removeTop: !online || (maintenance != null && maintenance.isNotEmpty),
+            removeTop: !online || (maintenance != null && maintenance.isNotEmpty) || banner != null,
             child: shell,
           ),
         ),
@@ -176,6 +181,7 @@ class AppShell extends ConsumerWidget {
           NavigationDestination(icon: Icon(Icons.payments_outlined), selectedIcon: Icon(Icons.payments_rounded), label: 'Ganhos'),
           NavigationDestination(icon: Icon(Icons.menu_rounded), selectedIcon: Icon(Icons.menu_open_rounded), label: 'Menu'),
         ],
+      ),
       ),
     );
   }

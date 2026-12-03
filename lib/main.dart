@@ -11,6 +11,7 @@ import 'core/env.dart';
 import 'core/theme_mode.dart';
 import 'core/format.dart';
 import 'core/providers.dart';
+import 'core/push/push_service.dart';
 import 'core/router.dart';
 import 'core/theme.dart';
 
@@ -26,6 +27,7 @@ Future<void> main() async {
   final container = ProviderContainer(retry: (_, _) => null);
   unawaited(container.read(sessionProvider.notifier).bootstrap());
   container.read(appConfigProvider);
+  container.read(pushSessionBridgeProvider); // notificações: liga depois do login, só se o Firebase estiver configurado
 
   runApp(UncontrolledProviderScope(container: container, child: const AchadinhoApp()));
 }
