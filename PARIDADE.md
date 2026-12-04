@@ -31,7 +31,7 @@ Atualizado em 01/12/2026 (app 1.0.0): tudo o que o cliente usa no site tem tela 
 | Bot: renomear, copiar, excluir | `/admin/offers/bots/{id}` | **Nativa** | Bot → Geral |
 | Ofertas (aguardando, fila, publicadas, falhas, descartadas), publicar, descartar, restaurar, editar | `/admin/offers` | **Nativa** | Ofertas |
 | Postar pelo link | `/admin/offers` | **Nativa** | Ofertas → Postar pelo link |
-| Lojas e APIs (Shopee, ML, Amazon, TikTok), testar, conectar | `/admin/offers/settings` | **Nativa** | Menu → Lojas e APIs |
+| Lojas e APIs (Shopee, ML, Amazon, TikTok, AliExpress), testar, conectar | `/admin/offers/settings` | **Nativa** | Menu → Lojas e APIs |
 | Estatísticas + relatório da Shopee | `/admin/offers/stats` | **Nativa** | Menu → Estatísticas |
 | Financeiro | `/admin/finance` | **Nativa** | Ganhos |
 | Bot de vendas (token, Mercado Pago, suporte) | `/admin/sales-bot` | **Nativa** | Menu → Vendas |
@@ -91,3 +91,12 @@ e os contadores do resultado de "Buscar agora". Próximo passo: o backend mandar
 - O destino de cada passo é deduzido do **texto** do passo (token/canal → aba Telegram, loja → Lojas e APIs, resto → bot).
   Falta no backend: mandar uma chave estável por passo (ex.: `key: "telegram_token"`/`"store"`) em `bots[].setup.steps`
   para o app não depender do texto. Enquanto isso, mudar o texto no servidor pode mudar o destino.
+
+## Nova loja: AliExpress (04/12/2026)
+- Backend já entrega (campos novos, nada removido): `GET /stores` ganha o item `aliexpress` (campos `aliexpress_app_key`,
+  `aliexpress_app_secret` secreto, `aliexpress_tracking_id`; ícone `package`); `GET /bots/options` ganha `stores[].key="aliexpress"` e
+  `sorts.aliexpress`; `bots[].search` ganha `stores.aliexpress`, `aliexpress_keywords`, `aliexpress_sort`.
+- O app precisa só tratar a chave nova de forma genérica: listar o cartão da loja, o interruptor "AliExpress" na aba Busca e filtros,
+  o campo de palavras-chave e o seletor de ordenação (`orders`, `commission`, `relevance`, `price_asc`, `price_desc`), e o selo da loja
+  nas ofertas (`platform="aliexpress"`). Se o app tiver lista fixa de lojas/selos, acrescentar `aliexpress`.
+- Aviso: a integração foi testada só com respostas simuladas; mostrar o resultado do "Testar" sem esconder erros.
