@@ -62,7 +62,8 @@ A **produção** roda na VPS `root@189.12.98.110` (ver seção 2.1).
   - **Vendas** (`sales/`): bot próprio no Telegram, PIX pelo Mercado Pago, cupons, upsell, recuperação de PIX, funil por origem.
 - **API do app**: `api/v1*.py`, contrato documentado em `docs/API.md` (a fonte de verdade para o app).
 - **Planos**: `core/plans.py` (Grátis, Pro, Agência). O plano é da conta. Preços **provisórios** (hoje R$ 49 e R$ 129).
-- **Pagamento dos planos**: **só pelo site, via Kiwify**. `core/kiwify.py` recebe o webhook e muda o plano da conta sozinho
+- **Pagamento dos planos (novo, 04/12/2026): InfinitePay**, só pelo site. `core/infinitepay.py`: o botão do plano abre o checkout (Pix/cartão); o aviso (webhook, sem assinatura) é sempre conferido em `payment_check`; cada pagamento vale 30 dias (`PLAN_PERIOD_DAYS`), **não renova sozinho** (a API não tem recorrência); vencido, a conta volta ao Grátis, entra normalmente e vê o aviso "Seu plano X acabou". Estorno só pelo app da InfinitePay (não há API); depois tirar o plano em `/admin/platform`. Falta o dono preencher `INFINITEPAY_HANDLE` no `.env` da VPS (sem isso o botão fica "Assinatura em breve"). O Kiwify continua no código, dormente.
+- (antigo) Pagamento dos planos: **só pelo site, via Kiwify**. `core/kiwify.py` recebe o webhook e muda o plano da conta sozinho
   (compra, renovação, reembolso, cancelamento). Link de cada plano vem do `.env` (`PLAN_CHECKOUT_PRO`, `PLAN_CHECKOUT_AGENCIA`).
 - **Configuração remota do app**: `core/app_config.py`, `GET /app/config` (versão mínima, aviso de manutenção, telas ligadas).
   Editável em `/admin/platform → Aplicativo`, sem publicar app novo.
