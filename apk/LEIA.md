@@ -1,6 +1,6 @@
 # APK para teste
 
-Baixe `achadinho-pro-1.0.0.apk` (versão 1.0.0), ligado ao site https://bot.salesstack.tech — entre com a mesma conta do site.
+Baixe `achadinho-pro.apk` (versão 1.0.0), ligado ao site https://bot.salesstack.tech — entre com a mesma conta do site.
 
 Instalar no Android: abra o arquivo baixado e, se pedir, permita "instalar apps desta fonte".
 
