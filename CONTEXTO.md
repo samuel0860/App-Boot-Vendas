@@ -24,13 +24,13 @@ A **produção** roda na VPS `root@189.12.98.110` (ver seção 2.1).
 | **App** | `app-boot` | `samuel0860/App-Boot-Vendas` | App Android e iOS do cliente | Flutter 3.44, Dart 3.12, Riverpod 3, go_router, dio, freezed |
 
 ```
- visitante ──► site-vendas-bot ──► bot.salesstack.tech (painel: criar conta / assinar no Kiwify)
+ visitante ──► site-vendas-bot ──► bot.salesstack.tech (painel: criar conta / pagar o plano na InfinitePay)
                                           │
  cliente ──► app Flutter ── /api/v1 ──────┤  Boot-Telegram (FastAPI)
  cliente ──► painel web ──────────────────┤   ├ backend      (painel + API)
                                           │   ├ offers_bot   (busca e posta ofertas)
  Telegram / WhatsApp ◄── posts dos bots ──┤   ├ telegram_bot (bot de vendas + PIX)
- Kiwify (webhook) ──► sobe/baixa o plano ─┘   ├ whatsapp     (Evolution API, 1 número por bot)
+ InfinitePay (webhook) ─► sobe o plano 30 dias ┘   ├ whatsapp     (Evolution API, 1 número por bot)
                                               ├ backup       (dump diário)
                                               └ postgres
 ```
@@ -62,8 +62,7 @@ A **produção** roda na VPS `root@189.12.98.110` (ver seção 2.1).
   - **Vendas** (`sales/`): bot próprio no Telegram, PIX pelo Mercado Pago, cupons, upsell, recuperação de PIX, funil por origem.
 - **API do app**: `api/v1*.py`, contrato documentado em `docs/API.md` (a fonte de verdade para o app).
 - **Planos**: `core/plans.py` (Grátis, Pro, Agência). O plano é da conta. Preços **provisórios** (hoje R$ 49 e R$ 129).
-- **Pagamento dos planos (novo, 04/12/2026): InfinitePay**, só pelo site. `core/infinitepay.py`: o botão do plano abre o checkout (Pix/cartão); o aviso (webhook, sem assinatura) é sempre conferido em `payment_check`; cada pagamento vale 30 dias (`PLAN_PERIOD_DAYS`), **não renova sozinho** (a API não tem recorrência); vencido, a conta volta ao Grátis, entra normalmente e vê o aviso "Seu plano X acabou". Estorno só pelo app da InfinitePay (não há API); depois tirar o plano em `/admin/platform`. Falta o dono preencher `INFINITEPAY_HANDLE` no `.env` da VPS (sem isso o botão fica "Assinatura em breve"). O Kiwify continua no código, dormente.
-- (antigo) Pagamento dos planos: **só pelo site, via Kiwify**. `core/kiwify.py` recebe o webhook e muda o plano da conta sozinho
+- **Pagamento dos planos (novo, 04/12/2026): InfinitePay**, só pelo site. `core/infinitepay.py`: o botão do plano abre o checkout (Pix/cartão); o aviso (webhook, sem assinatura) é sempre conferido em `payment_check`; cada pagamento vale 30 dias (`PLAN_PERIOD_DAYS`), **não renova sozinho** (a API não tem recorrência); vencido, a conta volta ao Grátis, entra normalmente e vê o aviso "Seu plano X acabou". Estorno só pelo app da InfinitePay (não há API); depois tirar o plano em `/admin/platform`. Falta o dono preencher `INFINITEPAY_HANDLE` no `.env` da VPS (sem isso o botão fica "Assinatura em breve").
   (compra, renovação, reembolso, cancelamento). Link de cada plano vem do `.env` (`PLAN_CHECKOUT_PRO`, `PLAN_CHECKOUT_AGENCIA`).
 - **Configuração remota do app**: `core/app_config.py`, `GET /app/config` (versão mínima, aviso de manutenção, telas ligadas).
   Editável em `/admin/platform → Aplicativo`, sem publicar app novo.
@@ -176,7 +175,7 @@ Antes de cada envio: subir `version:` no `pubspec.yaml`, `flutter analyze`, `flu
 ## 6. Decisões já tomadas pelo dono (não perguntar de novo)
 - **Nome do produto: ShotPromo** (04/12/2026; antes Achadinho Pro, e por um momento Pegue a Promo). Vale no site, painel, app e e-mails. O ID do pacote `br.com.raizdev.achadinhopro` e os nomes de pasta/repositório **não** mudam. Nada de personagens de desenho (Hanna-Barbera) no site: risco de direitos autorais. Pesquisar o nome no INPI antes de divulgar.
 - ID do pacote `br.com.raizdev.achadinhopro`.
-- Plano vendido **só pelo site (Kiwify)**; app sem compra, sem link de pagamento no iOS.
+- Plano vendido **só pelo site (InfinitePay, o Kiwify foi removido)**; app sem compra, sem link de pagamento no iOS.
 - Nenhuma conta de desenvolvedor ainda (nem Google Play nem Apple).
 - Conta de revisão = conta admin existente (recomendado criar outra, sem superusuário, no plano Pro).
 - Banco: só o Postgres em Docker; subir assim e trocar por um maior se pesar.
@@ -186,7 +185,7 @@ Antes de cada envio: subir `version:` no `pubspec.yaml`, `flutter analyze`, `flu
 2. **Segurança da VPS:** trocar a senha do root (foi colada em chat), chave SSH, usuário `deploy`, desligar senha no SSH, atualizações automáticas, swap.
 3. **Login com Google:** criar credenciais no Google Cloud, rodar `bash /root/nginx/configurar-google.sh` na VPS e pôr o Web client ID em
    `GOOGLE_SERVER_CLIENT_ID` (`config/prod.json`) e `GIDClientID` do iOS; regerar o APK.
-4. **Bot de vendas:** token novo do @BotFather; `MP_ACCESS_TOKEN` e `MP_WEBHOOK_SECRET` reais; webhooks do Kiwify e Mercado Pago apontando para `https://bot.salesstack.tech`; SMTP; compra de teste.
+4. **Bot de vendas:** token novo do @BotFather; `MP_ACCESS_TOKEN` e `MP_WEBHOOK_SECRET` reais; webhook do Mercado Pago apontando para `https://bot.salesstack.tech`; SMTP; compra de teste.
 5. Dados legais do site, confirmar os 7 dias, depoimentos reais.
 6. **Firebase** (ver `BUILDS.md` seção 7): `google-services.json` no app, chave de serviço no servidor; só então o push funciona.
 7. Cópia do backup para fora do servidor, limpeza do histórico de preços, monitoramento de disponibilidade, `make restore-check` na VPS.

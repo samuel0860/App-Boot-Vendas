@@ -75,7 +75,7 @@ void main() {
       expect(isSameSite(Uri.parse('https://BOT.salesstack.tech/admin'), site), isTrue);
       expect(isSameSite(Uri.parse('http://bot.salesstack.tech/admin'), site), isFalse);
       expect(isSameSite(Uri.parse('https://bot.salesstack.tech.evil.com/admin'), site), isFalse);
-      expect(isSameSite(Uri.parse('https://kiwify.com.br/x'), site), isFalse);
+      expect(isSameSite(Uri.parse('https://checkout.infinitepay.com.br/x'), site), isFalse);
       expect(isSameSite(Uri.parse('javascript:alert(1)'), site), isFalse);
     });
     test('só caminhos do painel', () {

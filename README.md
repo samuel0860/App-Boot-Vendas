@@ -73,7 +73,7 @@ tool/          render_icons_test.dart: gera os PNGs do ícone a partir do SVG do
 
 ## Pagamento — decisão registrada
 
-**Versão 1: o plano é vendido só pelo site (Kiwify). O app não vende nada.** (decisão do dono, 01/12/2026)
+**Versão 1: o plano é vendido só pelo site (InfinitePay). O app não vende nada.** (decisão do dono, 01/12/2026)
 
 - Meu plano mostra o plano atual, os limites, o uso de hoje e a comparação dos planos (tudo de `GET /plans`).
 - Não há botão de assinar nem link de pagamento. Aparece só o texto **"Para mudar de plano, acesse sua conta pelo site."**,

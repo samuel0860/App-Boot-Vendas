@@ -44,7 +44,7 @@ Atualizado em 01/12/2026 (app 1.0.0): tudo o que o cliente usa no site tem tela 
 | Aparelhos, baixar dados, excluir conta | `/admin/account` | **Nativa** | Minha conta |
 | Acessos da conta | `/admin/admins` | **Nativa** | Segurança e dados → Acessos |
 | Meu plano | `/admin/billing` | **Nativa** (consulta) | sem venda no app (README → Pagamento) |
-| Mudar de plano / pagar | `/admin/billing` → Kiwify | **Não existe** | de propósito: regra das lojas |
+| Mudar de plano / pagar | `/admin/billing` → InfinitePay | **Não existe** | de propósito: regra das lojas |
 | Guia rápido | `/admin/ajuda` | WebView | Menu → Guia rápido |
 | Webhooks, assinaturas e clientes da plataforma (equipe) | `/admin/webhooks`, `/admin/platform`... | WebView | só para a equipe da plataforma |
 | Notificações push | — | **Nativa (dormente)** | código pronto: liga com `google-services.json` + o servidor enviando (BUILDS.md §7). Minha conta → Notificações |

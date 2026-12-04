@@ -95,7 +95,7 @@ class _WebPanelScreenState extends ConsumerState<WebPanelScreen> {
           final target = Uri.tryParse(request.url);
           if (target == null) return NavigationDecision.prevent;
           if (target.scheme == 'about' || isSameSite(target, site)) return NavigationDecision.navigate;
-          // outro domínio (Kiwify, Shopee, WhatsApp, mailto...): nunca roda dentro do app
+          // outro domínio (InfinitePay, Shopee, WhatsApp, mailto...): nunca roda dentro do app
           if (request.isMainFrame) unawaited(launchUrl(target, mode: LaunchMode.externalApplication));
           return NavigationDecision.prevent;
         },

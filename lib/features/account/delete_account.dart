@@ -28,7 +28,7 @@ Future<void> showDeleteAccountFlow(BuildContext context, WidgetRef ref) async {
               const Text(
                 'Sua conta, seus bots e suas ofertas serão apagados. Os bots param de publicar. '
                 'Dados que a lei obriga a guardar (como notas fiscais) ficam pelo prazo legal.\n\n'
-                'Se você tem uma assinatura paga, cancele também na Kiwify.\n\n'
+                'Se você tem um plano pago, não precisa cancelar nada: ele não renova sozinho.\n\n'
                 'Para confirmar, digite sua senha.',
               ),
               const SizedBox(height: 12),

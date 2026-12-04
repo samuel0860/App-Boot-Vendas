@@ -12,7 +12,7 @@ nesta pasta (`/srv/apps/sa/app-boot`, que está vazia).
 O ShotPromo é um SaaS para afiliados:
 - bots publicam ofertas da Shopee, do Mercado Livre e da Amazon nos canais do Telegram e nos grupos do WhatsApp do cliente, com o link de afiliado dele;
 - um bot de vendas por PIX (plano pago);
-- o cliente assina o plano pela Kiwify (planos Grátis, Pro e Agência).
+- o cliente assina o plano pela InfinitePay (planos Grátis, Pro e Agência).
 
 O site e o backend já existem e estão no ar:
 
@@ -161,7 +161,7 @@ Não mude o formato dos endpoints que já existem: o site depende deles.
 ## 7. Regras das lojas (o que costuma reprovar)
 
 - **Pagamento:**
-  - a versão 1 **não vende plano dentro do app**: não mostra o botão de assinar com link para a Kiwify. As duas lojas exigem a cobrança delas (In-App Purchase / Google Play Billing) para assinaturas digitais compradas no app;
+  - a versão 1 **não vende plano dentro do app**: não mostra o botão de assinar com link para a InfinitePay. As duas lojas exigem a cobrança delas (In-App Purchase / Google Play Billing) para assinaturas digitais compradas no app;
   - mostre o plano atual, os limites e a frase "Para mudar de plano, acesse sua conta pelo site", **sem link no iOS**;
   - antes de enviar, **confirme as regras atuais** de cada loja para o Brasil e me avise se algo mudou;
   - deixe a decisão (IAP ou só pelo site) registrada no `README.md`.
