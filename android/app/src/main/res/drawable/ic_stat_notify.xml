@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone da notificação (barra de status do Android): só a silhueta da etiqueta do logo, em branco sobre transparente.
+     O Android usa só o canal de transparência e pinta com a cor do sistema ou com default_notification_color. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="25"
+    android:viewportHeight="25">
+    <group android:translateX="1" android:translateY="0.5">
+        <group android:rotation="45" android:pivotX="12" android:pivotY="12">
+            <group
+                android:pivotX="12"
+                android:pivotY="12"
+                android:scaleX="0.9"
+                android:scaleY="0.9"
+                android:translateY="0.6">
+                <path
+                    android:fillColor="#FFFFFFFF"
+                    android:fillType="evenOdd"
+                    android:pathData="M12,2.6c0.5,0 0.98,0.2 1.33,0.55l5.6,5.6c0.35,0.35 0.55,0.83 0.55,1.33V19a2.5,2.5 0 0,1 -2.5,2.5H7.02a2.5,2.5 0 0,1 -2.5,-2.5v-8.92c0,-0.5 0.2,-0.98 0.55,-1.33l5.6,-5.6C11.02,2.8 11.5,2.6 12,2.6zM13.7,8.7a1.7,1.7 0 1,0 -3.4,0 1.7,1.7 0 1,0 3.4,0z" />
+            </group>
+        </group>
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M2.8,0.9c0.32,2.2 0.98,2.86 3.18,3.18 -2.2,0.32 -2.86,0.98 -3.18,3.18 -0.32,-2.2 -0.98,-2.86 -3.18,-3.18 2.2,-0.32 2.86,-0.98 3.18,-3.18z" />
+    </group>
+</vector>

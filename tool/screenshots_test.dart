@@ -90,6 +90,36 @@ Map<String, dynamic> _bots() {
   };
 }
 
+/// Bot de exemplo "saudável" (sem avisos) para as capturas do site de vendas.
+Map<String, dynamic> _botDetailSaudavel() {
+  final d = fixture('bot_detail');
+  final now = DateTime.now().toUtc();
+  final flow = Map<String, dynamic>.from(d['flow'] as Map);
+  flow['running'] = true;
+  // a fonte Inter não tem o símbolo "≥": nas capturas usamos texto simples
+  flow['chain'] = [
+    for (final c in (flow['chain'] as List).cast<Map<String, dynamic>>())
+      c['key'] == 'filtros' ? {...c, 'subtitle': 'desconto mínimo de 20%'} : c,
+  ];
+  flow['outputs'] = [
+    for (final o in (flow['outputs'] as List).cast<Map<String, dynamic>>()) {...o, 'status': 'ok'},
+  ];
+  return {
+    ...d,
+    'status': {
+      ...(d['status'] as Map<String, dynamic>),
+      'level': 'ok',
+      'level_label': 'Funcionando',
+      'problems': <String>[],
+      'offers_module_online': true,
+      'last_post_at': now.subtract(const Duration(minutes: 12)).toIso8601String(),
+      'next_search_at': now.add(const Duration(minutes: 28)).toIso8601String(),
+    },
+    'stats': {'posted_24h': 31, 'whatsapp_24h': 18, 'queued': 3, 'waiting': 14, 'posted': 412, 'discarded': 96, 'failed': 1, 'whatsapp_pending': 0},
+    'flow': flow,
+  };
+}
+
 Map<String, dynamic> _offers(String status) {
   final o = (fixture('offers')['items'] as List).first as Map<String, dynamic>;
   final titles = ['Fone de Ouvido Bluetooth com Cancelamento de Ruído', 'Air Fryer 4L Antiaderente 110V', 'Kit 3 Potes Herméticos de Vidro', 'Tênis Esportivo Masculino Corrida'];
@@ -122,13 +152,16 @@ Map<String, dynamic> _plans() {
   return {...p, 'current': (fixture('login')['plan'])};
 }
 
+/// Escala da imagem salva (1 = tamanho lógico). O tamanho 390 sai em 2x para as capturas do site de vendas.
+double _shotRatio = 1;
+
 Future<void> _shot(WidgetTester tester, GlobalKey key, String name) async {
   for (var i = 0; i < 8; i++) {
     await tester.pump(const Duration(milliseconds: 150));
   }
   await tester.runAsync(() async {
     final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-    final image = await boundary.toImage(pixelRatio: 1);
+    final image = await boundary.toImage(pixelRatio: _shotRatio);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
     Directory('build/screenshots').createSync(recursive: true);
     File('build/screenshots/$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
@@ -152,6 +185,7 @@ void main() {
   for (final (width, height, scale) in [
     (320.0, 568.0, 1.0),
     (360.0, 860.0, 1.0),
+    (390.0, 844.0, 1.0),
     (430.0, 860.0, 1.0),
     (360.0, 860.0, 2.0),
     (820.0, 1180.0, 1.0),
@@ -159,6 +193,7 @@ void main() {
     for (final dark in [false, true]) {
       final tag = '${width.toInt()}${scale > 1 ? 'f${scale.toInt()}' : ''}-${dark ? 'escuro' : 'claro'}';
       testWidgets('telas $tag', (tester) async {
+        _shotRatio = width == 390 ? 2 : 1;
         tester.view.devicePixelRatio = 2;
         tester.view.physicalSize = Size(width * 2, height * 2);
         tester.platformDispatcher.textScaleFactorTestValue = scale;
@@ -177,7 +212,7 @@ void main() {
           'GET /finance': (_) => (200, _finance()),
           'GET /devices': (_) => (200, fixture('devices')),
           'GET /bots/options': (_) => (200, fixture('bot_options')),
-          'GET /bots/1': (_) => (200, fixture('bot_detail')),
+          'GET /bots/1': (_) => (200, width == 390 ? _botDetailSaudavel() : fixture('bot_detail')),
           'GET /bots/1/whatsapp': (_) => (200, fixture('whatsapp_connect')),
           'POST /bots/1/template/preview': (_) => (200, {'errors': <String>[], 'telegram_html': '<b>Prévia</b>', 'whatsapp_text': '*Prévia*'}),
         });
@@ -222,6 +257,12 @@ void main() {
         ]) {
           router.go(path);
           await _shot(tester, key, '$name-$tag');
+          if (width == 390 && name == 'bot-geral') {
+            // tela alta para mostrar o fluxograma inteiro (capturas do site)
+            tester.view.physicalSize = const Size(390 * 2, 1750 * 2);
+            await _shot(tester, key, 'bot-fluxo-$tag');
+            tester.view.physicalSize = Size(width * 2, height * 2);
+          }
         }
 
         // sem login

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#0131CD</color>
+    <!-- cor do ícone da notificação (azul do app) -->
+    <color name="notif_color">#0131CD</color>
 </resources>
