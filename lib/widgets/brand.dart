@@ -15,7 +15,7 @@ class AppLogo extends StatelessWidget {
       'assets/icon/icon.png',
       width: size,
       height: size,
-      semanticLabel: 'Achadinho Pro',
+      semanticLabel: 'ShotPromo',
     ),
   );
 }

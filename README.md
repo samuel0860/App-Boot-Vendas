@@ -1,6 +1,6 @@
-# Achadinho Pro — app (Flutter)
+# ShotPromo — app (Flutter)
 
-App do Achadinho Pro para **Android (Google Play)** e **iOS (App Store)**. Usa a mesma conta e os mesmos dados do site
+App do ShotPromo para **Android (Google Play)** e **iOS (App Store)**. Usa a mesma conta e os mesmos dados do site
 pela API (`/api/v1`, contrato em `Boot-Telegram/docs/API.md`). O app não tem banco próprio.
 
 - Pacote / bundle: **`br.com.raizdev.achadinhopro`** (confirmado pelo dono em 01/12/2026; não muda depois de publicar)
@@ -37,7 +37,7 @@ O `serve_web.py` entrega o app e repassa `/api`, `/admin`, `/static`, `/termos` 
 mesmo endereço (sem CORS). No navegador o token fica no `localStorage`, o Painel completo abre numa aba nova e não
 há login com Google/Apple. A versão das lojas continua sendo a do Android/iOS.
 
-No Android, o sabor `dev` instala como **"Achadinho Teste"** (`...achadinhopro.dev`), ao lado do app de produção.
+No Android, o sabor `dev` instala como **"ShotPromo Teste"** (`...achadinhopro.dev`), ao lado do app de produção.
 Em produção, o app recusa endereço `http://` (`Env.ensureSecure`) e o Android bloqueia texto aberto (`network_security_config`).
 
 ## Verificação

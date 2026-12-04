@@ -178,7 +178,7 @@ void main() {
     await _loadFonts();
     // ignore: invalid_use_of_visible_for_testing_member
     PackageInfo.setMockInitialValues(
-        appName: 'Achadinho Pro', packageName: 'br.com.raizdev.achadinhopro', version: '1.0.0', buildNumber: '1', buildSignature: '');
+        appName: 'ShotPromo', packageName: 'br.com.raizdev.achadinhopro', version: '1.0.0', buildNumber: '1', buildSignature: '');
   });
 
   // (largura, altura, escala da fonte do sistema): celular pequeno, comum, grande, fonte enorme e iPad

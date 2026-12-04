@@ -105,7 +105,7 @@ _Me _$MeFromJson(Map<String, dynamic> json) => _Me(
   plan: json['plan'] == null
       ? null
       : PlanUsage.fromJson(json['plan'] as Map<String, dynamic>),
-  appName: json['app_name'] as String? ?? 'Achadinho Pro',
+  appName: json['app_name'] as String? ?? 'ShotPromo',
 );
 
 Map<String, dynamic> _$MeToJson(_Me instance) => <String, dynamic>{
@@ -133,7 +133,7 @@ _AuthResponse _$AuthResponseFromJson(Map<String, dynamic> json) =>
       plan: json['plan'] == null
           ? null
           : PlanUsage.fromJson(json['plan'] as Map<String, dynamic>),
-      appName: json['app_name'] as String? ?? 'Achadinho Pro',
+      appName: json['app_name'] as String? ?? 'ShotPromo',
     );
 
 Map<String, dynamic> _$AuthResponseToJson(_AuthResponse instance) =>

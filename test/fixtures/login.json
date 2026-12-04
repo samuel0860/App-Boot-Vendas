@@ -8,5 +8,5 @@
             "terms_url": "https://bot.salesstack.tech/termos", "privacy_url": "https://bot.salesstack.tech/privacidade"},
  "plan": {"key": "gratis", "name": "Grátis", "price": 0, "max_offer_bots": 1, "whatsapp": false, "daily_posts": 3,
           "posts_today": 2, "posts_left": 1, "limit_reached": false, "paid_until": null},
- "app_name": "Achadinho Pro"
+ "app_name": "ShotPromo"
 }

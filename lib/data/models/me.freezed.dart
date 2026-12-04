@@ -1382,7 +1382,7 @@ return $default(_that.user,_that.account,_that.signup,_that.plan,_that.appName);
 @JsonSerializable()
 
 class _Me implements Me {
-  const _Me({required this.user, this.account, this.signup = const SignupInfo(), this.plan, this.appName = 'Achadinho Pro'});
+  const _Me({required this.user, this.account, this.signup = const SignupInfo(), this.plan, this.appName = 'ShotPromo'});
   factory _Me.fromJson(Map<String, dynamic> json) => _$MeFromJson(json);
 
 @override final  AppUser user;
@@ -1740,7 +1740,7 @@ return $default(_that.token,_that.tokenType,_that.expiresAt,_that.user,_that.acc
 @JsonSerializable()
 
 class _AuthResponse extends AuthResponse {
-  const _AuthResponse({required this.token, this.tokenType = 'Bearer', this.expiresAt, required this.user, this.account, this.signup = const SignupInfo(), this.plan, this.appName = 'Achadinho Pro'}): super._();
+  const _AuthResponse({required this.token, this.tokenType = 'Bearer', this.expiresAt, required this.user, this.account, this.signup = const SignupInfo(), this.plan, this.appName = 'ShotPromo'}): super._();
   factory _AuthResponse.fromJson(Map<String, dynamic> json) => _$AuthResponseFromJson(json);
 
 @override final  String token;

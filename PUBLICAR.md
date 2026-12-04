@@ -87,13 +87,13 @@ Criptografia em trânsito: sim (HTTPS). Exclusão: sim, dentro do app. Política
 
 ## 5. Textos da loja
 
-**Nome:** Achadinho Pro
+**Nome:** ShotPromo
 
 **Descrição curta (até 80):**
 Bots que postam ofertas da Shopee, Mercado Livre e Amazon com seu link.
 
 **Descrição longa:**
-O Achadinho Pro publica ofertas da Shopee, do Mercado Livre e da Amazon nos seus canais do Telegram e grupos do
+O ShotPromo publica ofertas da Shopee, do Mercado Livre e da Amazon nos seus canais do Telegram e grupos do
 WhatsApp, já com o seu link de afiliado. No app você acompanha tudo de onde estiver:
 
 • Início: comissão de hoje, pedidos, ganho dos últimos 30 dias e posts das últimas 24 horas.

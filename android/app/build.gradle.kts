@@ -56,11 +56,11 @@ android {
             dimension = "ambiente"
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
-            resValue("string", "app_name", "Achadinho Teste")
+            resValue("string", "app_name", "ShotPromo Teste")
         }
         create("prod") {
             dimension = "ambiente"
-            resValue("string", "app_name", "Achadinho Pro")
+            resValue("string", "app_name", "ShotPromo")
         }
     }
 

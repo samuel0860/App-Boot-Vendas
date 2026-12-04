@@ -78,7 +78,7 @@ flutter run --flavor prod --dart-define-from-file=config/prod.json
 | `config/prod.json` | `FLAVOR=prod`, `API_BASE_URL=https://bot.salesstack.tech` |
 | `config/web.json` | build para navegador (sem URL; usa `tool/serve_web.py`) |
 
-No Android o sabor `dev` instala como **"Achadinho Teste"**, ao lado do app de produção.
+No Android o sabor `dev` instala como **"ShotPromo Teste"**, ao lado do app de produção.
 
 ## 3. Verificação
 

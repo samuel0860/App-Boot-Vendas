@@ -41,7 +41,7 @@ class UpdateRequiredScreen extends ConsumerWidget {
               const SizedBox(height: 24),
               Text('Atualize o app', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 8),
-              const Text('Esta versão do Achadinho Pro ficou antiga. Atualize para continuar usando.', textAlign: TextAlign.center),
+              const Text('Esta versão do ShotPromo ficou antiga. Atualize para continuar usando.', textAlign: TextAlign.center),
               const SizedBox(height: 24),
               if (store != null && store.isNotEmpty)
                 FilledButton.icon(

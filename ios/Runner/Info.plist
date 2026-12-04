@@ -13,7 +13,7 @@
 		<key>CFBundleDevelopmentRegion</key>
 		<string>pt-BR</string>
 		<key>CFBundleDisplayName</key>
-		<string>Achadinho Pro</string>
+		<string>ShotPromo</string>
 		<key>CFBundleExecutable</key>
 		<string>$(EXECUTABLE_NAME)</string>
 		<key>CFBundleIdentifier</key>

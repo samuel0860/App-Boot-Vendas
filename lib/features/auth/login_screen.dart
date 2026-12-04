@@ -217,7 +217,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         const Center(child: AppLogo(size: 76)),
                         const SizedBox(height: 16),
                         Text(
-                          'Achadinho Pro',
+                          'ShotPromo',
                           textAlign: TextAlign.center,
                           style: Theme.of(context).textTheme.headlineMedium
                               ?.copyWith(color: Colors.white),

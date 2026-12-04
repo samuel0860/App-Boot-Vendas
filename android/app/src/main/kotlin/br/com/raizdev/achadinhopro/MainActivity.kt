@@ -12,7 +12,7 @@ class MainActivity : FlutterActivity() {
         // Canal das notificações push (Android 8+). O mesmo id está no AndroidManifest.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val manager = getSystemService(NotificationManager::class.java)
-            val channel = NotificationChannel("avisos", "Avisos do Achadinho Pro", NotificationManager.IMPORTANCE_HIGH)
+            val channel = NotificationChannel("avisos", "Avisos do ShotPromo", NotificationManager.IMPORTANCE_HIGH)
             channel.description = "Bot parado, WhatsApp desconectado, limites e outros avisos importantes"
             manager.createNotificationChannel(channel)
         }

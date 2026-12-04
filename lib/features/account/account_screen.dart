@@ -200,7 +200,7 @@ class AccountScreen extends ConsumerWidget {
       await SharePlus.instance.share(ShareParams(
         files: [XFile.fromData(bytes, mimeType: 'application/json', name: 'meus-dados-achadinho-pro.json')],
         fileNameOverrides: ['meus-dados-achadinho-pro.json'],
-        subject: 'Meus dados — Achadinho Pro',
+        subject: 'Meus dados — ShotPromo',
       ));
     } catch (e) {
       if (context.mounted) showError(context, e);

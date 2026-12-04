@@ -85,7 +85,7 @@ abstract class Me with _$Me {
     Account? account,
     @Default(SignupInfo()) SignupInfo signup,
     PlanUsage? plan,
-    @Default('Achadinho Pro') String appName,
+    @Default('ShotPromo') String appName,
   }) = _Me;
 
   factory Me.fromJson(Map<String, dynamic> json) => _$MeFromJson(json);
@@ -104,7 +104,7 @@ abstract class AuthResponse with _$AuthResponse {
     Account? account,
     @Default(SignupInfo()) SignupInfo signup,
     PlanUsage? plan,
-    @Default('Achadinho Pro') String appName,
+    @Default('ShotPromo') String appName,
   }) = _AuthResponse;
 
   Me get me => Me(user: user, account: account, signup: signup, plan: plan, appName: appName);

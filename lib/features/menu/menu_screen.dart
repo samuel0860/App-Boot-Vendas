@@ -82,7 +82,7 @@ class MenuScreen extends ConsumerWidget {
             Center(
               child: Text(
                 [
-                  'Achadinho Pro',
+                  'ShotPromo',
                   if (version != null) 'versão ${version.version} (${version.buildNumber})',
                   if (Env.isDev) 'TESTE',
                 ].join(' · '),

@@ -1,15 +1,15 @@
-# Prompt — App Achadinho Pro (Flutter) para Play Store e App Store
+# Prompt — App ShotPromo (Flutter) para Play Store e App Store
 
 > Cole este texto no Claude Code aberto na pasta `/srv/apps/sa/app-boot`.
 
 ---
 
-Você vai criar o aplicativo **Achadinho Pro** em **Flutter + Dart**, para **Android (Google Play)** e **iOS (App Store)**,
+Você vai criar o aplicativo **ShotPromo** em **Flutter + Dart**, para **Android (Google Play)** e **iOS (App Store)**,
 nesta pasta (`/srv/apps/sa/app-boot`, que está vazia).
 
 ## 1. Contexto
 
-O Achadinho Pro é um SaaS para afiliados:
+O ShotPromo é um SaaS para afiliados:
 - bots publicam ofertas da Shopee, do Mercado Livre e da Amazon nos canais do Telegram e nos grupos do WhatsApp do cliente, com o link de afiliado dele;
 - um bot de vendas por PIX (plano pago);
 - o cliente assina o plano pela Kiwify (planos Grátis, Pro e Agência).
@@ -74,7 +74,7 @@ O dono quer que **toda atualização do site chegue ao app**. Para isso, siga as
 - **Ambientes:** `--dart-define=API_BASE_URL=...` com dois sabores, `dev` (servidor de teste) e `prod` (`https://bot.salesstack.tech`).
 - **Identificadores e textos:**
   - pacote e bundle: `br.com.raizdev.achadinhopro`. **Confirme com o dono antes de criar o projeto**, porque não dá para trocar depois de publicar;
-  - nome do app: **Achadinho Pro**;
+  - nome do app: **ShotPromo**;
   - todos os textos em **português do Brasil**, simples, para quem não é técnico.
 - **Visual:** o mesmo do site.
   - cores do tema claro:

@@ -1,11 +1,11 @@
-# Contexto geral dos projetos — Achadinho Pro
+# Contexto geral dos projetos — ShotPromo (antes "Achadinho Pro")
 
 > Documento para quem (pessoa ou IA) está pegando o trabalho do zero. Atualizado em 04/12/2026 (produção já está na VPS).
 > **Não contém senhas nem tokens.** Eles ficam no `ACESSOS.md` e no `.env`, só no servidor, fora do Git.
 
 ## 1. O produto em uma frase
 
-**Achadinho Pro** é uma plataforma para afiliados: bots que buscam ofertas na Shopee, Mercado Livre, Amazon, TikTok Shop e AliExpress
+**ShotPromo** é uma plataforma para afiliados: bots que buscam ofertas na Shopee, Mercado Livre, Amazon, TikTok Shop e AliExpress
 e publicam, com o link de afiliado do cliente, em canais do Telegram e grupos do WhatsApp. O cliente configura tudo
 pelo **painel (site)** ou pelo **app**. Também há um **bot de vendas** (Telegram + PIX) para o cliente vender os próprios produtos.
 
@@ -173,6 +173,7 @@ Antes de cada envio: subir `version:` no `pubspec.yaml`, `flutter analyze`, `flu
 ---
 
 ## 6. Decisões já tomadas pelo dono (não perguntar de novo)
+- **Nome do produto: ShotPromo** (04/12/2026; antes Achadinho Pro, e por um momento Pegue a Promo). Vale no site, painel, app e e-mails. O ID do pacote `br.com.raizdev.achadinhopro` e os nomes de pasta/repositório **não** mudam. Nada de personagens de desenho (Hanna-Barbera) no site: risco de direitos autorais. Pesquisar o nome no INPI antes de divulgar.
 - ID do pacote `br.com.raizdev.achadinhopro`.
 - Plano vendido **só pelo site (Kiwify)**; app sem compra, sem link de pagamento no iOS.
 - Nenhuma conta de desenvolvedor ainda (nem Google Play nem Apple).
