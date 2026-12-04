@@ -81,7 +81,7 @@ Map<String, dynamic> _bots() {
   return {
     'offers_module_online': true,
     'items': [
-      {...b, 'id': 1, 'name': 'Achadinhos da Ana', 'is_active': true, 'level': 'ok', 'level_label': 'Funcionando', 'problems': <String>[],
+      {...b, 'id': 1, 'name': 'Achadinhos da Julya', 'is_active': true, 'level': 'ok', 'level_label': 'Funcionando', 'problems': <String>[],
         'telegram_username': 'achadinhos_ana_bot', 'stores': ['Shopee', 'Mercado Livre', 'Amazon'], 'whatsapp_targets': 2,
         'posted_24h': 31, 'whatsapp_24h': 18, 'queued': 3, 'waiting': 14, 'last_post_at': DateTime.now().toUtc().subtract(const Duration(minutes: 12)).toIso8601String(),
         'setup': {'done': 4, 'required': 4, 'steps': <Object>[]}},
