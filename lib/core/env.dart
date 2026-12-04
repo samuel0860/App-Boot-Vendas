@@ -11,7 +11,7 @@ class Env {
   static const flavor = String.fromEnvironment('FLAVOR', defaultValue: 'prod');
 
   /// Endereço do site, sem `/api/v1` no final.
-  static const apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'https://bot.raizdev.com.br');
+  static const apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'https://bot.salesstack.tech');
 
   /// ID do cliente **Web** do Google (o mesmo `GOOGLE_CLIENT_ID` do servidor). Vazio = sem botão do Google.
   static const googleServerClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');

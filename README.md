@@ -22,7 +22,7 @@ flutter run --flavor prod --dart-define-from-file=config/prod.json
 | Arquivo | O que define |
 |---|---|
 | `config/dev.json` | `FLAVOR=dev`, `API_BASE_URL=http://10.10.0.111:8765` |
-| `config/prod.json` | `FLAVOR=prod`, `API_BASE_URL=https://bot.raizdev.com.br` |
+| `config/prod.json` | `FLAVOR=prod`, `API_BASE_URL=https://bot.salesstack.tech` |
 | `GOOGLE_SERVER_CLIENT_ID` | ID do cliente **Web** do Google (o mesmo `GOOGLE_CLIENT_ID` do servidor). Vazio = sem botão do Google |
 
 ### No navegador (só para testes)

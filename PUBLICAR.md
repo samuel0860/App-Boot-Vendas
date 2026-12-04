@@ -6,7 +6,7 @@ Situação em 01/12/2026: **o dono ainda não tem conta de desenvolvedor em nenh
 
 - [ ] Deploy do backend com o commit `abc807b` e `make migrate`.
 - [ ] `.env` de produção:
-  - `PUBLIC_BASE_URL=https://bot.raizdev.com.br` (base do link do painel e dos Termos)
+  - `PUBLIC_BASE_URL=https://bot.salesstack.tech` (base do link do painel e dos Termos)
   - `APPLE_CLIENT_IDS=br.com.raizdev.achadinhopro`
   - `GOOGLE_CLIENT_ID` com o cliente **Web** e os IDs Android/iOS do Google na lista de audiências
   - opcionais: `APP_MIN_VERSION`, `APP_LATEST_VERSION`, `APP_STORE_ANDROID`, `APP_STORE_IOS`
@@ -50,7 +50,7 @@ formulário da loja (App Review Information / Play Console → Acesso ao app), n
 6. [ ] Acesso ao app: e-mail e senha da conta de demonstração.
 7. [ ] Classificação de conteúdo, público-alvo (18+), app de notícias: não, anúncios: não.
 8. [ ] Exclusão de conta: informar o caminho (Menu → Minha conta → Excluir minha conta) e o link web
-       `https://bot.raizdev.com.br/admin/account`.
+       `https://bot.salesstack.tech/admin/account`.
 9. [ ] `targetSdk = 36` (já configurado; exigido desde 31/08/2026).
 
 ## 3. App Store (US$ 99 por ano)
@@ -83,7 +83,7 @@ formulário da loja (App Review Information / Play Console → Acesso ao app), n
 | CPF ou CNPJ | sim | sim | nota fiscal | não |
 | Rastreamento / anúncios / localização / câmera / contatos | não | — | — | — |
 
-Criptografia em trânsito: sim (HTTPS). Exclusão: sim, dentro do app. Política: `https://bot.raizdev.com.br/privacidade`.
+Criptografia em trânsito: sim (HTTPS). Exclusão: sim, dentro do app. Política: `https://bot.salesstack.tech/privacidade`.
 
 ## 5. Textos da loja
 

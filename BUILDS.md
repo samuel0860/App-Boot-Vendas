@@ -22,7 +22,7 @@ cd App-Boot-Vendas
 ```
 
 Esse comando instala o CocoaPods se faltar, roda `flutter pub get`, `pod install`, abre o **Simulador do iPhone**
-e roda o app ligado ao site de produção (`https://bot.raizdev.com.br`). Entre com a mesma conta do site.
+e roda o app ligado ao site de produção (`https://bot.salesstack.tech`). Entre com a mesma conta do site.
 
 Outros modos do mesmo script:
 
@@ -75,7 +75,7 @@ flutter run --flavor prod --dart-define-from-file=config/prod.json
 | Arquivo | Define |
 |---|---|
 | `config/dev.json` | `FLAVOR=dev`, `API_BASE_URL=http://10.10.0.111:8765` |
-| `config/prod.json` | `FLAVOR=prod`, `API_BASE_URL=https://bot.raizdev.com.br` |
+| `config/prod.json` | `FLAVOR=prod`, `API_BASE_URL=https://bot.salesstack.tech` |
 | `config/web.json` | build para navegador (sem URL; usa `tool/serve_web.py`) |
 
 No Android o sabor `dev` instala como **"Achadinho Teste"**, ao lado do app de produção.

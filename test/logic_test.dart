@@ -67,14 +67,14 @@ void main() {
     test('produção só com HTTPS', () {
       expect(() => Env.checkSecure(Uri.parse('http://10.10.0.111:8765'), isDev: false), throwsStateError);
       Env.checkSecure(Uri.parse('http://10.10.0.111:8765'), isDev: true);
-      Env.checkSecure(Uri.parse('https://bot.raizdev.com.br'), isDev: false);
+      Env.checkSecure(Uri.parse('https://bot.salesstack.tech'), isDev: false);
     });
     test('WebView só abre o próprio domínio', () {
-      final site = Uri.parse('https://bot.raizdev.com.br');
-      expect(isSameSite(Uri.parse('https://bot.raizdev.com.br/admin/ajuda'), site), isTrue);
-      expect(isSameSite(Uri.parse('https://BOT.raizdev.com.br/admin'), site), isTrue);
-      expect(isSameSite(Uri.parse('http://bot.raizdev.com.br/admin'), site), isFalse);
-      expect(isSameSite(Uri.parse('https://bot.raizdev.com.br.evil.com/admin'), site), isFalse);
+      final site = Uri.parse('https://bot.salesstack.tech');
+      expect(isSameSite(Uri.parse('https://bot.salesstack.tech/admin/ajuda'), site), isTrue);
+      expect(isSameSite(Uri.parse('https://BOT.salesstack.tech/admin'), site), isTrue);
+      expect(isSameSite(Uri.parse('http://bot.salesstack.tech/admin'), site), isFalse);
+      expect(isSameSite(Uri.parse('https://bot.salesstack.tech.evil.com/admin'), site), isFalse);
       expect(isSameSite(Uri.parse('https://kiwify.com.br/x'), site), isFalse);
       expect(isSameSite(Uri.parse('javascript:alert(1)'), site), isFalse);
     });

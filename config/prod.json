@@ -1,5 +1,5 @@
 {
   "FLAVOR": "prod",
-  "API_BASE_URL": "https://bot.raizdev.com.br",
+  "API_BASE_URL": "https://bot.salesstack.tech",
   "GOOGLE_SERVER_CLIENT_ID": ""
 }

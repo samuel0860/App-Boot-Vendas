@@ -21,7 +21,7 @@ O site e o backend já existem e estão no ar:
 | Backend (FastAPI + PostgreSQL) | `/srv/apps/sa/Boot-Telegram` |
 | **Contrato da API do app** | `/srv/apps/sa/Boot-Telegram/docs/API.md` (leia inteiro antes de começar) |
 | Código da API | `/srv/apps/sa/Boot-Telegram/api/v1.py` e `api/deps.py` |
-| Produção | `https://bot.raizdev.com.br` (API em `/api/v1`) |
+| Produção | `https://bot.salesstack.tech` (API em `/api/v1`) |
 | Teste | `http://10.10.0.111:8765` (API em `/api/v1`, documentação interativa em `/docs`) |
 | Identidade visual | `Boot-Telegram/static/css/admin.css` (cores), `static/pwa/icon.svg` (ícone) |
 
@@ -71,7 +71,7 @@ O dono quer que **toda atualização do site chegue ao app**. Para isso, siga as
   - imagens: `cached_network_image`;
   - versão: `package_info_plus`;
   - gráficos: `fl_chart`.
-- **Ambientes:** `--dart-define=API_BASE_URL=...` com dois sabores, `dev` (servidor de teste) e `prod` (`https://bot.raizdev.com.br`).
+- **Ambientes:** `--dart-define=API_BASE_URL=...` com dois sabores, `dev` (servidor de teste) e `prod` (`https://bot.salesstack.tech`).
 - **Identificadores e textos:**
   - pacote e bundle: `br.com.raizdev.achadinhopro`. **Confirme com o dono antes de criar o projeto**, porque não dá para trocar depois de publicar;
   - nome do app: **Achadinho Pro**;
@@ -168,7 +168,7 @@ Não mude o formato dos endpoints que já existem: o site depende deles.
 - **Excluir conta:** precisa estar dentro do app (Apple 5.1.1(v) e política do Google Play).
 - **Entrar com Apple:** obrigatório no iOS quando existe login com Google.
 - **Conta de demonstração** para os revisores: e-mail e senha no plano Pro, com um bot e ofertas de exemplo. Peça ao dono para criar; não escreva dados falsos no banco de produção.
-- **Links obrigatórios:** Política de Privacidade (`https://bot.raizdev.com.br/privacidade`) e Termos (`/termos`).
+- **Links obrigatórios:** Política de Privacidade (`https://bot.salesstack.tech/privacidade`) e Termos (`/termos`).
 - **Android:** `targetSdk` exigido pelo Google Play no ano atual.
 - **Assinatura e chaves:** a chave de assinatura (keystore) e o arquivo `key.properties` **nunca** entram no Git.
 - **iOS:** só pede permissões que usa (nada de câmera ou localização sem motivo).

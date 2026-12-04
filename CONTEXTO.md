@@ -23,7 +23,7 @@ Todos ficam em `/srv/apps/sa/` no servidor (Linux, `10.10.0.111`) e cada um é u
 | **App** | `app-boot` | `samuel0860/App-Boot-Vendas` | App Android e iOS do cliente | Flutter 3.44, Dart 3.12, Riverpod 3, go_router, dio, freezed |
 
 ```
- visitante ──► site-vendas-bot ──► bot.raizdev.com.br (painel: criar conta / assinar no Kiwify)
+ visitante ──► site-vendas-bot ──► bot.salesstack.tech (painel: criar conta / assinar no Kiwify)
                                           │
  cliente ──► app Flutter ── /api/v1 ──────┤  Boot-Telegram (FastAPI)
  cliente ──► painel web ──────────────────┤   ├ backend      (painel + API)
@@ -67,10 +67,10 @@ docker compose up -d --build    # postgres, backend, telegram_bot, offers_bot, w
 make logs-backend | make logs-offers | make psql | make migrate | make test | make lint
 make backup | make restore-check | make restore
 ```
-- Painel de teste: `http://10.10.0.111:8765/admin/` (porta 8765). Produção do app/site: `https://bot.raizdev.com.br`.
+- Painel de teste: `http://10.10.0.111:8765/admin/` (porta 8765). Produção do app/site: `https://bot.salesstack.tech`.
 - Documentos: `README.md` (técnico), `GUIA.md` (uso diário), `docs/API.md` (contrato), `ACESSOS.md` (**confidencial, só no servidor**).
 - O `.env` deste servidor está com `APP_ENV=development` e `PUBLIC_BASE_URL=http://localhost:8000`: é o **ambiente de teste**.
-  Antes de produção: `APP_ENV=production`, `PUBLIC_BASE_URL=https://bot.raizdev.com.br`, `APPLE_CLIENT_IDS`, `GOOGLE_CLIENT_ID`,
+  Antes de produção: `APP_ENV=production`, `PUBLIC_BASE_URL=https://bot.salesstack.tech`, `APPLE_CLIENT_IDS`, `GOOGLE_CLIENT_ID`,
   `FORWARDED_ALLOW_IPS` (IP real do proxy; se errado, o bloqueio por IP pega todo mundo).
 
 ### Banco de dados
@@ -83,7 +83,7 @@ Backup diário às 3h, 14 dias, em `./backups/`. **Pendências:** copiar o backu
 ## 4. Site de vendas (funil) — `site-vendas-bot`
 
 Página de divulgação com Hero, passos, recursos, vitrine, planos, perguntas frequentes e chamadas para ação. O botão leva ao painel
-(`VITE_PANEL_URL`, padrão `https://bot.raizdev.com.br`) e repassa os parâmetros de campanha (`utm_*`).
+(`VITE_PANEL_URL`, padrão `https://bot.salesstack.tech`) e repassa os parâmetros de campanha (`utm_*`).
 
 ```bash
 npm install
