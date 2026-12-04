@@ -96,7 +96,7 @@ flutter build apk --flavor prod --release --dart-define-from-file=config/prod.js
 # saída: build/app/outputs/flutter-apk/app-prod-release.apk
 ```
 
-O APK de teste fica em `apk/achadinho-pro-1.0.0.apk` (veja `apk/LEIA.md`). Está assinado com chave de teste:
+O APK de teste fica em `apk/achadinho-pro.apk` (veja `apk/LEIA.md`). Está assinado com chave de teste:
 desinstale antes de instalar a versão da Google Play.
 
 ### Android — AAB (Google Play)

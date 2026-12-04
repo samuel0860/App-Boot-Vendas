@@ -1,11 +1,11 @@
 # Contexto geral dos projetos — Achadinho Pro
 
-> Documento para quem (pessoa ou IA) está pegando o trabalho do zero. Atualizado em 03/12/2026.
+> Documento para quem (pessoa ou IA) está pegando o trabalho do zero. Atualizado em 04/12/2026 (produção já está na VPS).
 > **Não contém senhas nem tokens.** Eles ficam no `ACESSOS.md` e no `.env`, só no servidor, fora do Git.
 
 ## 1. O produto em uma frase
 
-**Achadinho Pro** é uma plataforma para afiliados: bots que buscam ofertas na Shopee, Mercado Livre, Amazon e TikTok Shop
+**Achadinho Pro** é uma plataforma para afiliados: bots que buscam ofertas na Shopee, Mercado Livre, Amazon, TikTok Shop e AliExpress
 e publicam, com o link de afiliado do cliente, em canais do Telegram e grupos do WhatsApp. O cliente configura tudo
 pelo **painel (site)** ou pelo **app**. Também há um **bot de vendas** (Telegram + PIX) para o cliente vender os próprios produtos.
 
@@ -13,7 +13,8 @@ Tudo é **uma conta só**: o que se muda no site aparece no app e vice-versa. O 
 
 ## 2. Os três projetos
 
-Todos ficam em `/srv/apps/sa/` no servidor (Linux, `10.10.0.111`) e cada um é um repositório Git separado.
+Todos ficam em `/srv/apps/sa/` no **servidor de desenvolvimento** (Linux, `10.10.0.111`) e cada um é um repositório Git separado.
+A **produção** roda na VPS `root@189.12.98.110` (ver seção 2.1).
 (`Site-Aco-sales` está na mesma pasta, mas é **outro assunto**: site de uma empresa de aço. Não faz parte disto.)
 
 | Projeto | Pasta | GitHub | Para que serve | Tecnologia |
@@ -34,6 +35,21 @@ Todos ficam em `/srv/apps/sa/` no servidor (Linux, `10.10.0.111`) e cada um é u
                                               └ postgres
 ```
 
+### 2.1 Produção (VPS) — desde 04/12/2026
+- Domínio **`salesstack.tech`** (o `raizdev.com.br` foi abandonado em todos os projetos; o ID do pacote do app **não** muda).
+  - `bot.salesstack.tech` → painel + API (`127.0.0.1:8000`)
+  - `bootpromo.salesstack.tech` → site de vendas (`127.0.0.1:8081`); `salesstack.tech` e `www` redirecionam (301) para ele
+- VPS Debian 12, 2 CPU, 7,8 GB RAM, 99 GB de disco. ufw (22/80/443), fail2ban. Containers só publicam em `127.0.0.1`.
+- **Nginx no host** (não Caddy; o Caddy antigo está parado em `/opt/proxy`), um arquivo por subdomínio em `/etc/nginx/conf.d/`;
+  HTTPS Let's Encrypt via certbot (renovação pelo `certbot.timer`). Fontes versionadas em `Boot-Telegram/deploy/nginx/`
+  (`instalar-nginx.sh`, `configurar-google.sh`). Para um site novo: copiar um `.conf`, trocar nome e porta, `nginx -t && systemctl reload nginx`, rodar o certbot.
+- Código na VPS em `/opt/projetos/Boot-Telegram` e `/opt/projetos/site-vendas-bot`. O `.env` de produção existe **só lá**
+  (`APP_ENV=production`, `PUBLIC_BASE_URL=https://bot.salesstack.tech`, `FORWARDED_ALLOW_IPS=*`). Senha do admin em `/root/ACESSOS-producao.md` (chmod 600).
+- **Como publicar (não há rsync/git login na VPS):** gerar `tar.gz` em arquivo, `scp`, extrair, comparar md5, depois
+  `docker compose up -d --build` (backend e offers_bot) ou rebuild do site. Faça backup antes (`make backup`).
+- Manutenção automática: limpeza semanal do Docker (`/etc/cron.weekly/limpeza-docker`), limite do journald, logs do Docker rotacionam (10 MB × 3), backup às 3h.
+- O servidor de dev continua existindo para desenvolver e testar (porta 8765). Mudanças só chegam à produção quando você publica.
+
 ---
 
 ## 3. Backend e painel — `Boot-Telegram`
@@ -41,7 +57,7 @@ Todos ficam em `/srv/apps/sa/` no servidor (Linux, `10.10.0.111`) e cada um é u
 ### O que tem
 - **Dois módulos independentes** que só dividem banco, painel e contas:
   - **Ofertas** (`offers/`): vários bots por conta, cada um com token do Telegram e número de WhatsApp próprios. Busca por loja
-    (`mercadolivre.py`, `shopee.py`, `amazon.py`, `tiktok.py`), `collector.py` aplica filtros e ranking, `runtime.py` agenda,
+    (`mercadolivre.py`, `shopee.py`, `amazon.py`, `tiktok.py`, `aliexpress.py`), `collector.py` aplica filtros e ranking, `runtime.py` agenda,
     `posting.py`/`telegram_bot.py`/`whatsapp.py` publicam, `post_template.py` monta o texto, `price_history.py` e `diversity.py` evitam repetição.
   - **Vendas** (`sales/`): bot próprio no Telegram, PIX pelo Mercado Pago, cupons, upsell, recuperação de PIX, funil por origem.
 - **API do app**: `api/v1*.py`, contrato documentado em `docs/API.md` (a fonte de verdade para o app).
@@ -52,13 +68,18 @@ Todos ficam em `/srv/apps/sa/` no servidor (Linux, `10.10.0.111`) e cada um é u
   Editável em `/admin/platform → Aplicativo`, sem publicar app novo.
 - Outros: login com Google/Apple, 2FA, LGPD (`core/lgpd.py`), alertas e resumo diário (`core/alert_service.py`), auditoria.
 
-### Trabalho recente (03/12/2026, commits locais, **ainda sem push e sem reiniciar produção**)
+### Trabalho recente (03–04/12/2026, **já em produção na VPS**)
 - Limite de tentativas no login, 2FA, `/web-session`, link de entrada do app e esqueci a senha (mensagem igual para conta existente ou não).
 - Nova tentativa + **disjuntor por loja** (`offers/resilience.py`): loja fora do ar não derruba o ciclo do bot.
 - **Saúde**: `GET /api/v1/platform/health` e `/admin/platform/health` (só equipe), com aviso no Telegram.
 - **Teste de contrato** com o app (`tests/test_app_contract.py`, snapshot em `tests/contract/`; para atualizar: `scripts/contract_snapshot.py`).
 - **Teste de restauração do backup**: `make restore-check`.
-- Estado da suíte: 349 passam, 1 falha antiga (`test_shopee_report.py::test_panel_shows_shopee_result`, procura um texto que saiu do Dashboard).
+- **Push FCM** (`core/push.py`, API HTTP v1): dormente até existir `FIREBASE_CREDENTIALS_FILE`. Alertas do dono continuam no Telegram.
+- **AliExpress** (`offers/aliexpress.py`): só testada com respostas simuladas; nomes de campos vêm de fontes de terceiros. Com credenciais reais,
+  use "Testar" em Lojas e APIs; ajustes ficam só nesse arquivo. KaBuM/Americanas (Awin/Admitad) e Magalu: sem API pública de busca, não feitos.
+- **Onboarding** também no painel web; telas vazias, painel responsivo; login aceita "E-mail ou usuário"; limites de tentativas (`tests/test_rate_limits.py`).
+- `manage.py create-admin` agora grava `account_id` (era erro de NotNull).
+- Estado da suíte: **381 passam**, ruff limpo.
 
 ### Como rodar e operar
 ```bash
@@ -67,15 +88,15 @@ docker compose up -d --build    # postgres, backend, telegram_bot, offers_bot, w
 make logs-backend | make logs-offers | make psql | make migrate | make test | make lint
 make backup | make restore-check | make restore
 ```
-- Painel de teste: `http://10.10.0.111:8765/admin/` (porta 8765). Produção do app/site: `https://bot.salesstack.tech`.
+- Painel de teste (dev): `http://10.10.0.111:8765/admin/`. **Produção:** `https://bot.salesstack.tech`.
 - Documentos: `README.md` (técnico), `GUIA.md` (uso diário), `docs/API.md` (contrato), `ACESSOS.md` (**confidencial, só no servidor**).
-- O `.env` deste servidor está com `APP_ENV=development` e `PUBLIC_BASE_URL=http://localhost:8000`: é o **ambiente de teste**.
-  Antes de produção: `APP_ENV=production`, `PUBLIC_BASE_URL=https://bot.salesstack.tech`, `APPLE_CLIENT_IDS`, `GOOGLE_CLIENT_ID`,
-  `FORWARDED_ALLOW_IPS` (IP real do proxy; se errado, o bloqueio por IP pega todo mundo).
+- O `.env` do servidor de **dev** está com `APP_ENV=development` (ambiente de teste). O de produção está só na VPS.
+- **Pendências do `.env` de produção:** `MP_WEBHOOK_SECRET` está com valor aleatório provisório (webhooks do Mercado Pago são rejeitados até pôr o real);
+  falta `MP_ACCESS_TOKEN`, token do bot de vendas (serviço `telegram_bot` parado), SMTP, `GOOGLE_CLIENT_ID`/`APPLE_CLIENT_IDS`, Firebase.
 
 ### Banco de dados
 PostgreSQL 16 em Docker, volume `telegram_postgres_data`, porta só em `127.0.0.1`. Tamanho pequeno é suficiente por enquanto.
-Backup diário às 3h, 14 dias, em `./backups/`. **Pendências:** copiar o backup para fora do servidor; limpar `promo_price_history`
+Backup diário às 3h, 14 dias, em `./backups/` (o primeiro dump da VPS saiu com 849 bytes porque o banco estava vazio; rode `make restore-check` para validar). **Pendências:** copiar o backup para fora do servidor; limpar `promo_price_history`
 (o `retention_service` só limpa `AccessLog` e `WebhookEvent`). Se um dia pesar, migrar para um Postgres gerenciado é dump + restore.
 
 ---
@@ -92,9 +113,10 @@ npm run build            # gera dist/ com HTML pré-renderizado + sitemap (scrip
 npm run lint && npm run typecheck && npm test
 ```
 - Planos e preços: `src/config/plans.ts` (**espelha o backend**; se mudar um, mude o outro). Dados da empresa: `src/config/site.ts`.
-- Publicação: `PUBLICAR.md`. Container nginx na porta `127.0.0.1:8081`, HTTPS pelo Caddy na frente. Opcional: GA4 e Meta Pixel por variável.
-- **Pendências antes de anunciar:** trocar todos os `TODO` de `site.ts` (domínio do site, WhatsApp e e-mail de suporte, razão social, CNPJ);
-  definir preços finais; trocar as ilustrações pelas capturas reais; apontar o DNS e o Caddy; `?plan=pro` só funciona quando o backend aceitar o parâmetro.
+- Publicação: `PUBLICAR.md`. Container nginx na porta `127.0.0.1:8081`, HTTPS pelo Nginx do host (`bootpromo.salesstack.tech`). Mídia em WebP/MP4/WebM leves (`public/media`, ≈1,5 MB; vídeo demo de 30 s em `scripts/video/`). Regra: nada de binários grandes no Git ou no banco. Opcional: GA4 e Meta Pixel por variável.
+- **Já feito:** capturas reais do app, vídeo de 30 s, nota de garantia de 7 dias (`src/config/garantia.ts`, **confirmar a política**), seção de depoimentos pronta mas escondida (`testimonials.ts` vazio).
+- **Pendências antes de anunciar:** `TODO` de `site.ts` (WhatsApp e e-mail de suporte, razão social, CNPJ); preços finais (R$ 49 / R$ 129 provisórios);
+  depoimentos reais; `?plan=pro` só funciona quando o backend aceitar o parâmetro.
 - Documentos de design: `PROMPT_SITE.md`, `PROMPT_REDESIGN.md`.
 
 ---
@@ -134,7 +156,7 @@ flutter build web --dart-define-from-file=config/web.json && python3 tool/serve_
 - **iOS só compila em Mac:** `./tool/ios.sh` (simulador), `./tool/ios.sh device`, `./tool/ios.sh ipa`. No iOS não há sabor `dev` (usa `config/prod.json`).
   Já existe configuração de assinatura local (Personal Team). O app usa Sign in with Apple, que **só funciona com conta Apple Developer paga**.
 - Prévia web de teste: `http://10.10.0.111:8095` (rede interna).
-- O `apk/achadinho-pro.apk` é assinado com **chave de teste**; para a Google Play é preciso criar a chave (`PUBLICAR.md`).
+- O `apk/achadinho-pro.apk` (04/12/2026, aponta para `bot.salesstack.tech`) é assinado com **chave de teste**; para a Google Play é preciso criar a chave (`PUBLICAR.md`).
 
 ### Armadilhas conhecidas
 - **Build incremental pode devolver APK velho**: se o APK sair idêntico ao anterior depois de mexer no código, rode `flutter clean` e gere de novo.
@@ -158,16 +180,19 @@ Antes de cada envio: subir `version:` no `pubspec.yaml`, `flutter analyze`, `flu
 - Banco: só o Postgres em Docker; subir assim e trocar por um maior se pesar.
 
 ## 7. O que falta, em ordem sugerida
-1. **Deploy do backend:** push dos commits locais, reiniciar `backend` e `offers_bot`, conferir `FORWARDED_ALLOW_IPS`.
-2. Cópia do backup fora do servidor e limpeza do histórico de preços.
-3. Corrigir o teste antigo do Dashboard; backend mandar chave fixa por passo do onboarding.
-4. Site de vendas: trocar os `TODO`, DNS, Caddy, preços finais.
-5. Contas de loja, chave de assinatura Android, `GOOGLE_SERVER_CLIENT_ID`, Sign in with Apple, depois enviar às lojas.
-6. **Notificações** (ver seção 8).
-7. Mais lojas (AliExpress é a mais viável; Magalu a confirmar; Kabum/Americanas normalmente só via redes como Awin ou Lomadee, sem busca)
-   e canais (Discord é o mais simples, por webhook; Instagram exige conta comercial e aprovação da Meta).
+1. **Push** dos commits pelo VS Code: `app-boot` (APK novo) e `site-vendas-bot` (4 commits). `Boot-Telegram` já está sincronizado.
+2. **Segurança da VPS:** trocar a senha do root (foi colada em chat), chave SSH, usuário `deploy`, desligar senha no SSH, atualizações automáticas, swap.
+3. **Login com Google:** criar credenciais no Google Cloud, rodar `bash /root/nginx/configurar-google.sh` na VPS e pôr o Web client ID em
+   `GOOGLE_SERVER_CLIENT_ID` (`config/prod.json`) e `GIDClientID` do iOS; regerar o APK.
+4. **Bot de vendas:** token novo do @BotFather; `MP_ACCESS_TOKEN` e `MP_WEBHOOK_SECRET` reais; webhooks do Kiwify e Mercado Pago apontando para `https://bot.salesstack.tech`; SMTP; compra de teste.
+5. Dados legais do site, confirmar os 7 dias, depoimentos reais.
+6. **Firebase** (ver `BUILDS.md` seção 7): `google-services.json` no app, chave de serviço no servidor; só então o push funciona.
+7. Cópia do backup para fora do servidor, limpeza do histórico de preços, monitoramento de disponibilidade, `make restore-check` na VPS.
+8. Teste em celular real (APK, painel mobile, vídeo, ícone da notificação) e **iOS em casa**: `git pull && ./tool/ios.sh` (login Google no iOS e push exigem passos extras).
+9. Contas de loja, chave de assinatura Android, Sign in with Apple, enviar às lojas. Depois: subir `min_version` em `/admin/platform`.
+10. Mais canais (Discord por webhook é o mais simples; Instagram exige aprovação da Meta); backend mandar chave fixa por passo do onboarding.
 
-## 8. Notificações sem ferramentas pagas — plano
+## 8. Notificações sem ferramentas pagas — plano (fase 2 FCM já implementada, dormente)
 
 | Fase | O que | Custo | Observação |
 |---|---|---|---|
